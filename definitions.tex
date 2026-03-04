@@ -51,6 +51,9 @@
 
 \newcommand{\tab}{\vspace{0.8cm}}
 
+% Astro stuff
+\renewcommand{\sec}{^{\prime\prime}}
+
 % Fast symbols (\newcommand is better than \def because it is always evaluated)
 \newcommand{\CHI}{\boldsymbol{\chi}}
 \newcommand{\vepsi}{\varepsilon}
@@ -60,7 +63,7 @@
 \newcommand{\K}{\mathbb{K}}
 \renewcommand{\L}{\mathcal{L}}
 \newcommand{\M}{\mathcal{M}}
-\newcommand{\Id}{\hat{Id}}
+\newcommand{\Id}{\hat Id}
 \newcommand{\A}{\hat A}
 \newcommand{\B}{\hat B}
 \newcommand{\U}{\hat{\mathcal{U}}}
@@ -70,9 +73,9 @@
 \renewcommand{\S}{\hat{S}}
 \newcommand{\J}{\vect{J}}
 \newcommand{\Tr}{\text{Tr}}
-\newcommand{\hr}{\hat {\rho}}
 \renewcommand{\l}{\left(}
 \renewcommand{\r}{\right)}
+\newcommand{\hro}{\hat \rho}
 \newcommand{\invc}{\frac{1}{c}}
 \newcommand{\invcs}{\frac{1}{c^2}}
 \newcommand{\fourierconst}[1][n]{\frac{1}{(2 \pi)^{#1/2}}}
@@ -81,7 +84,6 @@
 \newcommand{\vx}{\vec{x}}
 \newcommand{\evx}{\evec{x}}
 \newcommand{\half}{\frac{1}{2}}
-\newcommand{\quart}{\frac{1}{4}}
 \newcommand{\hhalf}{\frac{\hslash}{2}}
 \newcommand{\thhalf}{$\hslash$/2}
 \newcommand{\hh}{\frac{\hslash}{\sqrt{2}}}
@@ -90,14 +92,6 @@
 \newcommand{\var}{\Delta}
 \newcommand{\ket}{\rangle}
 \newcommand{\bra}{\langle}
-\newcommand{\vpos}{\Ket {x,y,z}}
-\newcommand{\vmom}{Ket {p_x, p_y, p_z}}
-\newcommand{\Up}{\Ket {\uparrow\ }}
-\newcommand{\Pu}{\Bra {\ \uparrow}}
-\newcommand{\Dn}{\Ket {\downarrow\ }}
-\newcommand{\Nd}{\Bra {\ \downarrow}}
-\renewcommand{\u}{\uparrow}
-\renewcommand{\d}{\downarrow}
 
 \newcommand{\vhat}[1]{\vec \hat #1}
 \newcommand{\vthat}[1]{\vect \hat #1}
@@ -141,7 +135,6 @@
 % Operators as functions
 \renewcommand{\H}{\hat{H}}
 \renewcommand{\P}{\mathcal P}
-\newcommand{\Hilb}{\mathcal{H}}
 \newcommand{\SG}[1]{\hat{S}_{#1}}
 \newcommand{\tderiv}[1]{\frac{\partial #1}{\partial t}}
 \newcommand{\Vtderiv}[1]{\frac{\partial\vect #1}{\partial t}}
@@ -171,7 +164,6 @@
 \newcommand{\crossToScalket}[3]{\braket{#2}{#3}\Ket{#1}}
 \newcommand{\inv}[1]{\frac{1}{#1}}
 \newcommand{\comm}[2]{\left[#1, #2\right]}
-\newcommand{\Kp}[1][]{\Ket {\psi_{#1}}}
 
 % Other shortcurs
 \newcommand{\vphi}{\varphi}
