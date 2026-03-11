@@ -1,7 +1,7 @@
 \subsection{Applicazione della teoria di Dyson}
 Si parte da una Hamiltoniana $\H_0$, a cui si aggiunge una perturbazione dipendente dal tempo $V(t)$. Nella rappresentazione di Interazione lo stato è
 \[
-	\Ket{\psi(t)} = \\U(t)\Ket {\psi(0)} = e^{\frac{i}{\hslash} \H_0 t} \Ket{\psi(0)} = e^{-\frac{i}{\hslash} \H_0 t} \Ket{\psi_I(t)}
+	\Ket{\psi(t)} = \\U(t)\Ket {\psi(0)} = e^{-\frac{i}{\hslash} \H_0 t} \Ket{\psi_I(t)}
 \]
 e le proiezioni sugli autostati di $\H(t)$ dipendono dal tempo:
 \begin{gather*}
@@ -16,14 +16,14 @@ ora, ricordando la definizione di operatore in rappresentazione d'interazione po
 \[
 	\tint \braketin{n}{\V_I(t')}{m} dt' = \tint \braketin{n}{e^{\frac{i}{\hslash} \H_0 t}\V(t') e^{-\frac{i}{\hslash} \H_0 t'}}{m} dt' = \tint e^{\frac{i}{\hslash} \omega_{nm} t'} \braketin{n}{\V(t')}{m} dt'
 \]
-dove $\omega_{nm} = E_m - E_n$ è la differenza tra le energie dei livelli $m$ e $n$. E similmente si ottiene (inserendo una completezza tra i due $\V_I$):
+dove $\omega_{nm} = E_m - E_n$ è la differenza tra le energie dei livelli $m$ e $n$. E similmente al secondo ordine si ottiene (inserendo una completezza tra i due $\V_I$):
 \[
 	\tint \tint[t'] \braketin{n}{\V_I(t')\V_I(t'')}{m} dt'' dt' = \sum_{k} \tint e^{\frac{i}{\hslash} \omega_{nk} t'} \tint[t'] e^{\frac{i}{\hslash} \omega_{km} t''} \braketin{n}{\V(t')\V(t'')}{m} dt'' dt'
 \]
 
 All'atto pratico quello che queste espressioni calcolano non è altro che una misura di "quanto la perturbazione tende a far saltare tra gli stati". Il primo ordine misura solo i salti diretti, il secondo ordine misura tutti i salti con due passaggi, e così via! Sommando tutto si ha la probabilità che in un qualsiasi modo lo stato $\Ket m$ sia passato allo stato $\Ket n$ a causa della perturbazione.
 \subsection{Esercizio: potenziale costante}
-Si consideri una perturbazione costante nel tempo $V(t) = V$ per $t \geq 0$ e nulla per $t < 0$. Chiamiamo $f$ una funzione step che rente continua la discontinuità in $t=0$, per cui $V(t) = V f(t)$. \\
+Si consideri una perturbazione costante nel tempo $V(t) = V$ per $t \geq 0$ e nulla per $t < 0$. Chiamiamo $f$ una funzione step che renda continua la discontinuità in $t=0$, per cui $V(t) = V f(t)$. \\
 La probabilità di passare da uno stato $i$ a uno stato $n$, al primo ordine, è
 \[
 	\P_{i \to n}(t) = \frac{1}{\hslash^2} \left| \int_0^t \Bra{n} V_I(t') \Ket{i} dt' \right|^2 = \frac{1}{\hslash^2} \left| V_{n,i} \int_0^t e^{i \omega_{n,i} t'} dt' \right|^2 = \]\[
@@ -101,11 +101,11 @@ Se in un sistema ortonormale completo si ha uno stato $\Ket \psi = \sum_n c_n\Ke
 	\Co(t) = \sum_n |c_n|^2 e^{-\frac{i}{\hslash} E_n t}
 \]
 
-Supponiamo ora il caso in cui gli stati sono molto densi, quasi continui ma ancora discreti; ha senso a questo punto definire una \textbf{densità di stati}\index{Densità di stati} $\rho(E)$, tale che $\rho(E) dE$ è il numero di stati con energia compresa tra $E$ e $E + dE$. Allora la funzione di correlazione può essere riscritta come
+Supponiamo ora il caso in cui gli stati sono molto densi, quasi continui ma ancora discreti; ha senso a questo punto definire una \textbf{densità di stati}\index{Densità di stati} $\rho(E)$, tale che $\rho(E) dE$ è il numero di stati con energia compresa tra $E$ e $E + dE$. Allora la funzione di correlazione può essere riscritta come:
 \[
 	\Co(t) \simeq \int |C(E)|^2 \rho(E) e^{-\frac{i}{\hslash} E t} dE
 \]
-dove $|C(E)|^2$ è la probabilità di trovare lo stato con energia $E$. Se ci si restringe a una distribuzione comoda di stati, ad esempio una gaussiana centrata in $E_0$ con varianza $\Delta E$ (successioni regolarizzanti...), si ottiene:
+dove $|C(E)|^2$ è la probabilità di misurare lo stato con energia $E$. Se ci si restringe a una distribuzione comoda di stati, ad esempio una gaussiana centrata in $E_0$ con varianza $\Delta E$ (successioni regolarizzanti...), si ottiene:
 \[
 	\Co(t) \simeq \int \frac{\rho(E - E_0)}{\sqrt{2 \pi} \Delta E} e^{-\frac{(E - E_0)^2}{2 \Delta E^2}} e^{-\frac{i}{\hslash} E t} dE = \rho(E_0)e^{-\frac{i}{\hslash} E_0 t} e^{-\frac{t^2 \Delta E^2}{2 \hslash^2}}
 \]

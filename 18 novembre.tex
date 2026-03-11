@@ -49,10 +49,10 @@ Risulta così definito un operatore di evoluzione nella rappresentazione d'inter
 
 È importante notare che non si tratta di uno sviluppo di Taylor, in quanto i termini non sono semplicemente potenze successive di un operatore, ma contengono integrali temporali ordinati (infati la notazione $\text{T} - \exp$ sta per \textit{Time ordered product}). Tuttavia se $[\V_I(t'), \V_I(t'')] = 0$ per ogni $t', t''$, comparirebbe un termine fattoriale al denominatore, e allora l'operatore di Dyson si riduce a una semplice esponenziale. Quetso è anche il motivo per cui questo sviluppo funziona: più si aumentano i livelli di integrazione, meno influenti sono i termini che si trovano; in sostanza questo metodo converge circa come lo sviluppo dell'esponenziale.
 
-\subsection{Evoluzione temporale degli operatori}
+\subsubsection*{Evoluzione temporale degli operatori}
 Un operatore nella rappresentazione d'interazione evolve nel tempo secondo questa legge:
 \[
-    \hat A_I(t) = U^\dagger(t) \hat A_S U(t) = e^{\frac{i}{\hslash} \H_0 t} \hat A_S e^{-\frac{i}{\hslash} \H_0 t}
+    \hat A_I(t) = \U_S^\dagger(t) \hat A_S \U_S(t) = e^{\frac{i}{\hslash} \H_0 t} \hat A_S e^{-\frac{i}{\hslash} \H_0 t}
 \]
 dove $\A_S$ è l'operatore in rappresentazione di Schrödinger, non dipendente da tempo; la media temporale è:
 \[
@@ -81,9 +81,9 @@ con $V_{mn}(t) = \Bra{u_m} \V_I(t) \Ket {u_n}$ (secondo la rappresentazione per 
 \]
 E quindi:
 \[
-    i\hslash \tderiv {C_m(t)} = \sum_m V_{mn}(t) C_n(t) e^{i \omega_{nm} t}
+    i\hslash \tderiv {C_n(t)} = \sum_m V_{mn}(t) C_n(t) e^{i \omega_{nm} t}
 \]
-con $\omega_{nm} = E_m-E_n$; questo è un sistema di equazioni differenziali lineari ordinarie!
+con $\omega_{nm} = (E_m-E_n)/\h$; questo è un sistema di equazioni differenziali lineari ordinarie!
 
 
 Riscriviamo ora i $C_n(t)$ in termini dello stato imperturbato:

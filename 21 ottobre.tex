@@ -1,140 +1,143 @@
 \subsection{Spettro Continuo}
 Negli spazi di Hilbert a infinite dimensioni, è possibile che la base sia continua invece che discreta. In questo caso, gli autovalori dell'operatore non sono numerabili e l'espansione di uno stato in termini di autostati diventa un'integrale:
 \[
-    |\psi\ket = \int \ \ketbra{\xi}{\psi} \Ket \xi d\xi = \int \ \bra \xi | \psi \ket |\xi \ket d\xi
+	|\psi\ket = \int \ \ketbra{\xi}{\psi} \Ket \xi d\xi = \int \ \bra \xi | \psi \ket |\xi \ket d\xi
 \]
 dove $\ketbra{\xi}{\psi}$ è il proiettore con variazione continua.
 Ovviamente si pone:
 \[
-    \bra \xi | \xi' \ket = \delta(\xi - \xi')
+	\bra \xi | \xi' \ket = \delta(\xi - \xi')
 \]
 Inoltre un autovettore in uno spazio di questo tipo ha questo aspetto:
 \[
-    \hat X |\xi\ket = x |\xi\ket
+	\hat X |\xi\ket = x |\xi\ket
 \]
 E per finire l'espansione dell'identità diventa:
 \[
-    \hat Id = \int |\xi\ket \bra \xi | d\xi
+	\hat Id = \int |\xi\ket \bra \xi | d\xi
 \]
 
 \subsubsection*{Un esempio}
 Consideriamo gli operatori posizione, che funzionano in questo modo:
 
 \begin{align*}
-    \hat{X} \vpos = x \vpos \\
-    \hat{Y} \vpos = y \vpos \\
-    \hat{Z} \vpos = z \vpos \\
-    \vec{\hat{X}} \vpos = \vec x \vpos
+	\hat{X} \vpos = x \vpos \\
+	\hat{Y} \vpos = y \vpos \\
+	\hat{Z} \vpos = z \vpos \\
+	\vec{\hat{X}} \vpos = \vec x \vpos
 \end{align*}
 Poi è tipico scriver $\Ket {\vec x}$ al posto di $\vpos$ per comodità di scrittura.
 
 \subsubsection*{Altro esempio: operatore di traslazione}
-Chiamiamo $\tau$ l'operatore che si comporta in questo modo:
+Chiamiamo $\hat \tau$ l'operatore che si comporta in questo modo:
 \[
-    \tau (\vec {dx}) \vpos = \Ket {\vec x + \vec{dx}}
+	\hat \tau (\vec dx) \vpos = \Ket {x + dx, y, z}
 \]
-Al chè si può usare il solito trucco:
-\[
-    \tau (\vec {dx}) \hat{Id} |\psi\ket = \rnint |\vec x + \vec {dx}\ket \bra \vec x | \psi\ket d^nx
-\]
-Inoltre serve che $\tau$ rispetti altre proprietà:
-\begin{align*}
-    \bra\psi|\tau^\dag (\vec{dx}) \tau(\vec{dx})|\psi\ket = \hat{Id} \\
-    \tau(\vec{dx}_1) \tau(\vec{dx}_2) = \tau(\vec{dx}_1 + \vec{dx}_2) \\
-    \tau(\vec{0}) = \hat{Id}
-\end{align*}
+ovvero che fa traslare lo stato lungo $x$ di $dx$.\\
+Per iniziale si suppone che $\hat \tau$ debba rispettare certe proprietà evidenti:
+\begin{itemize}
+	\item $\hat \tau^\dag (dx) \hat \tau(dx) = \hat{Id}$
+	\item $\hat \tau(dx_1) \hat \tau(dx_2) = \hat \tau(dx_1 + dx_2)$
+	\item $\hat \tau(\vec{0}) = \hat{Id}$
+\end{itemize}
 
-Una valida implementazione di $\tau$ è la seguente:
+Una valida implementazione di $\hat \tau$, se si suppone $dx$ piccolo al punto che $dx^2$ è trascurabile, è la seguente:
 \[
-    \tau (\vec {dx}) = \hat{Id} - i \hat k \cdot \vec{dx}
+	\hat \tau (dx) = \hat{Id} - i \hat k dx
 \]
-Si può verificare che l'ultima espressione è sufficiente per rispettare le proprietà richieste, a patto che $\vec{k}$ sia un operatore hermitiano ($\hat{k} = \hat{k} ^ \dag$). \\
-A questo punto si ha anche
+Si può verificare che è sufficiente per rispettare le proprietà richieste, a patto che $\vec{k}$ sia un operatore hermitiano ($\hat{k} = \hat{k} ^ \dag$). \\
+Evidentemente:
 \[
-    \tau^\dag (\vec{dx}) = \hat{Id} + i \hat k \cdot \vec{dx}
+	\hat \tau^\dag (dx) = \hat{Id} + i \hat k \cdot dx
 \]
-Si può provare a calcolare il commutatore tra posizione e traslazione:
+Si può provare a calcolare il commutatore tra l'operatore posizione e l'operatore traslazione:
 \begin{align*}
-    [\hat{X}_j, \tau(\vec{dx})] \vpos &= \hat{X}_j \tau(\vec{dx}) \vpos - \tau(\vec{dx}) \hat{X}_j \vpos \\
-    &= \hat{X}_j |\vec x + \vec{dx}\ket - \tau(\vec{dx}) \vec x \vpos \\
-    &= (\vec{dx}) |\vec x + \vec{dx}\ket
+	[\hat{X}, \hat \tau(dx)] \vpos &= \hat{X} \hat \tau(dx) \vpos - \hat \tau(dx) \hat{X} \vpos \\
+	&= \hat{X} \Ket {x + dx, y, z} - \hat \tau(dx) x \vpos \\
+	&= dx \Ket {x + dx, y, z}
 \end{align*}
-per ogni operatore posizione al variare di $j$. \\
-Risulta infine:
+Tuttavia si ha anche che $[\hat{X}, \hat \tau(dx)] = [\hat{X}, \Id - i \hat k \cdot dx] = -idx [\hat{X}, \hat k_x]$ (verificabile facilmente), e:
 \[
-    [\hat{X}_i, \hat{k}_j] = \delta_{ij} \hat{Id}
+	[\hat{X}, \hat k_x] = dx \vpos + o(dx^2)
 \]
-ma ricordando che $[\hat{X}_j, \hat{p}_l] = i \hslash \delta_{jl} \hat{Id}$, si ottiene che
+Evidentemente se l'operatore posizione e l'operatore traslazione non sono allineati sullo stesso asse il commutatore è $0$ in entrambi i casi. Allora si può scrivere:
 \[
-    \hat{p}_l = i\hslash \hat{k}_l
+	[\hat{X}_i, \hat{k}_j] = \delta_{ij} \hat{Id}
 \]
-Però ora è possibile indurre questo ragionamento: per avere una traslazione finita, è possibile ripetere molte volte una traslazione infinitesima. Quindi:
+ma ricordando che $[\hat{X}_i, \hat{p}_j] = i \hslash \delta_{ij} \hat{Id}$, si ottiene che
+\[
+	\hat{p}_j = i\hslash \hat{k}_j
+\]
+E allora:
+\[
+	\hat \tau (dx) = \hat{Id} - i \frac{\hat p}{\h} dx
+\]
+Però ora, per avere una traslazione finita, è possibile procedere iterando molte traslazioni infinitesime, ovvero:
 \begin{align*}
-    \tau(\vec{x}) &= \lim_{N \to \infty} \left[ \tau\left(\frac{\vec{x}}{N}\right) \right]^N \\
-    &= \lim_{N \to \infty} \left[ \hat{Id} - i \hat{k} \cdot \frac{\vec{x}}{N} \right]^N \\
-    &= e^{-i \hat{k} \cdot \vec{x}} \\
-    &= e^{-\frac{i}{\hslash} \hat{p} \cdot \vec{x}}
+	\hat \tau(\vec{x}) &= \lim_{N \to \infty} \left[ \hat \tau\left(\frac{\vec{x}}{N}\right) \right]^N \\
+	&= \lim_{N \to \infty} \left[ \hat{Id} - i \hat{p} \cdot \frac{\vec{x}}{N} \right]^N \\
+	&= e^{-\frac{i}{\hslash} \hat{p} \cdot \vec{x}}
 \end{align*}
 Inoltre i $\hat p$ devono commutare, così da avere traslazioni indipendenti nelle tre direzioni spaziali:
 \[
-    [\hat{p}_j, \hat{p}_l] = 0
+	[\hat{p}_j, \hat{p}_l] = 0
 \]
 E, siccome $\hat p |\vec p\ket = \vec p |\vec p\ket$, si ha
 \[
-    \tau(\vec x)|\vec p\ket = e^{-\frac{i}{\hslash} \hat p \cdot \vec x} |\vec p\ket = e^{-\frac{i}{\hslash} \vec p \cdot \vec x} |\vec p\ket
+	\hat \tau(\vec x)|\vec p\ket = e^{-\frac{i}{\hslash} \hat p \cdot \vec x} |\vec p\ket = e^{-\frac{i}{\hslash} \vec p \cdot \vec x} |\vec p\ket
 \]
 
 All'inizio del prossimo capitolo verrà spiegato il significato di funzione di operatore.
 
 \subsubsection*{Rappresentazione nella base dei momenti}
-Proviamo ad espandere $\tau(\vec{dx})|\psi\ket$:
+Proviamo ad espandere $\hat \tau(dx)|\psi\ket$, supponendo di nuovo $dx$ molto piccolo:
 \begin{gather*}
-    \tau(\vec{dx})|\psi\ket = \tau(\vec{dx}) \rnint |\vec x \ket \bra \vec x | \psi\ket d^nx =\\
-    = \rnint |\vec x + \vec{dx} \ket \bra \vec x | \psi\ket d^nx =  \rnint |\vec x \ket \bra \vec x - \vec{dx} | \psi\ket d^nx = \\
-    = \rnint |\vec x \ket \psi(\vec x - \vec{dx}) d^nx = \rnint |\vec x \ket \left[ \psi(\vec x) - \vec{dx} \cdot \Grad \psi(\vec x) \right] d^nx = \\
-    = \rnint |\vec x \ket \left[ \bra \vec x | \psi \ket - \vec{dx} \cdot \Grad \bra \vec x | \psi \ket \right] d^nx
-    = \rnint \ketbrabra {\vec x} \psi\ket  - |\vec x \ket \bra \vec x |  \vec{dx} \cdot \hat{\Grad} |\psi\ket d^nx = \\
-    = \left[\hat {Id} - \rnint \ketbrabra{\vec x} \vec{dx} \cdot \hat \hat{\Grad} d^nx \right] \Ket \psi
+	\hat \tau(dx)|\psi\ket = \hat \tau(dx) \rnint |\vec x \ket \bra \vec x | \psi\ket d^nx =\\
+	= \rnint |\vec x + dx \ket \bra \vec x | \psi\ket d^nx =  \rnint |\vec x \ket \bra \vec x - dx | \psi\ket d^nx = \\
+	= \rnint |\vec x \ket \psi(\vec x - dx) d^nx = \rnint |\vec x \ket \left[ \psi(\vec x) - dx \cdot \Grad \psi(\vec x) \right] d^nx = \\
+	= \rnint \left[ \bra \vec x | \psi \ket - dx \cdot \Grad \bra \vec x | \psi \ket \right] \Ket {\vec x} d^nx
+	= \rnint \ketbrabra {\vec x} \psi\ket  - |\vec x \ket \bra \vec x |  dx \cdot \hat{\Grad} |\psi\ket d^nx = \\
+	= \left[\hat {Id} - \rnint \ketbrabra{\vec x} dx \cdot \hat{\Grad} d^nx \right] \Ket \psi
 \end{gather*}
-Ma ricordando la definizione di $\tau$ risulta che:
+Ma ricordando la definizione di $\hat \tau$ risulta che:
 \begin{gather*}
-    \tau(\vec{dx})\Ket \psi = \l \hat {Id} - i\frac{\hat p}{\h} \cdot \vec{dx}\r\Ket \psi = \left[\hat {Id} - \rnint \ketbrabra{\vec x} \vec{dx} \cdot \hat \Grad d^nx \right] \Ket \psi = \Ket \psi - \rnint \vec{dx} \cdot \hat \Grad \psi(x) d^nx \Ket {\vec x} \\
-    \Bra {\vec x} \hat p \Ket \psi = \Bra {\vec x} \l -i\h\hat\Grad \r \Ket\psi = -i\h\Grad \braket{\vec x}{\psi}
+	\hat \tau(dx)\Ket \psi = \l \hat {Id} - i\frac{\hat p}{\h} \cdot dx\r\Ket \psi = \left[\hat {Id} - \rnint \ketbrabra{\vec x} dx \cdot \hat \Grad d^nx \right] \Ket \psi = \Ket \psi - \rnint dx \cdot \hat \Grad \psi(x) d^nx \Ket {\vec x} \\
+	\Bra {\vec x} \hat p \Ket \psi = \Bra {\vec x} \l -i\h\hat\Grad \r \Ket\psi = -i\h\Grad \braket{\vec x}{\psi}
 \end{gather*}
 Confrontando la prima e l'ultima espressione si equazione esprime l'azione dell'operatore momento ($\hat p$) quando lo stato è espresso nella base delle posizioni: in particolare ne è il gradiente!
 
 \subsubsection*{Autofunzioni del momento nella base delle posizioni}
 \begin{gather*}
-    \hat p |\vec p\ket = \vec p |\vec p\ket \\
-    \bra \vec x | \hat p | \vec p\ket = \vec p \bra \vec x | \vec p\ket = -i \hslash \Grad \bra \vec x | \vec p\ket
+	\hat p |\vec p\ket = \vec p |\vec p\ket \\
+	\bra \vec x | \hat p | \vec p\ket = \vec p \bra \vec x | \vec p\ket = -i \hslash \Grad \bra \vec x | \vec p\ket
 \end{gather*}
 \newcommand{\braketxp}{\braket {\vec x} {\vec p}}
 \newcommand{\braketpx}{\braket {\vec p} {\vec x}}
 Dove $\Ket {\vec p}$ è un'autostato dell'operatore momento. Quest'ultima è un'equazione differenziale in $\braketxp$, le cui soluzioni improprie sono del tipo:
 \[
-    \braketxp = A e^{\frac{i}{\hslash} \vec p \cdot \vec x}
+	\braketxp = A e^{\frac{i}{\hslash} \vec p \cdot \vec x}
 \]
 Per trovare la $A$ si può procedere come segue:
 \begin{gather*}
-    \bra \vec x' | \vec x'' \ket = \delta(\vec x' - \vec x'') 
-    = \rnint \bra \vec x' | \vec p \ket \bra \vec p | \vec x'' \ket d^np = \\
-    = |A|^2 \rnint e^{\frac{i}{\hslash} \vec p \cdot (\vec x' - \vec x'')} d^np
-    = |A|^2 (2 \pi \hslash)^{n/2} \delta(\vec x' - \vec x'')
+	\bra \vec x' | \vec x'' \ket = \delta(\vec x' - \vec x'') 
+	= \rnint \bra \vec x' | \vec p \ket \bra \vec p | \vec x'' \ket d^np = \\
+	= |A|^2 \rnint e^{\frac{i}{\hslash} \vec p \cdot (\vec x' - \vec x'')} d^np
+	= |A|^2 (2 \pi \hslash)^{n/2} \delta(\vec x' - \vec x'')
 \end{gather*}
 Al chè $A = \frac{1}{(2 \pi \hslash)^{n/2}}$.\\
 Assemblando quanto trovato fin'ora risulta:
 \begin{gather*}
-    \bra \vec x | \psi \ket = \psi(\vec x) = \\
-    = \rnint \braketxp \braket {\vec p}{\psi} d^np = \\
-    = \frac{1}{(2 \pi \hslash)^{n/2}} \rnint e^{\frac{i}{\hslash} \vec p \cdot \vec x} \tilde\psi(\vec p) d^np
+	\bra \vec x | \psi \ket = \psi(\vec x) = \\
+	= \rnint \braketxp \braket {\vec p}{\psi} d^np = \\
+	= \frac{1}{(2 \pi \hslash)^{n/2}} \rnint e^{\frac{i}{\hslash} \vec p \cdot \vec x} \tilde\psi(\vec p) d^np
 \end{gather*}
 Che coincide con la definizione della trasformata di Fourier!
 
 Se poi si procede allo stesso modo scambiando $\hat p$ e $\hat x$ (dimostrando che vale lo stesso l'equivalenza del gradiente) si ottiene anche:
 \begin{gather*}
-    \bra \vec p | \psi \ket = \tilde\psi(\vec p) = \\
-    = \rnint \braketpx \braket {\vec x}{\psi} d^nx = \\
-    = \frac{1}{(2 \pi \hslash)^{n/2}} \rnint e^{-\frac{i}{\hslash} \vec p \cdot \vec x} \psi(\vec x) d^nx
+	\bra \vec p | \psi \ket = \tilde\psi(\vec p) = \\
+	= \rnint \braketpx \braket {\vec x}{\psi} d^nx = \\
+	= \frac{1}{(2 \pi \hslash)^{n/2}} \rnint e^{-\frac{i}{\hslash} \vec p \cdot \vec x} \psi(\vec x) d^nx
 \end{gather*}
 Ovvero l'antitrasformata!
 

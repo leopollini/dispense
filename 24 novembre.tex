@@ -20,13 +20,13 @@ La quantità $q \braketin{n}{\hat z}{m}$ viene solitamente indicata con $\mathbf
     \braketin{n}{\V}{m} = -E_0\cos\omega t \mathbf{P}_{nm}
 \]
 
-Ora, tramite la teoria delle perturbazioni, di stima l'effetto di "accendere" la pertubazione (in sostanza il passaggio dell'onda elettromagnetica). Per lo stato $\Ket{\psi(t)}$ tale che in $t = 0$ sia $\Ket n$ risulta:
+Ora, tramite la teoria delle perturbazioni, di stima l'effetto di "accendere" la pertubazione (in sostanza il passaggio dell'onda elettromagnetica). Per lo stato $\Ket{\psi(t)}$ tale che in $t = 0$ sia $\Ket n$ risulta al primo ordine (si simanda all'esercizio 8.11 sul potenziale periodico):
 \[
     \P_{nm} \simeq \frac{\sabs{\mathbf{P}_{nm}}}{\h^2}E_0^2 \frac{\sin^2 \l\omega_{mn}-\omega\r}{ \l\omega_{mn}-\omega\r^2}t
 \]
 Il primo risultato di questa espansione è che, almeno al primo ordine, l'energia necessaria per passare dallo stato $n$ allo stato $m$ è uguale all'energia necessaria per il passaggio inverso, in quanto $\mathbf P$ è hermitiano.
 
-Quindi quando si fa passare un fotone (di energia $\h\omega$) attraverso il sistema, viene assorbito, e fa passare una particella dallo stato $n$ allo stato $m$, oppure il contrario. Supponendo che lo stato $n$ abbia meno energia dello stato $m$, si deve avere che nel secondo caso, l'arrivo del fotone provoca un'abbassamento dell'energia della particella: è quindi necessario che due fotoni vengano emessi dalla particella, in modo da conservare l'energia del sistema. In questo caso si tratta di emissione stimolata, e così funzionano i laser.\\
+Quindi quando si fa passare un fotone (di energia $\h\omega$) attraverso il sistema, questo viene assorbito, e fa passare una particella dallo stato $n$ allo stato $m$, oppure il contrario. Supponendo che lo stato $n$ abbia meno energia dello stato $m$, si deve avere che nel secondo caso, l'arrivo del fotone provoca un'abbassamento dell'energia della particella: è quindi necessario che \textit{due} fotoni vengano emessi dalla particella, in modo da conservare l'energia del sistema. In questo caso si tratta di emissione stimolata, e così funzionano i laser.\\
 Si noti che in questa particolare configurazione l'assorbilmento e l'emissione stimolata sono eventi equiprobabili.
 \tab
 
@@ -34,41 +34,41 @@ Esiste anche un altro tipo di interazione tra onda e.m. e materia: l'emissione s
 
 \newpage
 
-Per iniziare conviene riscrivere l'ultima equazione in una forma più comoda. Innanzitutto si scambia $E_0^2$ con la sua funzione dell'energia ($\upsilon = \half \varepsilon_0 E_0^2$), e poi si considera l'onda in arrivo come un paccetto d'onda con densità d'energia $\rho(\omega)$:
+Per iniziare conviene riscrivere l'ultima equazione in una forma più comoda. Innanzitutto si scambia $E_0^2$ con la sua funzione dell'energia ($\upsilon = \half \varepsilon_0 E_0^2$), e poi si considera l'onda in arrivo come un paccetto d'onda con densità d'energia $d\nu(\omega) = \rho(\omega)d\omega$:
 \[
     \P_{nm} \simeq \frac{2}{\varepsilon_0\h^2} \sabs{\mathbf{P}_{nm}} \int_{\R^+} \rho(\omega) \frac{\sin^2 \l\omega_{mn}-\omega\r t}{ \l\omega_{mn}-\omega\r^2} d\omega
 \]
-Per comodità si può assumere che $\rho(\omega)$ è costantemente uguale a $\rho(\omega_{mn})$, visto che il picco d'intensità è già dato dalla frazione col $\sin^2$. L'integrale equivale a $\frac{\pi}{2}\rho(\omega_{mn})t$, quindi, si può mettere nella forma del rateo di transizione introdotta nel capitolo sulla Fermi Golden Rule:
+Per comodità si può approssimare $\rho(\omega)$ a $\rho(\omega_{mn})$ ovunque, visto che il picco d'intensità è già dato dalla frazione col $\sin^2$, che come già detto assomiglia a una delta di dirac. L'integrale allora equivale a $\frac{\pi}{2}\rho(\omega_{mn})t$, e quindi lo si può mettere nella forma del rateo di transizione introdotta nel capitolo sulla Fermi Golden Rule:
 \[
     \tderiv{\P_{nm}} \simeq \frac{\pi}{\h^2\varepsilon_0} \sabs{\mathbf{P}_{nm}} \rho(\omega_{mn})
 \]
 
-Ora, per generalizzare è necessario che $\mathbf{P}_{nm}$ tenga conto di onde dirette verso direzioni generiche, e con polarizzazione generica: quindi se si promuove a vettore $\vec{\mathbf{P}}_{nm} = q\braketin{n}{\vec r}{m}$, si fa la  media su tutte le direzioni $\vec n = \vec{e}_x, \vec{e}_y, \vec{e}_z$ e su entrambe le polarizzazioni per ogni direzione il risultato è $\frac{1}{3}$; questo fattore va a moltiplicare la $\mathbf{P}_{nm}$ per avere la versione generalizzata. La formula definitiva è:
+Ora, per generalizzare è necessario che $\mathbf{P}_{nm}$ tenga conto di onde dirette verso direzioni generiche, e con polarizzazione generica: quindi se lo si promuove a vettore $\vec{\mathbf{P}}_{nm} = q\braketin{n}{\vec r}{m}$, si fa la  media su tutte le direzioni $\vec n = \vec{e}_x, \vec{e}_y, \vec{e}_z$ e su entrambe le polarizzazioni per ogni direzione il risultato è $\frac{1}{3}\mathbf{P}_{nm}$; la formula definitiva è:
 \[
     \tderiv{\P_{nm}} \simeq \frac{\pi}{\mathbf{3}\h^2\varepsilon_0} \sabs{\mathbf{P}_{nm}} \rho(\omega_{mn})
 \]
-che ovviamente è simmetrico se si invertono $n$ e $m$.
+che evidentemente è simmetrica se si invertono $n$ e $m$.
 \tab
 
-Tuttavia Einsten non conosceva ancora la meccanica quantistica! Infatti la sua derivazione era diversa: lui suppose di avere un sistema con $N$ particelle che potevano essere nello "stato" $a$ o nello "stato" $b$ (non intente stati quantistici quanto condizione di esistenza della particella), lo stato $b$ avente maggiore energia. Chiamò $N_a$ e $N_b$ i numeri di particelle nei rispettivi stati, e si chiese in che modo può variare $N_b$. Scrisse quest'equazione:
+Tuttavia Einsten non conosceva ancora la meccanica quantistica! Infatti la sua derivazione era diversa: lui suppose di avere un sistema con $N$ particelle che potevano essere nello "stato" $a$ o nello "stato" $b$ (non intende stati quantistici quanto condizione energetica di esistenza della particella), lo stato $b$ avente maggiore energia. Chiamò $N_a$ e $N_b$ i numeri di particelle nei rispettivi stati, e si chiese in che modo può variare $N_b$. Scrisse quest'equazione:
 \[
-    \tderiv{N_b} = -A N_b + B_{ab} \rho(\omega_{ab})N_a - B_{ba} \rho(\omega_{ba})N_b
+    \tderiv{N_b} = -A N_b + B_{ab} \rho(\omega_{ba})N_a - B_{ba} \rho(\omega_{ba})N_b
 \]
-dove $A$ è il rateo di emissione spontanea, $B_{ab}$ quello di assorbimento e $B_{ba}$ quello di emissione stimolata (aggiunto dopo in quanto il fenomeno era ignoto allora). Evidentemente si ha che lo stato di stazionarietà si ha quando $\tderiv{N_b} = 0$. In questa condizione si ha anche:
+dove $A$ è il rateo di emissione spontanea, $B_{ab}$ quello di assorbimento e $B_{ba}$ quello di emissione stimolata (aggiunto dopo in quanto il fenomeno era ignoto allora), e $\rho(\omega)$ le densità d'energia dei livelli. Evidentemente si ha lo stato di stazionarietà quando $\tderiv{N_b} = 0$. In questa condizione risulta:
 \[
     \rho(\omega_{ba}) = \frac{A}{\frac{N_a}{N_b}B_{ab} - B_{ba}}
 \]
 Dalla termodinamica si ha anche che:
 \[
-    N_a = \frac{1}{z} e^{-E_a / k_b T}\ , \ \ \ N_a = \frac{1}{z} e^{-E_a / k_b T}
+    N_a = \frac{1}{z} e^{-E_a / k_b T}\ , \ \ \ N_b = \frac{1}{z} e^{-E_b / k_b T}
 \]
 (distribuzione di Gibbs) dove $z$ è una costante di normalizzazione che tiene conto di tutte le particelle. Risulta:
 \[
     \rho(\omega_{ba}) = \frac{A}{e^{-(E_a-E_b)/k_bT}B_{ab} - B_{ba}}
 \]
-Tuttavia si deve avere anche la validità della formula di Planc per la radiazione di corpo nero, in quanto $\rho(\omega_{ba})$ è anche la densità d'energia nello stato stazionario:
+Tuttavia si deve avere anche la validità della formula di Planc per la radiazione di corpo nero, in quanto $\rho(\omega_{ba})$ è anche la densità d'energia nello stato stazionario del corpo nero:
 \[
-    \rho(\omega_{ba}) = \frac{A}{e^{-(E_a-E_b)/k_bT}B_{ab} - B_{ba}} = \frac{\h\omega_{ba}^3}{\pi^2c^3}\frac{1}{e^{\h\omega_{ba}/k_bT}}
+    \rho(\omega_{ba}) = \frac{A}{e^{-(E_a-E_b)/k_bT}B_{ab} - B_{ba}} = \frac{\h\omega_{ba}^3}{\pi^2c^3}\frac{1}{e^{\h\omega_{ba}/k_bT} - 1}
 \]
 
 Quest'ultima forma:
@@ -97,7 +97,7 @@ Che cosa comporta questa legge? Sia un sistema "privo di interferenze" (s'intend
 \[
     N_a(t) = N_a(0)e^{-At}
 \]
-Questa legge di decadimento esponenziale introduce il concetto di "tempo di vita medio" del livello eccitato $\tau = \inv A$, che dipende da una conbinazione di costanti fondamentali, dalla differenza d'energia tra gli stati e dall'elemento di matrice del dipolo.
+Questa legge di decadimento esponenziale introduce il concetto di "tempo di vita medio" del livello eccitato $\tau = \inv A$, che dipende da una combinazione di costanti fondamentali, dalla differenza d'energia tra gli stati e dall'elemento di matrice del dipolo.
 
 Questo risultato cambia completamente la concezione di stato quantistico: infatti gli stati non sono più delle linee infinitamente sottili di energia ben precisa, ma (come si poteva intuire dalla relazione tempo-energia) delle "fasce" che hanno sempre la tendenza a decadere verso lo stato fondamentale.
 
@@ -118,7 +118,7 @@ E si può calcolare anche la "potenza quantistica" media emessa da questa fluttu
     W_q = \h \omega A = \frac{\h\omega^3q^2}{6m\pi \varepsilon_0 c^3}n
 \]
 
-Ora, una carica classica che accelera produce fluttuazioni nel campo elettrico, che dissipano energia (\textit{Potenza di Larmor}) come definito da questa legge:
+Ora, una carica classica che accelera produce fluttuazioni nel campo elettrico, che dissipano energia come definito da questa legge (\textit{Potenza di Larmor}):
 \[
     W_l = \frac{q^2 a^2}{6\pi\varepsilon_0 c^3}
 \]
@@ -137,5 +137,5 @@ Se, tornando alla potenza quantistica, si espande $n\h\omega = E_n - \frac{\h\om
 Evidentemente le due forme sono molto molto simili! Si possono derivare due fatti interessanti:
 \begin{itemize}
     \item L'oscillatore classico è un limite a energia molto alta dell'oscillatore quantistico;
-    \item Il ground state non dissipa energia (si poteva già sapere in quanto non esistono livelli inferiori).
+    \item Il ground state non dissipa energia (si poteva già immaginare in quanto non esistono livelli inferiori a cui il ground state può decadere rilasciando energia).
 \end{itemize}

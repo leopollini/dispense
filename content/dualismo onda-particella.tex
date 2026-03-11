@@ -41,8 +41,8 @@ In sostanza stiamo affermando che le misurazioni effettuabili su una matter wave
 \[
 	\int_{\R^3} |\psi(\vec x, t)|^2 dx = 1 = ||\psi||^2
 \]
-dove $||\scal||$ è la norma $L^2$
-È quindi tempo di introdurre un potenziale $U$ (moltiplicativo) che definisca le interazioni della particella col sistema, e di definire l'operatore (lineare) Hamiltoniano \index{operatore Hamiltoniano}
+dove $||\scal||$ è la norma $L^2$.
+È quindi tempo di introdurre un potenziale $\U$ (moltiplicativo) che definisca le interazioni della particella col sistema, e di definire l'operatore (lineare) Hamiltoniano \index{operatore Hamiltoniano}
 \begin{gather*}
 	\H = - \frac{\hslash^2}{2m} \Lap + \U(\vec x)\\
 	\H\psi = - \frac{\hslash^2}{2m} \Lap \psi(\vec x, t) + \U(\vec x) \psi(\vx, t)\\
@@ -53,17 +53,16 @@ per cui, dato il prodotto scalare tipico di $L^2(\C)$
 \[
 	\fscal f g = \int_{\R^3} f^\star g
 \]
-si dimostri per esercizio che $\fscal\phi {\H\phi}$ = $\fscal {\H\phi} \phi \in \R$, ovvero è un operatore \textbf{hermitiano}.\\
-La funzione $U(\vec x)$ è un potenziale definito localmente, utile per poter introdurre dei vincoli sul moto del pacchetto d'onda.
+si dimostri per esercizio che $\fscal\phi {\H\phi}$ = $\fscal {\H\phi} \phi \in \R$, ovvero è un operatore \textbf{hermitiano}.
 
 Da queste definizioni risulta una forma più comoda dell'equazione di Schrödinger (incorporata col potenziale):
 \[
 	i\h\tderiv{\psi} = \H \psi
 \]
 
-Per finire, siccome $\sfabs \psi$ è una distribuzione di probabilità volumetrica, è opportuno definire un "flusso di probabilità", ovvero una funzione che esprime localmente la variazione nel tempo della densità di probabilità ($\rho$). Per esercizio si riccavi la formula
+Per finire, siccome $\sfabs \psi$ è una distribuzione di probabilità volumetrica, è opportuno definire una "corrente di probabilità", ovvero una funzione che esprime localmente la variazione nel tempo della densità di probabilità $\rho = \sfabs{\psi}$. Per esercizio si riccavi la formula
 \[
-	\J = \frac{\hslash}{2im}[\psi^*(\Div\psi) - \psi(\Div\psi^*)] \]\[
-	\Div \J = -\tderiv{\rho}
+	\Div \J = -\tderiv{\rho} \]\[
+	\J = \frac{\hslash}{2im}[\psi^*(\Grad\psi) - \psi(\Grad\psi^*)]
 \]
 Si ricavi inoltre che questa quantità coincide con la velocità della particella.

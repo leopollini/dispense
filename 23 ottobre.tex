@@ -108,6 +108,7 @@ Ora si possono analizzare due casi:
     \]
     in quanto si possono semplificare i due esponenziali, scambiando di posto $\A$ e $\U$ ($\U$ è unitario):
     \[\comm{\A}{\H} = 0 \implies \comm{\A}{\H^n} = 0 \implies \comm{\A}{\U} = 0\]
+    Ovvero il valor medio si conserva nel tempo;
     \item $\hat A$ non commuta con l'hamiltoniano. In questo caso si può inserire l'identità tra gli esponenziali e l'operatore:
     \[
         \bra \hat A(t) \ket_\psi = \bra \psi, t_0 | \hat A | \psi, t_0 \ket = \]\[
@@ -135,21 +136,25 @@ Si definisce l'operatore di Heisenberg come:
 \end{align*}
 In cui il pedice $H$ indica che si tratta di un operatore in rappresentazione di Heisenberg. \\
 Si può calcolare la derivata temporale di questo operatore:
-\begin{align*}
-    \deriv[t]{} \hat A_H(t) &= \deriv[t]{} \left( e^{\frac{i}{\h} \hat H (t - t_0)} \hat A e^{-\frac{i}{\h} \hat H (t - t_0)} \right) \\
-    &= \frac{i}{\h} \hat H e^{\frac{i}{\h} \hat H (t - t_0)} \hat A e^{-\frac{i}{\h} \hat H (t - t_0)} - e^{\frac{i}{\h} \hat H (t - t_0)} \hat A \left( -\frac{i}{\h} \hat H e^{-\frac{i}{\h} \hat H (t - t_0)} \right) \\
-    &= \frac{i}{\h} \comm{\hat H}{\hat A_H(t)}
-\end{align*}
+\begin{gather*}
+    \deriv[t]{} \hat A_H(t) = \deriv[t]{} \left( e^{\frac{i}{\h} \hat H (t - t_0)} \hat A e^{-\frac{i}{\h} \hat H (t - t_0)} \right) \\
+    = \frac{i}{\h} \hat H e^{\frac{i}{\h} \hat H (t - t_0)} \hat A e^{-\frac{i}{\h} \hat H (t - t_0)} - e^{\frac{i}{\h} \hat H (t - t_0)} \hat A \left( -\frac{i}{\h} \hat H e^{-\frac{i}{\h} \hat H (t - t_0)} \right) \\
+    = \frac{i}{\h} \comm{\hat H}{\hat A_H(t)}
+\end{gather*}
 Da cui l'equazione di Heisenberg\index{Rappresentazione di Heisenberg!eq. di Heisenberg}:
 \[
     i \h \deriv[t]{} \hat A_H(t) = \comm{\hat A_H(t)}{\hat H}
 \]
 
+Si verifica facilmente che è equivalente affermare:
+\[
+    i \h \deriv[t]{} \hat A_H(t) = \comm{\hat A}{\hat H}_H(t)
+\]
 \subsection{Proprietà di commutazione}
 Si consideri l'operatore posizione e l'operatore momento di una particella libera in 1D. Allora:
-\begin{align*}
-    \comm{\hat x}{\hat p} &= i \h
-\end{align*}
+\[
+    \comm{\hat x}{\hat p} = i \h
+\]
 Ora si cerca
 \[
     \comm{\hat x}{\hat p^2} = \hat x \hat p^2 - \hat p^2 \hat x = \hat p \comm{\hat x}{\hat p} + \comm{\hat x}{\hat p} \hat p = 2 i \h \hat p

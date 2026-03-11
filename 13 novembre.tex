@@ -53,7 +53,7 @@ Ovvero, dividendo per $\varepsilon$:
 \[
 	\H \Ket {u_n^{(1)}} + \V \Ket {u_n^{(0)}} = E_n^{(0)} \Ket {u_n^{(1)}} + E_n^{(1)} \Ket {u_n^{(0)}}
 \]
-Ora se si applica il bra $\Bra {u_n^{(0)}}$ risulta, semplificando i termini identici:
+Per dare un senso a quest'ultima equazione occorre fare un'ulteriore ipotesi sull'espansione di $\Ket {u_n^\varepsilon}$. Occorre supporre che $\braket{u_n^{(0)}}{u_n^\varepsilon} = 1$, così da avere gratuitamente che $\braket{u_n^{(0)}}{u_n^{(k)}} = 0$ per $k \geq 1$; infatti ora se si applica il bra $\Bra {u_n^{(0)}}$ risulta, semplificando i termini nulli:
 \[
 	\cancel{\Bra {u_n^{(0)}}\H \Ket {u_n^{(1)}}} + \Bra {u_n^{(0)}} \V \Ket {u_n^{(0)}} = \cancel{E_n^{(0)} \braket {u_n^{(0)}}{u_n^{(1)}}} + E_n^{(1)} \braket {u_n^{(0)}}{u_n^{(0)}} \]\[
 	E_n^{(1)} = \Bra{u_n^{(0)}} \V \Ket{u_n^{(0)}}
@@ -68,7 +68,6 @@ Ora si applica di nuovo $\bra u_n^{(0)}|$:
 \[
 	\cancel{\bra u_n^{(0)}| \H \Ket {u_n^{(2)}}} + \Bra {u_n^{(0)}} \V \Ket {u_n^{(1)}} = \cancel{E_n^{(0)} \bra u_n^{(0)}| u_n^{(2)}\ket} + E_n^{(1)} \bra u_n^{(0)}| u_n^{(1)}\ket + E_n^{(2)} \bra u_n^{(0)}| u_n^{(0)}\ket
 \]
-Per dare un senso a quest'ultima equazione occorre fare un'ulteriore ipotesi sull'espansione di $\Ket {u_n^\varepsilon}$. Occorre supporre che $\braket{u_n^{(0)}}{u_n^\varepsilon} = 1$, così da avere gratuitamente che $\braket{u_n^{(0)}}{u_n^{(k)}} = 0$ per $k \geq 1$; infatti ora si ha:
 \[
 	E_n^{(1)} \bra u_n^{(0)}| u_n^{(1)}\ket = 0 \ \ \implies \ \ E_n^{(2)} = \Bra{u_n^{(0)}} \V \Ket{u_n^{(1)}}
 \]
@@ -98,7 +97,7 @@ Questo risultato è il motivo per cui l'Hamiltoniana di partenza non deve essere
 
 Risulta poi che $\Ket {u_n^{(2)}}$ può essere espresso come:
 \[
-	\Ket {u_n^{(2)}} = \sum_{m \neq n} \frac{\Bra {u_m^{(0)}} \V \Ket {u_n^{(1)}}}{E_n^{(0)} - E_m^{(0)}} \Ket {u_m^{(0)}} = \sum_{m \neq n} \left( \sum_{k \neq n} \frac{\Bra {u_k^{(0)}} \V \Ket {u_n^{(0)}} \Bra {u_m^{(0)}} \V \Ket {u_k^{(0)}}}{(E_n^{(0)} - E_k^{(0)})(E_n^{(0)} - E_m^{(0)})} \right) \Ket {u_m^{(0)}}
+	\Ket {u_n^{(2)}} = \sum_{m \neq n} \frac{\Bra {u_n^{(0)}} \V \Ket {u_m^{(1)}}}{E_n^{(0)} - E_m^{(0)}} \Ket {u_m^{(0)}} = \sum_{m \neq n} \left( \sum_{k \neq n} \frac{\Bra {u_k^{(0)}} \V \Ket {u_n^{(0)}} \Bra {u_m^{(0)}} \V \Ket {u_k^{(0)}}}{(E_n^{(0)} - E_k^{(0)})(E_n^{(0)} - E_m^{(0)})} \right) \Ket {u_m^{(0)}}
 \]
 
 Quanto vale la norma di $\Ket {u_n^\epsilon}$?

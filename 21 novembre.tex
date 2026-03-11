@@ -1,6 +1,6 @@
 \subsection{Fermi Golden Rule} \index{Fermi Golden Rule}
 La formula data dalla regola d'oro di Fermi è finalizzata al calcolo delle probabilità di transizione tra stati quantistici in presenza di una perturbazione dipendente dal tempo. Ovviamente si tratta di un risultato della teoria perturbativa, ed è valido al primo ordine. \\
-Si consideri un sistema con una Hamiltoniana $\H_0$ e autostati $\Ket{n}$, a cui si aggiunge una perturbazione dipendente dal tempo della forma $\hat V(t) = \hat V_0 f(t)$, dove $f(t)$ è una funzione liscia che approssima la funzione gradino. Si vuole valutare l'interazzione da un livello iniziale $\Ket i$ in una serie di livelli finali molto densi $\Ket \alpha$ entro un intervallo di energie $\delta E$, con densità di stati $\rho(E)$. Allora è possibile ricavare la densità di probabilità di transizione in funzione del tempo come:
+Si consideri un sistema con una Hamiltoniana $\H_0$ e autostati $\Ket{n}$, a cui si aggiunge una perturbazione dipendente dal tempo della forma $\hat V(t) = \hat V_0 f(t)$, dove $f(t)$ è una funzione liscia che approssima la funzione gradino. Si vuole valutare l'interazzione da un livello iniziale $\Ket \vphi$ in una serie di livelli finali molto densi $\Ket \alpha$ entro un intervallo di energie $\delta E$, con densità di stati $\rho(E)$. Allora è possibile ricavare la densità di probabilità di transizione in funzione del tempo come:
 \[
 	\delta \P(t) = \int |\Bra \alpha e^{-\frac{i}{\h} \H_0 t} \Ket \vphi|^2 d\alpha \simeq \int_{\delta E} \rho(E_j) |\braket j {\psi(t)}|^2 dE_j
 \]
@@ -10,7 +10,7 @@ E, introducento la perturbazione risulta (trascurando $f(t)$ in quanto è a scal
 \]
 
 Ora è necessario trovare un'espansione approssimata semplice per questa formula. \\
-Risulta utile definire una nuova funzione $F(t,\omega)$ con delle proprietà specifiche; la sua espressione è $F(t, \omega) = \dfrac{\sin^2(\omega t/2)}{(\omega/2)^2}$, e le proprietà sono:
+Risulta utile riutilizzare i risultati trovari prima sul potenziale costante a tratti, e definire una funzione $F(t,\omega)$ con delle proprietà specifiche la cui espressione è $F(t, \omega) = \dfrac{\sin^2(\omega t/2)}{(\omega/2)^2}$. Possiede le seguenti proprietà:
 \begin{itemize}
 	\item per $\omega \rightarrow 0$ si comporta come $t^2$;
 	\item risulta che $\rint F(t,\omega) = 2\pi t$.
@@ -33,11 +33,11 @@ Che evidentemente è vero solo se l'intervallo di stati di cui si è tenuto cont
 Questa formula chiaramente non è qualitativamente ottimale, viste le molte approssimazioni e i molti supposti introdotti, quindi non è utilizzabile universalmente. Tuttavia l'informazione principale che si ottiene (ottenibile calcolando un solo integrale) è che la possibilità di passaggio da uno stato all'altro è fortemente dipendente dalla loro vicinanza energetica.
 
 \subsection{Metodo variazionale}
-Partiamo da una situazione semplice, in cui l'Hamiltoniana è espressa nella sua base come $\H = \sum_n E_n \ketbra n n$, con gli $E_n$ ordinati per energia ($E_n < E_m \Leftrightarrow n < m$). Al ché la media dell'Hamiltoniana uno stato generico è espresso come
+Partiamo da una situazione semplice, in cui l'Hamiltoniana è espressa nella sua base come $\H = \sum_n E_n \ketbra n n$, con gli $E_n$ ordinati per energia ($E_n < E_m \Leftrightarrow n < m$). Al ché la media dell'Hamiltoniana su uno stato generico è espresso come
 \[
-	\Bra \psi \H \Ket \psi = \sum_n \braket \psi {E_n} \braket \psi {E_n} > E_0 \sum_n |\braket{\psi}{n}|^2 = E_0 \sfabs{\psi}
+	\Bra \psi \H \Ket \psi = \sum_n \braket \psi {n} \braket \psi {n} E_n \geq E_0 \sum_n |\braket{\psi}{n}|^2 = E_0 \sfabs{\psi}
 \]
-Che significa $E_0 < \braketin \psi \H \psi$ (visto che gli stati sono normalizzati).\\
+Che significa $E_0 \leq \braketin \psi \H \psi$ (visto che gli stati sono normalizzati).\\
 In sostanza si ha che più si avvicinano le due quantità, più si è vicini alla unica soluzione, ovvero il ground state.\\
 Il metodo variazionale consiste proprio nel cercare una stima del ground state partendo da una funzione d'onda parametrica in una rappresentazione a piacere e minimizzandone l'energia. Vediamo un esempio.
 

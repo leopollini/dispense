@@ -28,9 +28,9 @@ Queste informazioni sono sufficienti per formulare anche questi altri fatti:
 	\item $\hat J^2 = \hat J_z^2 + \half \l \hat J_+ \hat J_- - \hat J_-\hat J_+ \r$
 	\item $\hat J_-\hat J_+ = \hat J^2 - \hat J_z^2 - \h \hat J_z$
 \end{itemize}
-Gli operatori $\hat J_\pm$ definiti nel secondo punto sono i \textit{ladder operators}\index{Ladder operator}, che risultano molto comodi in certi tipi di formulazioni.
+Gli operatori $\hat J_\pm$ definiti nel secondo punto sono i \textit{ladder operators}\index{Ladder operator}, che risultano molto comodi in certi tipi di problemi. Sono un po' come gli operatori di costruzione e distruzione definiti per l'oscillatore armonico.
 
-A questo punto si può iniziare a ragionare sullo spettro e su una possibile base per questi operatori; dal fatto che $[\hat{J}^2, \hat{J}_z]$ si deve avere che esiste una base che diagonalizza sia $\hat{J}^2$ che $\hat{J}_z$, i cui autostati saranno chiamati
+A questo punto si può iniziare a ragionare sullo spettro e su una possibile base per questi operatori; dal fatto che $[\hat{J}^2, \hat{J}_z] = 0$ si deve avere che esiste una base che diagonalizza sia $\hat{J}^2$ che $\hat{J}_z$, i cui autostati saranno chiamati
 \[
 	\Ket {jm}
 \]
@@ -39,13 +39,11 @@ Al ché possiamo dire che:
 	\hat J^2\Ket {jm} = \h^2j(j+1)\Ket {jm} \\
 	\hat J_z\Ket {jm} = \h m\Ket {jm}
 \end{align*}
-con $jm \in \R$. È importante notare che il legame tra $j$ e $m$ dentro il ket e quelli fuori non è matematico (per ora): quelli dentro sono solo dei tag. Ora ricaviamo questi parametri:
+con $j,m \in \R$. È importante notare che il legame tra $j$ e $m$ dentro il ket e quelli fuori non è matematico (per ora): quelli dentro sono solo dei tag. Ora ricaviamo questi parametri:
 \[
-	\lavg[jm]{\hat J^2_i}= \vabs{\hat J_i^2 \Ket {jm}} \geq 0 \ \  \implies \ \  j \geq 0
-\]
-Non si perdono informazioni scivendo $\lambda$ come $j(j+1)$, allora:
-\[
-	\lavg[jm]{\hat J_+ \hat J_-} = \lavg[jm]{\hat J^2 - \hat J_z  + \h \hat J_z} = \h^2\left[ j(j+1) - m^2 + m \right] = \h^2 \left[ (j+\half)^2 - (m-\half)^2 \right]
+	\lavg[jm]{\hat J^2_i}= \vabs{\hat J_i^2 \Ket {jm}}\cdot\vabs{\Ket {jm}} \geq 0 \ \  \implies \ \  j \geq 0
+\]\[
+	\lavg[jm]{\hat J_+ \hat J_-} = \lavg[jm]{\hat J^2 - \hat J_z^2  + \h \hat J_z} = \h^2\left[ j(j+1) - m^2 + m \right] = \h^2 \left[ (j+\half)^2 - (m-\half)^2 \right]
 \]
 Ma si ha anche che $\hat J_+^\dag = \hat J_-$, quindi $\hat J_+\hat J_-$ è autoaggiunto, e il suo valor medio deve essere positivo:
 \[
@@ -63,11 +61,11 @@ ovvero $\hat J_\pm\Ket {jm}$ è ancora un autovetore di $\hat J^2$ (e anche di $
 \]
 che mostra che $\hat J_-$ può "abbassare" l'autovalore di $\Ket {jm}$ rispetto a $\hat J_z$. Similmente per $\hat J_+$ che risulta che lo "alza". Quindi potremmo scrivere:
 \[
-	\hat J_\pm \Ket {jm} = c_\pm \Ket {jm \pm 1}
+	\hat J_\pm \Ket {jm} = c_\pm \Ket {j(m \pm 1)}
 \]
 con $c_\pm$ valori da trovare. Risulta $c_\pm = \h \sqrt{j(j+1) - m(m\pm1)}$.
 
-Ora, sulla base dell'ultima affermazione, risulta che è quasi sempre possibile alzare e abbassare a piacere le $m$, ottenendo una costruzione per infiniti stati, con $\abs m > j$! Questo è assurdo, quindi è necessario che le $m$ passino sia da $j$ che da $-j$ (cosicchè rispettivamente $\hat J_+$ e $\hat J_-$ annullino lo stato), il ché è possibile solo se $j$ è semintero, e m altrettanto. \\
+Ora, sulla base dell'ultima affermazione, risulta che è quasi sempre possibile alzare e abbassare a piacere le $m$, ottenendo una costruzione per infiniti stati, con $\abs m > j$! Questo è assurdo, quindi è necessario che le $m$ passino sia da $j$ che da $-j$ (cosicchè rispettivamente $\hat J_+$ e $\hat J_-$ annullino lo stato), il ché è possibile solo se $j$ è intero o semintero, e m altrettanto. \\
 E siccome tutte queste sono operazioni lineari su spazi (fissato $j$) a dimensione finita, gli operatori $\hat J^2$ e $\hat J_z$ possono essere ricondotti a delle matrici.
 
 \subsubsection*{Esempio: j = 1/2}

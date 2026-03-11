@@ -10,7 +10,7 @@ In questa guida si utilizzerà la definizione tipica della meccanica relativisti
 
 \subsubsection*{Meccanica Analitica}
 
-La \MQ vedrà moltissimi usi e applicazioni della meccanica classinca analitica, in particolare della meccanica Hamiltoniana.\\
+La \MQ vedrà moltissimi usi e applicazioni della meccanica classica analitica, in particolare della meccanica Hamiltoniana.\\
 Quindi si ricordano alcuni concetti fondamentali:\\
 (Approccio Lagrangiano)
 \begin{itemize}
@@ -27,7 +27,7 @@ Quindi si ricordano alcuni concetti fondamentali:\\
 \begin{itemize}
 	\item Trasformazione di Legendre: da Lagrangiano ad Hamiltoniano. \index{Trasformazione di Legendre}
 	\[
-		H(q_i, p_i, t) = \sum_i p_i \dot q_i - L(q_i, \dot q_i, t)
+		H(q_i, p_i, t) = \sup_v p_i \cdot v - L(q_i, v, t)
 	\]
 	\item Equazioni di Hamilton: \index{Equazioni di Hamilton}
 	\[
@@ -63,7 +63,7 @@ Le parentesi di Poisson sono uno strumento essenziale per generare una classe d'
 % Vediamo ora un esempio tipico di problema classico risolvibile facilmente con i concetti di meccanica Analitica.
 % \subsection{Problema dei due corpi: soluzione di Newton} \index{Problema dei due corpi}
 
-Fino a qui in sostanza si parriva al più alla dinamica delle particelle. Ora è necessario introdurre la dinamica delle onde, in quanto la \MQ si basa pesantemente sulle proprietà delle onde.
+Fino a qui in sostanza si arriva al più alla dinamica delle particelle. Ora è necessario introdurre la dinamica delle onde, in quanto la \MQ si basa pesantemente sulle proprietà delle onde.
 
 
 
@@ -78,8 +78,8 @@ da cui
 \[
 	\Lap \vect E - \invcs \Vstderiv{E} = 0
 \]
-ovvero che il campo elettrico nel vuoto si comporta in accordo con l'equazione delle onde.\\
-Si può dimostrare lo stesso per il campo magnetico.
+ovvero che il campo elettrico nel vuoto si comporta in accordo con l'equazione delle onde, con velocità di propagazione uguale a $c$ (velocità della luce).\\
+Si può dimostrare lo stesso per il campo magnetico procedendo allo stesso modo.
 
 \subsubsection*{Da \texorpdfstring{$(\vect E, \vect B)$}{} a \texorpdfstring{$(V, \vect A)$}{} }
 Siccome si ha che $\vect E$ è un campo irrotazionale e $\vect B$ è un campo solenoidale, si può fare uso del teorema di Helmholtz per esprimere i campi in funzione di un potenziale scalare $V$ e di un potenziale vettoriale $\vect A$:
@@ -138,7 +138,7 @@ Al chè di può dimostrare che il gauge di Lorentz è una classe di gauge, tali 
 
 \subsection{... Alla Dinamica dei pacchetti d'onda}
 È necessario introdurre ora un nuovo strumento essenziale per comprendere la dinamica delle onde reali: la Trasformata di Fourier.
-\fidaty
+
 \begin{definizione}[Trasformata di Fourier] \index{Trasformata di Fourier}
 Data una funzione $f$ integrabile da $\R^n$ in $\R^n$, esiste la funzione $\tilde f$ tale che
 \[
@@ -151,7 +151,7 @@ in particolare si può dare un'espressione a $\tilde f$:
 e si dice che $\tilde f$ è nel dominio delle frequenze, mentre $f$ è nel dominio funzione.
 \end{definizione}
 
-Risulta tra l'altro che campo Magnetico e campo Elettrico sono integrabili fintanto che l'energia totale del campo sia finita, quindi si può applicare la trasformata di Fourier ai campi elettromagnetici (in particolare sono entrambi in $L^2$ in quanto $2W = \int (|\vect E|^2 + |\vect B|^2) dV < \infty$).
+Risulta tra l'altro che campo Magnetico e campo Elettrico sono integrabili fintanto che l'energia totale del campo sia finita, quindi si può applicare la trasformata di Fourier ai campi elettromagnetici (in particolare sono entrambi in $L^2$ in quanto $2W = \int (|\vect E|^2 + |\vect B|^2) dV < \infty$). La trasformata di Fourier è molto potente in quanto permette di generare distribuzioni di onde di cui è ben definita l'energia (teorema di Parseval)
 
 Si applichi per esercizio la definizione al potenziale vettore. [Soluzione: quel che risulta è che la trasformata di Fourier del potenziale vettoriale soddisfa l'equazione delle onde nello spazio delle frequenze, e in particolare permette di definire la relazione di dispersione $\omega = c|\vect k|$.]
 
@@ -165,7 +165,9 @@ dove $\avg A$ è la media sullo stato (o a volta la media temporale, in base al 
 	\avg A \ = \rnint \psi^*(x)A(x)\psi(x) dx
 \]
 In caso di ambiguità è opportuno indicare il fatto che la media è fatta sullo stato $\psi(x)$ con $\avg[\psi] A$.\\
-È necessario notare che non è detto che $A$ sia uno scalare: nel caso in cui lo fosse è chiaro che è possibile raccogliere grazie alla proprietà commutativa il prodotto $\psi^*(x)\psi(x) = |\psi(x)|^2$; altrimenti è necessario procedere nel modo definito dall'operatore (per esempio l'operatore $\hat p = -i\hslash\deriv[x]{}$ viene applicato solo alla $\psi(x)$ di destra, modificandone il comportamento). La notazione estesa è $\bra \psi | A | \psi \ket$.
+È necessario notare che non è detto che $A$ sia uno scalare: nel caso in cui lo fosse è chiaro che è possibile raccogliere grazie alla proprietà commutativa il prodotto $\psi^*(x)\psi(x) = |\psi(x)|^2$; altrimenti è necessario procedere nel modo definito dall'operatore (per esempio l'operatore $\hat p = -i\hslash\deriv[x]{}$ viene applicato solo alla $\psi(x)$ di destra, modificandone il comportamento). La notazione estesa è $\bra \psi | A | \psi \ket$.+
+
+Più avanti verrà data una definizione formale di stato.
 
 \subsubsection*{Trasformata della Gaussiana} \index{Trasformata di Forurer ! Gaussiana}
 Siccome la gaussiana è tanto comoda risulta utile costruire la sua trasformata di Fourier. Si consideri la gaussiana unidimensionale:
@@ -177,7 +179,7 @@ Allora la sua trasformata di Fourier risulta essere:
 	\tilde f(k) = A \sigma \sqrt{2 \pi} e^{-\frac{\sigma^2 k^2}{2}}
 \]
 
-Si noti che la trasformata di Fourier di una gaussiana è ancora una gaussiana, con varianza inversamente proporzionale a quella della gaussiana di partenza.
+Si noti che la trasformata di Fourier di una gaussiana è ancora una gaussiana, con varianza ($\sigma$) inversamente proporzionale a quella della gaussiana di partenza.
 
 Si calcoli per esercizio la varianza dell'identità sulla gaussiana (usualmente indicata con $\sigma^2 = \var x^2$), e si dimostri la validità, chiamata $\tilde \sigma^2 = \var k^2$ la varianza dell'identità sulla trasformata di Fourier della gaussiana, del prodotto $\var \sigma \var \tilde \sigma = 1$.
 
@@ -185,7 +187,7 @@ Si calcoli per esercizio la varianza dell'identità sulla gaussiana (usualmente 
 La funzione Delta di Dirac $\delta(x)$ è, in parole povere, una funzione che fa zero ovunque tranne in 0, dove fa infinito. Per avere una definizione valida di questa idea è necessario procedere come segue:
 \begin{definizione}[Delta di Dirac]
 	
-La delta di Dirac può essere definita come il limite di una successione di funzioni gaussiane normalizzate di varianza via via decrescente:
+La delta di Dirac può essere definita come il limite di una successione di funzioni gaussiane normalizzate di varianza via via decrescente e tendente a 0:
 
 Sia $g_n(x)$ una successione di gaussiane definite come:
 \[

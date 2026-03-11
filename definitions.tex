@@ -1,4 +1,8 @@
+\newif\ifbuild
+% \buildtrue % comment in out for faster compile
+
 \usepackage[italian]{babel}
+% \usepackage{indentfirst}
 
 % Set page size and margins
 % Replace `letterpaper' with `a4paper' for UK/EU standard size
@@ -29,7 +33,11 @@
 \usepackage{balance}
 \usepackage{multicol}
 
+
+\ifbuild
 \usepackage{imakeidx}
+\fi
+
 \usepackage{cancel}
 
 \usepackage{pgfplots} 
@@ -51,16 +59,41 @@
 
 \newcommand{\tab}{\vspace{0.8cm}}
 
+\newcommand{\subsubindex}[1]{\subsubsection*{#1}\index{#1}}
+\newcommand{\subindex}[1]{\subsection*{#1}\index{#1}}
+\newcommand{\subindexx}[1]{\subsection{#1}\index{#1}}
+\newcommand{\bfindex}[2][]{\textbf{#2}\index{#1 #2}}
+
+% Astro stuff
+\renewcommand{\sec}{^{\prime\prime}}
+
+% Topo stuff
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\topo}[1][X]{(#1,\tau)}
+\newcommand{\closed}[1]{\overline{#1}}
+\newcommand{\inter}[1]{\mathring{#1}}
+\newcommand{\priv}{\backslash}
+\newcommand{\front}{\partial}
+% \newcommand{}{def}
+
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}
+\theoremstyle{definition}
+\newtheorem*{lemma}{Lemma}
+\newtheorem*{definizionee}{Definizione}
+\newtheorem*{osservazione}{Osservazione}
+
 % Fast symbols (\newcommand is better than \def because it is always evaluated)
 \newcommand{\CHI}{\boldsymbol{\chi}}
 \newcommand{\vepsi}{\varepsilon}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Co}{\mathcal{C}}
 \newcommand{\K}{\mathbb{K}}
 \renewcommand{\L}{\mathcal{L}}
 \newcommand{\M}{\mathcal{M}}
-\newcommand{\Id}{\hat{Id}}
+\newcommand{\Id}{\hat Id}
 \newcommand{\A}{\hat A}
 \newcommand{\B}{\hat B}
 \newcommand{\U}{\hat{\mathcal{U}}}
@@ -70,9 +103,9 @@
 \renewcommand{\S}{\hat{S}}
 \newcommand{\J}{\vect{J}}
 \newcommand{\Tr}{\text{Tr}}
-\newcommand{\hr}{\hat {\rho}}
 \renewcommand{\l}{\left(}
 \renewcommand{\r}{\right)}
+\newcommand{\hro}{\hat \rho}
 \newcommand{\invc}{\frac{1}{c}}
 \newcommand{\invcs}{\frac{1}{c^2}}
 \newcommand{\fourierconst}[1][n]{\frac{1}{(2 \pi)^{#1/2}}}
@@ -81,7 +114,6 @@
 \newcommand{\vx}{\vec{x}}
 \newcommand{\evx}{\evec{x}}
 \newcommand{\half}{\frac{1}{2}}
-\newcommand{\quart}{\frac{1}{4}}
 \newcommand{\hhalf}{\frac{\hslash}{2}}
 \newcommand{\thhalf}{$\hslash$/2}
 \newcommand{\hh}{\frac{\hslash}{\sqrt{2}}}
@@ -98,9 +130,10 @@
 \newcommand{\Nd}{\Bra {\ \downarrow}}
 \renewcommand{\u}{\uparrow}
 \renewcommand{\d}{\downarrow}
+\newcommand{\hr}{\hat{\rho}}
 
-\newcommand{\vhat}[1]{\vec \hat #1}
-\newcommand{\vthat}[1]{\vect \hat #1}
+\newcommand{\vhat}[1]{\vec {\hat #1}}
+\newcommand{\vthat}[1]{\vect {\hat #1}}
 
 % Vector notations
 \newcommand{\vect}[1]{\vec{\textbf{#1}}}
@@ -163,6 +196,7 @@
 \newcommand{\avg}[2][]{\bra#2\ket_{#1}}
 \newcommand{\lavg}[2][]{\Bra{#1}#2\Ket{#1}}
 \newcommand{\abs}[1]{|#1|}
+\renewcommand{\a}[1]{|#1|}
 \newcommand{\fabs}[1]{||#1||}
 \newcommand{\vabs}[1]{||#1||}
 \newcommand{\sabs}[1]{|#1|^2}
@@ -181,9 +215,11 @@
 \newtheorem{definizione}{Definizione}
 \newtheorem{proposizione}{Proposizione}
 
-\def\fidaty {
-% \begin{wrapfigure}{r}{5.5cm}
-%     \centering
-%     \includegraphics[width=0.2\textwidth]{images/Fidaty.png}
-% \end{wrapfigure}
+\newcommand{\fidaty}{
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.4\textwidth]{images/Fidaty.png}
+\end{figure}
 }
+
+\newcommand{\limepsi}[1][0]{\lim_{\varepsilon \to #1}}
