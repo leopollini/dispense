@@ -1,0 +1,82 @@
+\subsection{Potenziale nei nuclei atomici}
+Le interazioni nucleari forti hanno un potenziale radiale ben approssimato da (\bfindex{Potenziale di Yukawa})
+\[
+    V(r) = V_0 \frac{e^{-\mu r}}{\mu r}
+\]
+Al ché l'espressione di $f$ è calcolabile:
+\[
+	f_b = - \frac{2m}{\h^2} \inv{q^2} V_0 \int r \Im( e^{i\a r q} \frac{e^{-\mu r}}{\mu r}) dx'
+\]
+che risulta:
+\[
+    f_b = - \frac{2m V_0}{\mu \h^2} \inv{q^2 + \mu^2}
+\]
+dove $q = 4 k^2 \sin(\theta/2)$. Allora per la sezione d'urto differenziale risulta:
+\[
+    \deriv[\omega]{\sigma} = \l\frac{2m V_0}{\mu \h^2}\r^2\l\inv{\mu ^2 + 4k^2\sin^2(\theta/2)}\r^2
+\]
+Il potenziale coulombiano si ottiene mandando $m$ a 0 e conservando la quantità $\frac{V_0}{\mu} = zz'e^2$, che sono i numeri atomici delle particelle interagenti (target e fascio incidente).
+
+Rutherford dice:
+\[
+    \deriv[\omega]{\sigma} = \l\frac{2mzz'e^2}{\h^2}\r^2 \inv{16k^4\sin^4(\theta/2)}
+\]
+Se poi si precisano $p = \h k$ e $E_k = \frac{p^2}{2m}$ allora:
+\[
+    \deriv[\omega]{\sigma} = \l \frac{zz'e^2}{4E_k} \r^2 \inv{\sin^4(\theta/2)}
+\]
+che coincide coi calcoli classici! Si ricorda che abbiamo fatto le seguenti approssimazioni:
+\begin{itemize}
+    \item Espansione di Dyson troncata al primo ordine;
+    \item $\inv{\abs{x - x'}} \simeq \inv r$
+    \item Altro?
+\end{itemize}
+
+Risulta in fatto figo: nel caso della sfera rigida risulta che la sezione d'urto totale nel caso classico è $\sigma_c = \pi R^2$, mentre nel caso quantistico fa $\sigma_q = 4\pi R^2$! Si passa dall'ombra della sfera alla superficie intera: questo effetto si chiama \bfindex{Quantum Sniper}, perché in sostanza non ci si può nascondere da una particella quantistica dietro a una sfera rigida.
+
+
+\section{Particelle Costituenti}
+Una delle ipotesi essenziali sulle particelle subatomiche è che sono tutte uguali, distinguibili solo da una serie finita di caratteristiche (posizione, momento, spin, ...).
+Si introduce prima l'\bfindex{Operatore di Scambio}:
+\[
+    P_{ab} \Ket {a,b,c,d,...} = \Ket {b,a,c,d,...}
+\]
+Evidentemente $P_{ij}^2 = \Id$. Questo opeartore è utile per distinguere tra le particelle i bosoni e i fermioni. I \bfindex{Bosoni} sono tali da avere autovalore $+1$ sotto operatore di scambio $P_{ii}$, mentre i \bfindex{Fermioni} hanno autovalore $-1$. Si deriva una versione informale del principio di esclusione di pauli: se supponiamo due particelle nello stesso stato, lo stato complessivo è $\Ket {\psi,\psi}$, ma se le due particelle sono fermioni allora si ha:
+\[
+    P_{12} \Ket {\psi, \psi} = \Ket {\psi, \psi} \ \ \text e \ \ P_{11} \Ket {\psi, \psi} = -\Ket {\psi, \psi}
+\]
+che boh non va bene. Per i bosoni invece al contrario è possibile sovrapporsi, infatti esiste il \textbf{condensato di Bose-Einstein}, in cui un po' di bosoni sono lì.\\
+Ritulta anche che i bosoni hanno spin intero e i fermioni hanno spni semintero.
+
+\subsection{Elettrone}
+Scoperti da Thombson nel 1897 aveva creato dei raggi catodici (di elettroni) con un filo caldo.\\
+L'\bfindex[Elettrone !]{Esperimento di Thombson} fu ideato da Thombson per calcolare il rapporto carica-massa dell'elettrone, approfittando della forza di Lorentz e delle traiettorie circolari. Calcolando i raggi delle traiettorie eccetera si può fare questa misurazione.\\
+Poi l'\bfindex[Elettrone !]{Esperimento di Millican} permise anche di calcolarne la carica facendo cadere delle particelle piccole.
+\begin{gather*}
+    m_e \simeq 0.5 MeV/c^2 \\
+    q_e \simeq 1.6\cdot 10^{-19} C \\
+    \text{spin } 1/2
+\end{gather*}
+
+\subsection*{Nucleoni}
+Studiati da Rutherford nel 1911. Si scoprì che la massa dell'atomo è principalmente raccolta in una piccola regione, detta nucleo. Il nucleo contiene tutte e sole le cariche positive dell'atomo.
+\subsection{Protoni}
+Sempre Rutherford, 1919. Scattering \textit{alpha}: nuclei di elio contro azoto, si ottiene ossigeno più un protone.
+\begin{gather*}
+    m_p \simeq 938.2 MeV/c^2 \simeq 1840 m_e \\
+    q_p \simeq 1.6\cdot 10^{-19} C \\
+    \text{spin } 1/2
+\end{gather*}
+Risulta che è piò facile studiare studiare il protone tramite la molecola d'idrogeno, con due protoni. Siccome entrambi i protoni hanno spin 1/2, risulta che il sistema della molecola ammette un "\bfindex{Tripletto di spin}", con spin totale $=1$, e un "\bfindex{Singoletto dispin}", con spin totale $=0$.\\
+Una volta si supponeva che questi fossero due tipi diversi di molecola (chiamati rispettivamente ortoidrogeno\index{Ortoidrogeno} e paraidrogeno\index{Paraidrogeno}). In realtà sono solo diversi stati possibili, distinguibili dal fatto che il primo è simmetrico sotto scambio di spin dei protoni (provare per credere!) e antisimmetrico sotto scambio di posizione dei protoni (funzioni d'onda dispari), mentre l'altro viceversa.
+
+\subsection{Neutroni}
+Scoperti dopo, principalmente perché non hanno carica, da Bothe e Becker (pensavano che fossero fotoni, poi Marie Curie e Joliot scoprirono che erano altra roba). Possono decadere in protoni (decadimento $\beta$), e si comportano in manierea simile ad essi. Per questo si trovano assieme nel nucleo.
+\begin{gather*}
+    m_n \simeq 939.6 MeV/c^2 \simeq 1860 m_e \\
+    q_n = 0 \\
+    \text{spin } 1/2
+\end{gather*}
+\tab
+
+E basta. Si possono misurare le masse degli ioni tramite spettrofrafo di massa: un fascio attraversa un selettrore di velocità e un campo elettromagnetico rettificatore, poi un altro campo magnetico devia le particelle in base alla carica; poi misurando la curvatura si deriva la massa.

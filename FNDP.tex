@@ -1,0 +1,34 @@
+\documentclass{article}
+
+\newif\ifbuild
+% \buildtrue % comment in out for faster compile
+
+\input{definitions.tex}
+
+
+\title{Appunti Fisica dei Nuclei e delle Particelle}
+\author{Leoleo Polni}
+
+\makeindex
+\begin{document}
+\maketitle
+
+\ifbuild
+\tableofcontents
+\fi
+
+\fancyhead[C]{5 Marzo}
+\input{5 marzo.tex}     % Introduzione, Sattering classico e quantistico
+\fancyhead[C]{6 Marzo}
+\input{6 marzo.tex}     % Continua
+\fancyhead[C]{12 Marzo}
+\input{12 marzo.tex}    % Continua. Proprietà dei nuclei atomici
+\newpage
+\fancyhead[C]{13 Marzo}
+\input{13 marzo.tex}    % Momento angolare nucleare
+
+
+\ifbuild
+\printindex
+\fi
+\end{document}

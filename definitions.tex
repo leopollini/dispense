@@ -1,4 +1,8 @@
+% \newif\ifbuild
+% \buildtrue % comment in out for faster compile
+
 \usepackage[italian]{babel}
+% \usepackage{indentfirst}
 
 % Set page size and margins
 % Replace `letterpaper' with `a4paper' for UK/EU standard size
@@ -29,7 +33,11 @@
 \usepackage{balance}
 \usepackage{multicol}
 
+
+\ifbuild
 \usepackage{imakeidx}
+\fi
+
 \usepackage{cancel}
 
 \usepackage{pgfplots} 
@@ -51,14 +59,37 @@
 
 \newcommand{\tab}{\vspace{0.8cm}}
 
+\newcommand{\subsubindex}[1]{\subsubsection*{#1}\index{#1}}
+\newcommand{\subindex}[1]{\subsection*{#1}\index{#1}}
+\newcommand{\subindexx}[1]{\subsection{#1}\index{#1}}
+\newcommand{\bfindex}[2][]{\textbf{#2}\index{#1 #2}}
+\newcommand{\itindex}[2][]{\textbf{#2}\index{#1 #2}}
+
 % Astro stuff
 \renewcommand{\sec}{^{\prime\prime}}
+
+% Topo stuff
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\topo}[1][X]{(#1,\tau)}
+\newcommand{\closed}[1]{\overline{#1}}
+\newcommand{\inter}[1]{\mathring{#1}}
+\newcommand{\priv}{\backslash}
+\newcommand{\front}{\partial}
+% \newcommand{}{def}
+
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}
+\theoremstyle{definition}
+\newtheorem*{lemma}{Lemma}
+\newtheorem*{definizionee}{Definizione}
+\newtheorem*{osservazione}{Osservazione}
 
 % Fast symbols (\newcommand is better than \def because it is always evaluated)
 \newcommand{\CHI}{\boldsymbol{\chi}}
 \newcommand{\vepsi}{\varepsilon}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Co}{\mathcal{C}}
 \newcommand{\K}{\mathbb{K}}
 \renewcommand{\L}{\mathcal{L}}
@@ -92,9 +123,18 @@
 \newcommand{\var}{\Delta}
 \newcommand{\ket}{\rangle}
 \newcommand{\bra}{\langle}
+\newcommand{\vpos}{\Ket {x,y,z}}
+\newcommand{\vmom}{Ket {p_x, p_y, p_z}}
+\newcommand{\Up}{\Ket {\uparrow\ }}
+\newcommand{\Pu}{\Bra {\ \uparrow}}
+\newcommand{\Dn}{\Ket {\downarrow\ }}
+\newcommand{\Nd}{\Bra {\ \downarrow}}
+\renewcommand{\u}{\uparrow}
+\renewcommand{\d}{\downarrow}
+\newcommand{\hr}{\hat{\rho}}
 
-\newcommand{\vhat}[1]{\vec \hat #1}
-\newcommand{\vthat}[1]{\vect \hat #1}
+\newcommand{\vhat}[1]{\vec {\hat #1}}
+\newcommand{\vthat}[1]{\vect {\hat #1}}
 
 % Vector notations
 \newcommand{\vect}[1]{\vec{\textbf{#1}}}
@@ -135,6 +175,7 @@
 % Operators as functions
 \renewcommand{\H}{\hat{H}}
 \renewcommand{\P}{\mathcal P}
+\newcommand{\Hilb}{\mathcal{H}}
 \newcommand{\SG}[1]{\hat{S}_{#1}}
 \newcommand{\tderiv}[1]{\frac{\partial #1}{\partial t}}
 \newcommand{\Vtderiv}[1]{\frac{\partial\vect #1}{\partial t}}
@@ -156,6 +197,7 @@
 \newcommand{\avg}[2][]{\bra#2\ket_{#1}}
 \newcommand{\lavg}[2][]{\Bra{#1}#2\Ket{#1}}
 \newcommand{\abs}[1]{|#1|}
+\renewcommand{\a}[1]{|#1|}
 \newcommand{\fabs}[1]{||#1||}
 \newcommand{\vabs}[1]{||#1||}
 \newcommand{\sabs}[1]{|#1|^2}
@@ -164,6 +206,7 @@
 \newcommand{\crossToScalket}[3]{\braket{#2}{#3}\Ket{#1}}
 \newcommand{\inv}[1]{\frac{1}{#1}}
 \newcommand{\comm}[2]{\left[#1, #2\right]}
+\newcommand{\Kp}[1][]{\Ket {\psi_{#1}}}
 
 % Other shortcurs
 \newcommand{\vphi}{\varphi}
@@ -173,9 +216,11 @@
 \newtheorem{definizione}{Definizione}
 \newtheorem{proposizione}{Proposizione}
 
-\def\fidaty {
-% \begin{wrapfigure}{r}{5.5cm}
-%     \centering
-%     \includegraphics[width=0.2\textwidth]{images/Fidaty.png}
-% \end{wrapfigure}
+\newcommand{\fidaty}{
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.4\textwidth]{images/Fidaty.png}
+\end{figure}
 }
+
+\newcommand{\limepsi}[1][0]{\lim_{\varepsilon \to #1}}

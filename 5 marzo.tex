@@ -1,0 +1,182 @@
+\section{Preambolo}
+\subsubsection*{Scattering Theory}
+I processi di scattering sono lo scontro di due particelle. I parametri dell'esperimento sono:
+\begin{itemize}
+	\item Parametro d'impatto, ovvero la distanza tra la retta su cui giace il fascio incidente e la particella target (supponendo che la particella sia piccola)
+	\item Angolo di scattering.
+\end{itemize}
+\begin{center}
+	\begin{tikzpicture}[scale=1.5]
+		% Target particle
+		\fill[blue] (0,0) circle (0.15);
+		\node[below] at (0,-0.4) {Target};
+		
+		% Incident beam
+		\draw[->, thick] (-3,0.5) -- (-0,0.5);
+		\draw[dashed] (0,0.5) -- (1,0.5);
+		\node[above] at (-2,1.2) {Fascio incidente};
+		
+		% Impact parameter
+		\draw[dashed] (0,0) -- (0,0.5);
+		\draw[dashed] (-3,0) -- (0,0);
+		\node[left, red] at (0,0.3) {$b$};
+		
+		% Scattered particle trajectory
+		\draw[->, thick] (0,0.5) -- (1.5,1.8);
+		\node[right] at (1.6,1.8) {Particella scatterata};
+		
+		% Deflection angle
+		\node[green] at (0.3,0.6) {$\theta$};
+	\end{tikzpicture}
+\end{center}
+
+Dal punto di vista teorico si suppongono i seguenti fatti:
+\begin{itemize}
+	\item Il fascio incidente è collimato;
+	\item Tutti gli urti sono elastici;
+	\item L'interazione tra fascio incidente e target è localizzata in una regione molto piccola.
+\end{itemize}
+
+\subsubsection*{Target sfera rigida}
+Il modello più semplice è quello in cui si assume che il target è identificato da una sfera piccola impenetrabile. In questa condizione è facile calcolare l'angolo di scattering e tutto il resto.
+
+\subsubsection*{Sezione d'urto differenziale}
+Nel caso di un target generale, si definisce la sezione d'urto differenziale come il numero di particelle scatterate che attraversano un certo angolo solido:
+\[
+	D(\theta) = \deriv[\omega]{\sigma} \ , \ \ d\omega = \sin(\theta)d\theta d\vphi \]\[
+	D(\theta) = \frac{b}{\sin \theta}\abs{\deriv[\theta]{b}}
+\]
+In sostanza serve a stimare quanto è uniforme la deflessione.
+\subsubsection*{Luminosità}
+Con Luminosità ($L$) s'intende il numero di particelle del fascio incidente passanti per unit d'area, nel tempo. In sostanza la derivata del flusso:
+\[
+	L = \deriv[\sigma]{N}
+\]
+Al ché:
+\[
+	D(\theta) = \half \deriv[\omega]{N}
+\]
+
+\subsubsection*{Terget sfera a potenziale centrale: caso Coulomb}
+Se si pone $V(r) = k\frac{q}{r}$. La soluzione è data dalla forula di Rutherford:
+\[
+	\deriv[\omega]{\sigma} \propto \inv{\sin^4 \frac{\theta}{2}}
+\]
+tuttavia risulta anche che:
+\[
+	\sigma = \int \deriv[\omega]{\sigma}d\omega = +\infty
+\]
+Questo "difetto" viene dal fatto che a livello teorico non si può fuggire al potenziale coulombiano. (?)
+
+\subsection{Scattering Quantistico}
+È necessario assumere che lo stato del fascio incidente è stato assegnato nel passato, e che si ha un'Hamiltoniana libera.:
+\[
+	\H_0 = \frac{\hat p^2}{2m}\ ,\ \ \H_0\Ket \psi = E \Ket \psi
+\]
+Ora si "accende" il potenziale $\V$ provocato dalla presenza del target. È possibile scrivere:
+\[
+	\Ket \psi = \inv{E-\H_0}\V\Ket \psi + \Ket \vphi
+\]
+dove, pre-urto, $\Ket \vphi = \Ket \psi$, ovvero quanto $\V$ è ancora nullo: nonostante la scrittura impropria si può comunque accettare perchè sì.
+\fidaty
+
+Tuttavia $\H_0$ ed $E$ sono pressoché la stessa cosa, dal punto di vista di $\Ket \psi$, quindi è necessario introdurre una regolarizzazione. L'attuazione è introdurre un piccolo parametro definito a piacere che verrà poi fatto tendere a 0:
+\[
+	\Ket {\psi ^\pm }= \lim_{\varepsilon \to 0} \inv{E-\H_0 \pm i\varepsilon}\V\Ket \psi + \Ket \vphi
+\]
+Questa forma è detta equazione di Lippmann-Schninger. Passando alla rappresentazione delle posizione risulta:
+\[
+	\braket{x}{\psi^\pm} = \Bra x \limepsi \inv{E-\H_0 \pm i\varepsilon}\V\Ket \psi + \braket x \vphi
+\]
+che si può espandere in:
+\[
+	\braket{x}{\psi^\pm} = \int \Bra x \limepsi \inv{E-\H_0 \pm i\varepsilon}\ketbrabra{x'}\V\Ket \psi dx' + \braket x \vphi
+\]
+aggiungendo una completezza. Evidentemente l'integrale è fatto solo nella zona d'interazione, fuori dalla quale $V$ è pressoché nullo. L'elemento
+\[
+	\Bra x \inv{E-\H_0 \pm i\varepsilon}\Ket x
+\]
+è detto \textbf{propagatore}, solitamente scritto come $\frac{2n}{\h^2}G(x,x')$. Risulta che le $\Ket {\psi^\pm}$ sono delle onde "outgoing" (+) e "ingoing" (-). Evidentemente le onde fisiche sono quelle outgoing. L'espressione di $G$ si può ottenere tramite il Teorema dei Residui; risulta (applicato il limite):
+\[
+	G^\pm (x,x') = -\inv{4\pi \abs {x - x'}}e^{\pm i k \cdot (x-x')}
+\]
+Se poi si suppone che $\V$ sia un potenziale locale (overro $\braketin{x}{\V}{x'} = V(x)\braket{x}{x'}$) risulta:
+\[
+	\Bra x \V\Ket \psi = \int \braketin{x}{\V}{x'} \braket{x}{\psi^\pm} = V(x) \braket{x}{\psi^\pm} 
+\]
+Assemblando:
+\[
+	\braket{x}{\psi^\pm} =  - \int \frac{2m}{4\pi\h^2 \abs {x-x'}}e^{\pm i k \cdot (x-x')} V(x') \braket x {\psi^\pm} dx' + \braket x \vphi
+\]
+Si può ora porre:
+\[
+	\abs{x-x'} \simeq \abs{r} - \hat r \cdot x' \ ,\ \ \braket{x}{k} = \frac{e^{ik\cdot x}}{(2\pi)^{3/2}}
+\]
+e $K' = k\hat r$ lo chiamiamo \textbf{momento diffuso}. I $\Ket k$ sono onde pinane, anche lo stato di partenza.\fidaty
+Allora un po' di esponenziali e poi:
+\[
+	\inv{\abs{x - x'}} \simeq \inv r
+\]
+Quindi:
+\[
+	\braket{x}{\psi} = \frac{e^{ik\cdot x}}{(2\pi)^{3/2}} - \frac{2m}{4\pi\h^2 r}e^{\pm i k' \cdot r} \int V(x') \braket x {\psi^\pm} dx
+\]
+e chiamiamo tutto:
+\[
+	\braket{x}{\psi} =  \frac{e^{ik\cdot x}}{(2\pi)^{3/2}} - \frac{2m}{4\pi\h^2 r}e^{\pm i k \cdot r} f(k, k')
+\]
+la prima somma è "l'inerzia" del fascio incidente, e la seconda è chiamata "onda sferica diffusa", ed è il termine provocato dallo scattering.
+
+Si può esprimere $f$ come:
+\[
+	f(k,k') =  - \frac{2m}{4\pi\h^2} (2\pi)^3 \int \inv{(2\pi)^{3/2}} e^{-ik'\cdot x} V(x') \braket x {\psi^\pm} = - \frac{2m}{4\pi\h^2} (2\pi)^3 \braketin {k'} {\hat V} {\psi^\pm} =  
+\]
+e viene chiamata \textbf{ampiezza di scattering}. Il suo valore è legato a qualcos'altro. Vediamo una roba:
+\subsubsection*{Una Roba}
+Qual'è la probabilità che una particella che si propaga con una velocità $v$ attraversi un'area $d\sigma$ entro $dt$?
+\[
+	dP = \sabs {\psi_{inc}} dV
+\]
+dove $P$ è la densità di probabilità, $\psi_{inc}$ rappresenta lo stato dell'onda incidente, $V$ il volume su cui si integrerà. Allora:
+\[
+	dP = V dt d\sigma
+\]
+per qualche motivo.
+\fidaty
+\subsubsection*{Un'altra Roba}
+Qual'è la la stessa probabilità di prima però valutata su un angolo solido invece che sul volume? Ecco, come prima:
+\[
+	dP = \sabs {\psi_{diff}} dV
+\]
+che boh fa:
+\[
+	dP = \frac{\sabs f}{r^2} V dt (r^2 d\omega)
+\]
+\fidaty
+
+Detto questo anche:
+\[
+	\sabs f = \deriv[\omega]{\sigma}
+\]
+
+\subsection*{Approssimazione di Born}
+Calcolare $f$ è abbastanza complicato. Però si può fare l'espansione in serie di Dyson di:
+\[
+	\braket{x}{\psi^\pm} =  \braket{x}{k} + A \int e^{-ik\cdot x'} V(x') \braket{x'}{\psi^\pm} dx'
+\]
+Primo ordine:
+\[
+	\braket{x}{\psi\pm} =  \braket{x}{k} + A \int e^{-ik\cdot x'} V(x') \braket{x'}{\vphi^\pm} dx'
+\]
+vabè poi si va avanti. L'approssimazione di Born è quella al primo ordine. Mid. Si estrae $f$ e risulta:
+\[
+	f_b = - \frac{2m}{4\pi\h^2} \int e^{-i(k - k')\cdot x'} V(x') dx'
+\]
+Potenziale centrale? Facile! Con $q = k - k'$ si ha:
+\[
+	f_b = - \frac{2m}{\h^2} \inv{q^2} \int r \sin(\a r q) V(\a r) dx'
+\]
+Mio fratello in Cristo è difficile uguale. Però almeno $\sin(\a r q) \sim (\a r q)$ quando $k$ (e quindi $q$) è piccolo.
+
+$k \rightarrow$ onda incidente
+$k' \rightarrow$ onda scatterata

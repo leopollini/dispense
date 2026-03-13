@@ -1,0 +1,174 @@
+\subsection{Prima particella composita: Deuterone}\index{Deuterone}
+Si tratta del classico atomo d'idrogeno. L'interazione tra nucleo ed elettrone è puramente coulombiana e studiata analiticamente. Ora proviamo a studiare l'interazione tra protone e neutrone, introducendo un nuovo modello: l'interazione Forte.
+
+Lo studio della struttura e dell'interazione avviene tramite scattering tra nucleoni; siccome è abbastanza difficile isolare un fascio di neutroni di solito si usano fasci di protoni, oppure direttamente deuteroni interi.
+
+Per finire il deuterone ha spin totale di 1.
+
+\subsubsection*{Modello a buca quadrata}
+Dall'equazione di Schrödinger agli stati stazionari si ha:
+\[
+	\H\psi = \left[-\frac{\h^2}{2m_n}\Lap_n - \frac{\h^2}{2m_p}\Lap_p\right] \psi(r_n, r_p) = E \psi(r_n, r_p)
+\]
+Ora si può fare un cambio di coordinate tramite trasformazione canonica:
+\[
+	r = r_p - r_n \ , \ \ \ \ R = \frac{m_nr_n+m_pr_p}{m_n+mp} \]\[
+	M = m_n+m_p \ , \ \ \ \ \mu = \frac{m_nm_p}{m_n+m_p}
+\]
+Allora si può separare la $\psi$ in $\psi(r, R) = \psi_r(r) \psi_R(R)$; al che risulta:
+\[
+	\begin{cases}
+		-\frac{\h^2}{2M} \Lap_R \psi_R = E_R \psi_R \\
+		\l -\frac{\h^2}{2\mu} + V(r) \r \psi_r = E_r \psi_R
+	\end{cases}
+\]
+Vabè risulta che:
+\[
+	\psi_R \sim e^{i k\cdot R} \]\[
+	\psi_r = \sum_{l,j} \frac{u_r(r)}{r}Y_l^j(\theta, \vphi)
+\]
+dove $u_r(r)$ è una funzione radiale. Le altre sono le armoniche sferiche solite. Ora concentrandoci su $\mu$ si ha:
+\[
+	\sderiv[r]{u} + \frac{2\mu}{\h^2}\left[ E - V(r) - \frac{l(l+1)}{2\mu r^2} \right]u = 0
+\]
+Nella parentesi, il terzo termine è il "potenziale centrifugo", e il secondo è il potenziale che poi inseriremo secondo il modello (tendenzialmente è attrattico). $l$ più grandi inducono una repulsione: in sostanza le particelle in moto tendono meno a formare legami, ed evidentemente $l=0$ è il caso ottimale.
+
+Ora il potenziale: la solita buca quadrata finita, niente di più.
+
+\begin{figure}[h]
+	\centering
+	\begin{tikzpicture}[scale=1.2]
+		% Axes
+		\draw[->] (-0.5,0) -- (5,0) node[right] {$r$};
+		\draw[->] (0,-2.5) -- (0,1) node[above] {$V(r)$};
+		
+		% Potential well
+		\draw[thick] (0,0) -- (1,0);
+		\draw[thick] (1,-2) -- (4,-2);
+		\draw[thick] (4,-2) -- (4,0) node[above] {$r_0 + a$};
+		\draw[thick] (1,-2) -- (1,-0) node[above] {$r_0$};
+		
+		% Labels
+
+		\draw[dashed] (4,-1) -- (0,-1) node[left] {$-E_b$};
+
+		\draw[dashed] (1,-2) -- (0,-2) node[left] {$-V_0$};
+		
+		% Fill well
+		\fill[opacity=0.1,blue] (1,-2) rectangle (4,-0);
+	\end{tikzpicture}
+	\caption{Buca di potenziale quadrata finita. $E_b$ e l'energia di legame misurata sperimentalmente.}
+	\label{fig:potential_well}
+\end{figure}
+
+Ora vediamo come si specializza l'equazione di Schrödinger, con $l = 0$. Nella regione di potenziale negativo si ha:
+\[
+	\sderiv[r]{u} + \frac{2\mu}{\h^2}\left[ V_0 - E_b \right]u = 0
+\]
+che risulta (ponendo $u(r_0) = 0$):
+\[
+	u(r) = A\sin(rk) \ , \ \ \ \ k = \inv \h \sqrt{2\mu(v_0-E_b)}
+\]
+Nella seconda regione (potenziale nullo) risulta invece (ponendo $u(+\infty) = 0$):
+\[
+	u(r) = B e^{-rk'} \ , \ \ \ \ k' = \h \sqrt{2\mu(E_b)}
+\]
+Se poi si pone che in $r_0 + a$ le due formule coincidono fino alla derivata risulta:
+\[
+	\begin{cases}
+		A k \cos(kr) = -k'Be^{-rk'} \\
+		A \sin(kr) = Be^{-rk'} \\
+	\end{cases}
+\]
+Ovvero $k\cot(kr) = -k'$. Tramite misurazioni sperimentali si può stimare la profondità della buca: con ciò abbiamo, in sostanza, trovato la forma della buca che meglio approssima il potenziale del nucleo di deuterone!
+
+Se invece si pone $l = 1$ risulta che non ci sono soluzioni! Ciò è però in accordo con le misurazioni sperimentali, in quanto risultava che il deuterone ha un solo stato legato, ovvero il gruond state.
+\tab
+
+Purtroppo qualora si avessero più di due nucleoni non esistono soluzioni analitiche.
+
+
+
+
+
+
+\section{Proprietà Generali dei Nuclei}
+L'approssimazione usuale è quella per cui i nucleoni sono considerati delle palline di raggio $r_0 \sim 1 fm$, che riempiono una sfera di raggio $R$, ovvero il nucleo stesso. Evidentemente valgono le seguenti relazioni:
+\begin{gather*}
+	A \sim (\frac{R}{r_0})^3 \\
+	R \sim \sqrt[3]{A}r_0
+\end{gather*}
+
+Per ottenere maggiori informazioni su questi parametri si può procedere con sccattering elastico tramite elettroni. Si procede con i seguenti supposti:
+\begin{itemize}
+	\item Le distribuzioni di massa di protoni e neutroni sono simili;
+	\item La densità di carica è proporzional ealla densità di massa.
+\end{itemize}
+Allora le distribuzioni di carica si possono misurare appunto tramite scattering elettronico.
+
+Il primo esperimento a portare dei risultati sulla distribuzione di carica fu quello di Hofstader nel 1956, tramite acceletratore lineare. Risulta, empiricamente:
+\[
+	\rho(r) = \frac{\rho_0}{e^{(r-R_{1/2})/a} + 1}
+\]
+dove $R_{1/2}$ è il raggio tale che $\rho(\R_{1/2}) = \rho_0/2$, e $a$ un parametro legato alla profondità del guscio di carica. Questo modello migliora quando $A >> 20$. \\
+Il risultato notevole è che la carica è concentrata vicino al nucleo, e decade velocemente quando ci si allontana.
+
+\subsection{Energie di Legame}
+Per uno stato legato generalmente la massa totale del sistema è \textit{minore} della massa sommata dei costituenti. Questa differenza è data da una certa concentrazione di energia, evidentemente proveniente dalle interazioni.
+
+Si definisce l'energia di legame\index{Energia di Legame} come l'energia necessaria per separare (portando "a distanza infinita") i nucleoni che formano il nucleo in questione. Si può quindi stimare l'energia di legame $E_b$ a partire da numero atomico e numero di massa:
+\[
+	E_b(Z,A) = \left[ Z m_p + (A-Z) m_n - m_{tot} \right] c^2
+\]
+
+Che aspetto ha la funzione $E_b/A$? Dalle osservazioni sperimentali si risulta che si ha una cosa del genere:
+
+
+
+\begin{figure}[h]
+	\centering
+	\begin{tikzpicture}[scale=0.8]
+		% Axes
+		\draw[->] (0,0) -- (10,0) node[right] {$A$};
+		\draw[->] (0,0) -- (0,9) node[above] {$E_b/A$ (MeV)};
+		
+		% Grid
+		\draw[thin,gray] (0,0) grid (10,8);
+		
+		% Curve: linear growth to gaussian-like
+		\draw[thick,blue,samples=200,domain=0:10] plot (\x, {
+			\x < 3 ? 2*\x : 
+			8.5 - 0.15*(\x-5.6)^2 + 0.1*sin((\x-5.6)*20)
+		});
+		
+		% Mark maximum
+		\draw[dashed,red] (5.6,8.5) -- (5.6,0) node[below] {$A \approx 56$};
+		\draw[red,fill] (5.6,8.5) circle (0.1);
+		
+		% Labels
+		\node[below] at (5.6,-0.5) {Fe};
+	\end{tikzpicture}
+	\caption{Energia di legame per nucleone. Il massimo attorno al ferro indica la maggior stabilità.}
+	\label{fig:binding_energy}
+\end{figure}
+
+
+
+In sostanza, per $A$ piccoli cresce linearmente, raggiunge un massimo intorno a $A \approx 56$ (ferro), e poi decresce lentamente e si assesta a un valore stabile.
+
+Da qui si capisce che i processi di fusione nucleare sono esotermici per elementi leggeri, poi dal ferro in poi il processo diventa endotermico e richiede energia per evvenire.
+\tab
+
+Evidentemente la fissione nucleare, che funziona più o meno al contrario, i regimi sono invertiti.
+
+\subsubindex{Saturazione delle Forze Nucleari}
+Questo fenomeno rappresenta il fatto che per $A >> 30$ la variazione di $E_b/A$ è molto piccola. Per interpretare questo fenomeno bisogna chiedersi in che modo interagiscono i nucleoni distanti (però sempre nell'ordine di grandezza del nucleo). \\
+Risulta che nel nucleo ci sono $(A^2-A)/2$ interazioni (ovvero tutte le interazioni reciproche tra i nucleoni). Allora si dovrebbe avere che $E_b \propto A^2$; ciò è vero per $A$ piccoli, come visto prima, ma per $A$ grandi invece si ha invece $E_b \propto A$. Da qui si conclude che in un nucleo pesante non si hanno interazioni tra \textit{ogni} nucleone, ma solo tra alcuni: in sostanza il raggio d'azione dell'interazione è minore del raggio del nucleo!
+
+\subsubindex{Energia di separazione}
+È l'energia che serve per strappare un singolo nucleone dal nucleo (diversa per neutroni e protoni). Il legame tra energia di separazione e energia di legame è il seguente:
+\[
+	S_n(Z,A) = \left[ Zm_p + (A - Z) m_n - m_{tot} \right]c^2 - E_b(Z,A-1)
+\]
+
+Quest'energia è più alta per nucleoni con $A \sim 2Z$; in particolare per alcuni specifici valori di $Z$ ($= 2, 8, 29, 28, 50, \cdots$ noti come \itindex{numeri magici}) si hanno dei picchi di energia.

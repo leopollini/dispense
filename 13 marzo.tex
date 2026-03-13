@@ -1,0 +1,77 @@
+\subsubindex{Momento angolare nucleare}
+I nucleoni sono tutti fermioni. Quindi lo spin totale è sempre incluso tra $0$ e $A/2$ (evidentemente ha minimo $1/2$ qualora $A$ fosse dispari). La componente $z$ si comporta di conseguenza.
+
+Come si comporta ora il nucleo quando interagisce con una perturbazione magnetica? \\
+Si è osservato sperimentalmente, per nuclei del tipo $(Z,N)$ formati da $Z$ protoni e $N$ neutroni, che se $Z$ e $N$ sono entrambi dispari oppure uno pari e l'altro dispari le previsioni sono corrette, mentre se sono entrambi pari risulta sempre che la componente $z$ è nulla! Come se i nucleoni si "organizzassero" per sommarsi a 0.
+
+\subindex[]{Momenti di multipolo}
+Evidentemente dati dalla forma della distribuzione di carica. Chiamiamola $\rho(r)$, e supponiamo che sia 0 fuori dal nucleo. Allora:
+\[
+    V(r) = \rnint[3] \frac{\rho(r')}{\abs{r-r'}}dr' = \rnint[3] \frac{\rho(r')}{\abs{r}\sqrt{1-(r' \cdot r - r'^2)/r^2}}dr'
+\]
+che si può espandere secondo Taylor fino al secondo ordine:
+\[
+    V(r) = \simeq \rnint[3] \frac{\rho(r')}{r} \l 1 + \frac{r' \cdot r}{2r^2} - \frac{(r')^2}{2r^2} + \frac{3}{2r^4} (x_ix_j x'_ix'_j) \r dr'
+\]
+I tre termini della somma sono, in ordine, i termini di monopolo, di dipolo e di quadrupolo; si capisce anche dalla proporzionalità con $r$. Allora scriviamo:
+\[
+\begin{cases}
+    q = \rnint[3] \rho(r') dr' \ \implies \ \ V_{\text{monopolo}}(r) = \frac{q}{r} \\
+    p = \rnint[3] \frac{\rho(r')}{r} dr' \ \ \implies \ \ V_{dipolo}(r) = \frac{p(r) \cdot r}{r^3} \\
+    Q_{ij} = \rnint[3] \rho(r')(3x_i x_j - (r')^2\delta_{ij}) \ \ \implies \ \ V_{quadripolo}(r) = \frac{Q_{ij} x_i x_j}{2r^5}
+\end{cases}
+\]
+
+In un sistema quantistico però non abbiamo particelle! Scriviamo quindi a partire dalla funzione d'onda che:
+\[
+    \rho_{quantistico}(r) = Z e \sfabs{\psi(r)}
+\]
+Ora, si sa sperimentalmente che l'Hamiltoniana che descrive le niterazioni nucleari è invariante per parità, ovvero simmetria per inversione puntuale ($\H(r) = \H(-r)$). Ma allora si deve avere anche che il ground state seve avere parità definita (ovvero $\psi(-r) = \pm\psi(r)$), e quindi $\sfabs{\psi(r)}$ è sempre pari.
+
+Alla luce di questo si dovrebbe avere che il ground state è privo di dipolo, in quanto l'integrale è fatto su una funzione dispari! Per ora le osservazioni mostrano che se questo momento invece ci fosse allora sarebbe molto molto piccolo.
+
+\subsubindex{Momenti magnetici}
+Si procede in modo simile a prima, usando però la densità di corrente nucleare $J(r)$, supposta 0 fuori dal nucleo.
+
+Si può scrivere per il potenziale vettore (Gauge di Coulomb):
+\[
+    \bf A(r) = \inv c \rnint[3] \frac{J(r')}{\abs{r-r'}} dr'
+\]
+e come prima risulta (solo fino al primo ordine):
+\[
+    \bf A(r) \simeq \rnint[3] \frac{J(r')}{r} \l 1 + \frac{r' \cdot r}{2r^2} - \frac{(r')^2}{2r^2} \r dr'
+\]
+In condizione stazionaria si ha che $\Div J = 0$, quindi:
+\[
+    \int_V \Div J(r) dr = \int_{\front V} J \cdot ds = 0
+\]
+e se supponiamo inoltre che $J$ sia 0 fuori da una certa regione di spazio si può supporre $V$ a forma di tetraedro con i lati paralleli agli assi, allora si può scomporre sulle componenti:
+\[
+    \int J_x dy\ dz = 0 \ \ \implies \ \ \int J_x dx\ dy\ dz
+\]
+per ogni permutazione pari di $x,y,z$. Questo non serve a niente, però se si integra su tante scatole si ottiene un integrale di volume, allora in sostanza $\rnint[3] J(r') dr' = 0$, ovvero non esiste monopolo magnetico!
+
+Riguardo al dipolo osserviamo che $r \times (r' \times J) = (r \cdot J) r' - (r \cdot r') J$, allora:
+\[
+    \rnint[3] {r' \cdot r} J\ dr' = \rnint[3](r\cdot J)r' - r \times (r' \times J) dr'
+\]
+riguardo al primo integrale del lato destro possiamo notare che:
+\[
+    \rnint[3] x J_x(r) dr = \rnint[3] x \Div(x J(r)) dr
+\]
+per la scomposizione di Leibnitz (e $\Div J = 0$). Allora integrando per parti risulta:
+\[
+    = -\rnint[3] (J \cdot \Div x) x\ dr = - \rnint[3] J_x(r)x\ dr
+\]
+e similmente per tutte le altre componenti; ma allora:
+\[
+    = \rnint[3] {r' \cdot r} J\ dr'
+\]
+che è lo stesso integrale con cui abbiamo iniziato! Allora:
+\[
+    \rnint[3] {r' \cdot r}J\ dr' = - \half \rnint[3] r \times (r' \times J) dr'
+\]
+e se poi chiamiamo:
+\[
+    {\mu} = \inv{2c} \rnint[3] r \times J(r) dr \ \ ,\ \ \ A(r) = -\inv {r^3} \mu \times r
+\]

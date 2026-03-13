@@ -1,0 +1,6 @@
+.vscode
+FNDP
+FNDP.*
+!FNDP.tex
+!FNDP.pdf
+aux/*
