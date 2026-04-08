@@ -3,3 +3,4 @@ QM
 QM.*
 !QM.tex
 !QM.pdf
+aux/*

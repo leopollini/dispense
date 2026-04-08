@@ -1,6 +1,6 @@
 \subsection{Equazione di Schrödinger per gli stati stazionari} \index{Evoluzione degli Stati Stazionari}
 
-Ora, come quali sono le restrizioni sulla forma dell'equazione d'onda, data la legge di Scroedinger?\\
+Ora, quali sono le restrizioni sulla forma dell'equazione d'onda, data la legge di Scrödinger?\\
 Sia $\psi = \vphi(\vec x) F(t)$ la funzione d'onda separata nelle due variabili. Allora risulta:
 \[
     i\h \vphi\tderiv{F} = F\H\vphi \]\[
@@ -9,24 +9,24 @@ dividendo da entrambi i lati per $\psi$:
 \[
     i\h\frac{1}{F}\tderiv{F} = \frac{1}{\vphi}\H\vphi
 \]
-Queste sono due equazioni differenziali indipendenti, quindi l'unica soluzione possibile è quando sono entrambe costanti:
+Queste sono due espressioni differenziali indipendenti, quindi l'unica soluzione possibile è quando sono entrambe costanti:
 \[
 \begin{cases}
     i\h \tderiv{F} = E F\\
     \H\vphi = E \vphi
 \end{cases}
 \]
-La prima delle due ha soluzione $F(t) = F(0) e^{-i\frac{E}{\h}t}$, mentre la seconda dipende strettamente dal comportamento di $\H$. Tuttavia, sapendo che $\H$ è un'operatore lineare, è come se quella fosse l'equazione degli autovettori (problema spettrale). Risulta che questi autovettori sono chiamati autostati e sono gli stati stazionari del sistema (invarianti per traslazione temporale, a meno di un parametro complesso unitario).
+La prima delle due ha soluzione $F(t) = F(0) e^{-i\frac{E}{\h}t}$, mentre la seconda dipende strettamente dal comportamento di $\H$. Tuttavia, sapendo che $\H$ è un'operatore lineare, è come se quella fosse l'equazione degli autovettori (problema spettrale). Questi autovettori sono chiamati autostati e sono gli stati stazionari del sistema (invarianti per traslazione temporale, a meno di un parametro complesso unitario).
 
 Questi stati quindi si possono indicare come:
 \[
     \psi_k(\vec x, t) = \vphi_k(\vec x) e^{-i\frac{E_k}{\h}t}
 \]
-incorporando la $F(0)$ dentro $\vphi_k(\vec x)$. Risula facilmente anche:
+posta $F(0) = 1$. Risulta facilmente anche:
 \[
     \abs{\psi(\vec x,t)} = \abs{\psi(\vec x, 0)}
 \]
-
+che per convensione viene posto $=1$.
 
 \subsubsection*{Buca di potenziale 1D} \index{Buca di Potenziale ! Infinita 1D}
 Ci si pone nella condizione in cui è presente solo una buca di potenziale nullo larga $a$ contornata da pareti a potenziale infinito:
@@ -62,12 +62,12 @@ si pone $k^2 = \frac{2mE}{\hslash^2}>0$
     \end{cases}
     \ \implies\ \ \vphi = A\sin(kx),\ \ k = \frac{n\pi}{a}
 \]
-al ché si possono definire
+al ché si possono definire:
 \[
     \vphi_n(x) = A\sin(\frac{n\pi x}{a}),\ \ E_n = \frac{\hslash^2 \pi^2}{2 m a^2} n^2
 \]
 
-Queste sono tutte le armoniche, con energia $\propto n^2$. Ponendo poi $||\vphi_n||^2 = 1$ risulta, per ogni $n$, $A = \sqrt{\frac{2}{a}}$ (ricavare per esercizio). Inoltre, dato che sono tutte soluzioni dell'equazione degli autovalori, tutte le $\vphi_n$ possono essere composte in una $\Phi$ pesate in modo che $||\Phi||^2 = 1$
+Queste sono tutte le armoniche, con energia $\propto n^2$. Ponendo poi $||\vphi_n||^2 = 1$ risulta, per ogni $n$, $A = \sqrt{\frac{2}{a}}$ (ricavare per esercizio). Inoltre, dato che sono tutte soluzioni dell'equazione degli autovalori, tutte le $\vphi_n$ possono essere composte in una $\psi$ pesate in modo che $||\psi||^2 = 1$
 
 Se invece si ha $\frac{2mE}{\hslash^2}<0$ risulta che non esistono soluzioni consistenti, in quanto gli esponenziali divergerebbero in tutte le direzioni.
 
@@ -158,7 +158,7 @@ ovvero una gaussiana la cui varianza aumenta col tempo! In sostanza la distribuz
 % \[
 %     \psi(x,t) = \frac{\sqrt a}{(2\pi)^{3/4}}\rint e^{-\frac{a^2}{4}(k-k0)^2 + ikx - it\frac{\hslash k^2}{2m}}dk
 % \]
-% (tanti conti) Risulta:
+% (calcoli omessi) Risulta:
 % \[
 %     \psi(x,t) \propto \exp(-\frac{2a^2(x-\hslash k_0t/m)}{a^4+4\hslash^2t^2/m^2})
 % \]

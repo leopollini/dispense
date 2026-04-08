@@ -1,20 +1,21 @@
 \subsection{Spettro Continuo}
 Negli spazi di Hilbert a infinite dimensioni, è possibile che la base sia continua invece che discreta. In questo caso, gli autovalori dell'operatore non sono numerabili e l'espansione di uno stato in termini di autostati diventa un'integrale:
 \[
-	|\psi\ket = \int \ \ketbra{\xi}{\psi} \Ket \xi d\xi = \int \ \bra \xi | \psi \ket |\xi \ket d\xi
+	|\psi\ket = \int \ \ketbra{\xi}{\xi} \psi \ket d\xi = \int \ \bra \xi | \psi \ket |\xi \ket d\xi
 \]
-dove $\ketbra{\xi}{\psi}$ è il proiettore con variazione continua.
-Ovviamente si pone:
+dove $\ketbra{\xi}{\xi}$ è il proiettore con variazione continua.
+Ovviamente per rispettare l'ortogonalità si deve avere:
 \[
 	\bra \xi | \xi' \ket = \delta(\xi - \xi')
 \]
-Inoltre un autovettore in uno spazio di questo tipo ha questo aspetto:
+Inoltre un autovettore in una base di questo tipo ha questo aspetto:
 \[
 	\hat X |\xi\ket = x |\xi\ket
 \]
-E per finire l'espansione dell'identità diventa:
+
+Le espressioni dell'identità e dell'osservabile generico $\A$ sono:
 \[
-	\hat Id = \int |\xi\ket \bra \xi | d\xi
+	\hat Id = \int \ketbrabra{\xi} | d\xi \ \ \ \ \ \A = \iint a_\xi a^*_\zeta \ketbra{\xi}{\zeta} d\xi d\zeta
 \]
 
 \subsubsection*{Un esempio}
@@ -26,19 +27,19 @@ Consideriamo gli operatori posizione, che funzionano in questo modo:
 	\hat{Z} \vpos = z \vpos \\
 	\vec{\hat{X}} \vpos = \vec x \vpos
 \end{align*}
-Poi è tipico scriver $\Ket {\vec x}$ al posto di $\vpos$ per comodità di scrittura.
+Poi è tipico l'uso di $\Ket {\vec x}$ al posto di $\vpos$ per comodità di scrittura.
 
 \subsubsection*{Altro esempio: operatore di traslazione}
 Chiamiamo $\hat \tau$ l'operatore che si comporta in questo modo:
 \[
-	\hat \tau (\vec dx) \vpos = \Ket {x + dx, y, z}
+	\hat \tau (dx) \vpos = \Ket {x + dx, y, z}
 \]
 ovvero che fa traslare lo stato lungo $x$ di $dx$.\\
 Per iniziale si suppone che $\hat \tau$ debba rispettare certe proprietà evidenti:
 \begin{itemize}
 	\item $\hat \tau^\dag (dx) \hat \tau(dx) = \hat{Id}$
 	\item $\hat \tau(dx_1) \hat \tau(dx_2) = \hat \tau(dx_1 + dx_2)$
-	\item $\hat \tau(\vec{0}) = \hat{Id}$
+	\item $\hat \tau(0) = \hat{Id}$
 \end{itemize}
 
 Una valida implementazione di $\hat \tau$, se si suppone $dx$ piccolo al punto che $dx^2$ è trascurabile, è la seguente:
@@ -54,17 +55,17 @@ Si può provare a calcolare il commutatore tra l'operatore posizione e l'operato
 \begin{align*}
 	[\hat{X}, \hat \tau(dx)] \vpos &= \hat{X} \hat \tau(dx) \vpos - \hat \tau(dx) \hat{X} \vpos \\
 	&= \hat{X} \Ket {x + dx, y, z} - \hat \tau(dx) x \vpos \\
-	&= dx \Ket {x + dx, y, z}
+	&= dx \Ket {x + dx, y, z} = dx\ \hat\tau(dx)\vpos
 \end{align*}
 Tuttavia si ha anche che $[\hat{X}, \hat \tau(dx)] = [\hat{X}, \Id - i \hat k \cdot dx] = -idx [\hat{X}, \hat k_x]$ (verificabile facilmente), e:
 \[
-	[\hat{X}, \hat k_x] = dx \vpos + o(dx^2)
+	[\hat{X}, \hat idxk_x] = dx \vpos + o(dx^2)
 \]
 Evidentemente se l'operatore posizione e l'operatore traslazione non sono allineati sullo stesso asse il commutatore è $0$ in entrambi i casi. Allora si può scrivere:
 \[
 	[\hat{X}_i, \hat{k}_j] = \delta_{ij} \hat{Id}
 \]
-ma ricordando che $[\hat{X}_i, \hat{p}_j] = i \hslash \delta_{ij} \hat{Id}$, si ottiene che
+ma ricordando che $[\hat{X}_i, \hat{p}_j] = i \hslash \delta_{ij} \hat{Id}$, si ottiene che:
 \[
 	\hat{p}_j = i\hslash \hat{k}_j
 \]
@@ -82,7 +83,7 @@ Inoltre i $\hat p$ devono commutare, così da avere traslazioni indipendenti nel
 \[
 	[\hat{p}_j, \hat{p}_l] = 0
 \]
-E, siccome $\hat p |\vec p\ket = \vec p |\vec p\ket$, si ha
+E, siccome $\hat p_i |\vec p\ket = \vec p |p_i \ket$, si ha:
 \[
 	\hat \tau(\vec x)|\vec p\ket = e^{-\frac{i}{\hslash} \hat p \cdot \vec x} |\vec p\ket = e^{-\frac{i}{\hslash} \vec p \cdot \vec x} |\vec p\ket
 \]
@@ -124,7 +125,7 @@ Per trovare la $A$ si può procedere come segue:
 	= |A|^2 \rnint e^{\frac{i}{\hslash} \vec p \cdot (\vec x' - \vec x'')} d^np
 	= |A|^2 (2 \pi \hslash)^{n/2} \delta(\vec x' - \vec x'')
 \end{gather*}
-Al chè $A = \frac{1}{(2 \pi \hslash)^{n/2}}$.\\
+al che $A = \frac{1}{(2 \pi \hslash)^{n/2}}$.\\
 Assemblando quanto trovato fin'ora risulta:
 \begin{gather*}
 	\bra \vec x | \psi \ket = \psi(\vec x) = \\
@@ -141,4 +142,4 @@ Se poi si procede allo stesso modo scambiando $\hat p$ e $\hat x$ (dimostrando c
 \end{gather*}
 Ovvero l'antitrasformata!
 
-Il risultato interessante è il fatto che gli operatori $\hat p$ e $\hat x$ non sono compatibili: dato che il passaggio da uno all'altro si fa tramite trasformata di Fourier, il prodotto delle loro varianze deve essere $\sim 1$, ovvero vi è indeterminazione! Attenzione però: questo fatto è solo una conseguenza delle definizioni utilizzate, non un teorema!
+Il risultato interessante è il fatto che gli operatori $\hat p$ e $\hat x$ non sono compatibili: dato che il passaggio da uno all'altro si fa tramite trasformata di Fourier, il prodotto delle loro varianze deve essere pari a una costante, ovvero vi è indeterminazione! Attenzione però: questo fatto è solo una conseguenza delle definizioni utilizzate, non un teorema!

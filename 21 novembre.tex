@@ -1,8 +1,8 @@
-\subsection{Fermi Golden Rule} \index{Fermi Golden Rule}
+\subsection{Fermi Golden Rule}\index{Fermi Golden Rule}
 La formula data dalla regola d'oro di Fermi è finalizzata al calcolo delle probabilità di transizione tra stati quantistici in presenza di una perturbazione dipendente dal tempo. Ovviamente si tratta di un risultato della teoria perturbativa, ed è valido al primo ordine. \\
-Si consideri un sistema con una Hamiltoniana $\H_0$ e autostati $\Ket{n}$, a cui si aggiunge una perturbazione dipendente dal tempo della forma $\hat V(t) = \hat V_0 f(t)$, dove $f(t)$ è una funzione liscia che approssima la funzione gradino. Si vuole valutare l'interazzione da un livello iniziale $\Ket \vphi$ in una serie di livelli finali molto densi $\Ket \alpha$ entro un intervallo di energie $\delta E$, con densità di stati $\rho(E)$. Allora è possibile ricavare la densità di probabilità di transizione in funzione del tempo come:
+Si consideri un sistema con una Hamiltoniana $\H_0$ e autostati $\Ket{n}$, a cui si aggiunge una perturbazione dipendente dal tempo della forma $\hat V(t) = \hat V_0 f(t)$, dove $f(t)$ è una funzione liscia che approssima la funzione gradino. Si vuole valutare l'interazione da un livello iniziale $\Ket i$ in una serie di livelli finali molto densi $\Ket \alpha$ entro un intervallo di energie $\delta E$, con densità di stati $\rho(E)$. Allora è possibile ricavare la densità di probabilità di transizione in funzione del tempo come:
 \[
-	\delta \P(t) = \int |\Bra \alpha e^{-\frac{i}{\h} \H_0 t} \Ket \vphi|^2 d\alpha \simeq \int_{\delta E} \rho(E_j) |\braket j {\psi(t)}|^2 dE_j
+	\delta \P(t) = \int |\Bra \alpha e^{-\frac{i}{\h} \H_0 t} \Ket i|^2 d\alpha \simeq \int_{\delta E} \rho(E_j) |\braket j {\psi(t)}|^2 dE_j
 \]
 E, introducento la perturbazione risulta (trascurando $f(t)$ in quanto è a scalino):
 \[
@@ -17,9 +17,9 @@ Risulta utile riutilizzare i risultati trovari prima sul potenziale costante a t
 	\item per $t$ molto grandi si comporta come una delta di Dirac in $\omega$, ovvero $F(t,\omega) \simeq 2\pi t\delta(\omega)$;
 \end{itemize}
 
-Se a questo punto supponiamo che gli stati d'arrivo siano vicini allo stato di partenza (in particolare è necessario che lo stato di partenza sia nell'intervallo analizzato), e che $t$ sia abbastanza grande, è possibile espandere al primo ordine come fatto fin'ora, ignorando l'ordine 0 (non so perché):
+Se a questo punto supponiamo che gli stati d'arrivo siano vicini allo stato di partenza (in particolare è necessario che lo stato di partenza sia nell'intervallo analizzato), e che $t$ sia abbastanza grande, è possibile espandere al primo ordine come fatto fin'ora (l'ordine 0 è ignorato in quanto il contributo è infinitesimo e riservato al passaggio da $\Ket i$ a sè stesso):
 \[
-	\delta \P(t) \simeq \frac{1}{\hslash^2} \int_{\delta E} \rho(E_j) |\Bra j \hat V_0  \Ket {i}|^2F(t, \omega_{E_iE_j}) dE_j \simeq \frac{1}{\hslash^2} \int_{\delta E} \rho(E_j) |\Bra j \hat V_0  \Ket {i}|^2 2\pi t\delta (\omega_{E_iE_j}) dE_j
+	\delta \P(t) \simeq \frac{1}{\hslash^2} \int_{\delta E} \rho(E_j) |\Bra j \hat V_0  \Ket {i}|^2F(t, \omega_{ij}) dE_j \simeq \frac{1}{\hslash^2} \int_{\delta E} \rho(E_j) |\Bra j \hat V_0  \Ket {i}|^2 2\pi t\delta (\omega_{ij}) dE_j
 \]
 Che coincide con la valutazione in $E_i$ (si ricorda che $\delta(\Delta E/\h) = \h \delta(\Delta E)$):
 \[
@@ -27,22 +27,22 @@ Che coincide con la valutazione in $E_i$ (si ricorda che $\delta(\Delta E/\h) = 
 \]
 Che evidentemente è vero solo se l'intervallo di stati di cui si è tenuto conto contiene la $E_i$, altrimenti fa 0. La Regola d'Oro di Fermi è data dalla derivata nel tempo (rateo di transizione) della formula appena ricavata:
 \[
-	\tderiv{}\delta \P(t) = \frac{2 \pi}{\h} |V_{E_i, i}|^2 \rho(E_i) = \Gamma_{FGR}
+	\tderiv{}\delta \P(t) = \frac{2 \pi}{\h} |V_{i, i}|^2 \rho(E_i) = \Gamma_{FGR}
 \]
 
-Questa formula chiaramente non è qualitativamente ottimale, viste le molte approssimazioni e i molti supposti introdotti, quindi non è utilizzabile universalmente. Tuttavia l'informazione principale che si ottiene (ottenibile calcolando un solo integrale) è che la possibilità di passaggio da uno stato all'altro è fortemente dipendente dalla loro vicinanza energetica.
+Questa formula chiaramente non è qualitativamente ottimale, viste le molte approssimazioni e i molti supposti introdotti, quindi non è utilizzabile universalmente. Tuttavia l'informazione principale che si ottiene (ottenibile calcolando un solo integrale) è che la possibilità di passaggio da uno stato all'altro è fortemente dipendente dalla loro vicinanza energetica e dal tempo di durata dell'interazione.
 
 \subsection{Metodo variazionale}
-Partiamo da una situazione semplice, in cui l'Hamiltoniana è espressa nella sua base come $\H = \sum_n E_n \ketbra n n$, con gli $E_n$ ordinati per energia ($E_n < E_m \Leftrightarrow n < m$). Al ché la media dell'Hamiltoniana su uno stato generico è espresso come
+Partiamo da una situazione semplice, in cui l'Hamiltoniana è espressa nella sua base come $\H = \sum_n E_n \ketbra n n$, con gli $E_n$ ordinati per energia ($E_n < E_m \Leftrightarrow n < m$). Al ché la media dell'Hamiltoniana su uno stato generico è espresso come:
 \[
 	\Bra \psi \H \Ket \psi = \sum_n \braket \psi {n} \braket \psi {n} E_n \geq E_0 \sum_n |\braket{\psi}{n}|^2 = E_0 \sfabs{\psi}
 \]
 Che significa $E_0 \leq \braketin \psi \H \psi$ (visto che gli stati sono normalizzati).\\
-In sostanza si ha che più si avvicinano le due quantità, più si è vicini alla unica soluzione, ovvero il ground state.\\
+In sostanza si ha che più si avvicinano le due quantità, più la $\psi$ è vicina allo stato di energia minima, ovvero il ground state.\\
 Il metodo variazionale consiste proprio nel cercare una stima del ground state partendo da una funzione d'onda parametrica in una rappresentazione a piacere e minimizzandone l'energia. Vediamo un esempio.
 
 \subsubsection*{Buca infinita di potenziale}
-Sia
+Sia:
 \[
 	V(x) = \begin{cases}
 		0 \ se \  |x| < a\\
@@ -54,7 +54,7 @@ Sappiamo già che:
 	\psi_0(x) = \frac{1}{\alpha}cos(\frac{\pi x}{2 a})\ ,\ \ \ E_0 = \frac{\hslash^2 \pi^2}{8ma^2}
 \]
 
-Ora proviamo a cercare il ground state (nella rappresentazione delle posizione) utilizzando delle $\psi_\lambda(x) = a^\lambda - |x|^\lambda$. Risulta:
+Ora proviamo a cercare il ground state (nella rappresentazione delle posizione) utilizzando delle parabole di grado $lambda$: $\psi_\lambda(x) = a^\lambda - |x|^\lambda$. Risulta:
 \[
 	\avg[\psi_\lambda] E = \frac{\Bra {\psi_\lambda} \H \Ket {\psi_\lambda}}{\sfabs {\psi_\lambda}} = \frac{\int_{-a}^a (a^\lambda - |x|^\lambda)(-\frac{\hslash^2}{2m}\sderiv[x]{})(a^\lambda - |x|^\lambda) dx}{\int_{-a}^a(a^\lambda - |x|^\lambda)^2 dx} = \]\[
 	= \frac{\h^2}{4ma^2}\frac{2\lambda^2 + 3\lambda + 1}{2\lambda - 1}

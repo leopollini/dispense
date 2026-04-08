@@ -27,7 +27,7 @@ Ora, tramite la teoria delle perturbazioni, di stima l'effetto di "accendere" la
 Il primo risultato di questa espansione è che, almeno al primo ordine, l'energia necessaria per passare dallo stato $n$ allo stato $m$ è uguale all'energia necessaria per il passaggio inverso, in quanto $\mathbf P$ è hermitiano.
 
 Quindi quando si fa passare un fotone (di energia $\h\omega$) attraverso il sistema, questo viene assorbito, e fa passare una particella dallo stato $n$ allo stato $m$, oppure il contrario. Supponendo che lo stato $n$ abbia meno energia dello stato $m$, si deve avere che nel secondo caso, l'arrivo del fotone provoca un'abbassamento dell'energia della particella: è quindi necessario che \textit{due} fotoni vengano emessi dalla particella, in modo da conservare l'energia del sistema. In questo caso si tratta di emissione stimolata, e così funzionano i laser.\\
-Si noti che in questa particolare configurazione l'assorbilmento e l'emissione stimolata sono eventi equiprobabili.
+Si noti che in questa particolare configurazione l'assorbimento e l'emissione stimolata sono eventi equiprobabili.
 \tab
 
 Esiste anche un altro tipo di interazione tra onda e.m. e materia: l'emissione spontanea (ad esempio la radiazione alpha). Ma come mai avviene quest'emissione spontanea? Ricordando che gli autostati dell'Hamiltoniana sono stati stazionari, quindi dovrebbe essere impossibile un cambio di stato in un sistema isolato! La spiegazione sta nel fatto che in realtà è impossibile avere un sistema totalmente isolato: si pensi solo alla radiazione di fondo sulla terra, oppure al fatto che in generale i ground states non hanno mai energia nulla (fluttuazioni quantistiche, zero-point energy\ldots). In sostanza le emissione spontanee non sono mai spontanee! E quindi tale Albert Einstein cercò di stimare quantitativamente questo tipo di interazione.
@@ -54,7 +54,7 @@ Tuttavia Einsten non conosceva ancora la meccanica quantistica! Infatti la sua d
 \[
     \tderiv{N_b} = -A N_b + B_{ab} \rho(\omega_{ba})N_a - B_{ba} \rho(\omega_{ba})N_b
 \]
-dove $A$ è il rateo di emissione spontanea, $B_{ab}$ quello di assorbimento e $B_{ba}$ quello di emissione stimolata (aggiunto dopo in quanto il fenomeno era ignoto allora), e $\rho(\omega)$ le densità d'energia dei livelli. Evidentemente si ha lo stato di stazionarietà quando $\tderiv{N_b} = 0$. In questa condizione risulta:
+dove $A$ è il rateo di emissione spontanea, $B_{ab}$ quello di assorbimento e $B_{ba}$ quello di emissione stimolata (aggiunto dopo in quanto il fenomeno era ignoto allora) (aggiunto dopo in quanto il fenomeno era ignoto allora), e $\rho(\omega)$ le densità d'energia spettrale, ovvero la porzione di onda 'in risonanza' con il distacco di energia dei livelli. Evidentemente si ha lo stato di stazionarietà quando $\tderiv{N_b} = 0$. In questa condizione risulta:
 \[
     \rho(\omega_{ba}) = \frac{A}{\frac{N_a}{N_b}B_{ab} - B_{ba}}
 \]
@@ -105,13 +105,14 @@ Evidentemente ogni coppia di stati ha un rate di transizione, quindi questo feno
 
 \subsection{Un esempio}
 Sia un oscillatore armonico 1D simmetrico con una carica $q$ e con Hamiltoniana $H_0 = \frac{\hat p^2}{2m} + \half m \omega \hat x^2$. La differenza d'energia tra due livelli adiacenti è sempre $\h\omega$. \\
-Improvvisamente arriva un'onda elettromagnetica di intensità $E_0$ e pulsazione $\omega_0$. La matrice di polarizzazione è del tipo:
+%Improvvisamente arriva un'onda elettromagnetica di intensità $E_0$ e pulsazione $\omega_0$.
+La matrice di polarizzazione è del tipo:
 \[
-    \mathbf{P}_{nm} = q\braketin{n}{\hat x}{m} = \sqrt{\frac{\h}{2m\omega}}\l \sqrt{m+1}\delta_{n(m+1)} + \sqrt{m}\delta_{n{n-1}} \r
+    \mathbf{P}_{nm} = q\braketin{n}{\hat x}{m} = q\sqrt{\frac{\h}{2m\omega}}\l \sqrt{m+1}\delta_{n(m+1)} + \sqrt{m}\delta_{n{n-1}} \r
 \]
 e stimiamo l'emissione spontanea. Innanzitutto evidentemente un'emissione (o un assorbimento) può essere solo di un fotone di energia $\h\omega$, in quanto gli stati differiscono tutti di quest'energia, e i salti possono essere solo di $1$ livello per volta. Nel caso di un'emissione si ha quindi:
 \[
-    \sabs{\mathbf{P}_{n(n-1)}} = \frac{m\h q^2}{2m\omega}\ , \ \ \ \ A = \frac{\omega^2q^2}{6m\pi \varepsilon_0 c^3}n\ , \ \ \ \tau = \frac{6m\pi \varepsilon_0 c^3}{\omega^2q^2n}
+    \sabs{\mathbf{P}_{n(n-1)}} = \frac{\h q^2}{2m\omega}n\ , \ \ \ \ A = \frac{\omega^2q^2}{6m\pi \varepsilon_0 c^3}n\ , \ \ \ \tau = \frac{6m\pi \varepsilon_0 c^3}{\omega^2q^2n}
 \]
 E si può calcolare anche la "potenza quantistica" media emessa da questa fluttuazione:
 \[

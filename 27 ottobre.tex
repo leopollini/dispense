@@ -3,16 +3,16 @@ Così come nell'oscillatore armonico classico, l'energia del sistema è data da 
 \[
     \H = \frac{\hat p^2}{2m} + \half m \omega^2 \hat x^2
 \]
-Risulta comodo introdurre gli operatori di creazione e di distruzione:
-\begin{align}
+Ora, per semplificare immensamente calcoli successivi, è possibile introdurre una trasformazione canonica che genera i due seguenti operatori, chiamati di creazione e di distruzione:
+\begin{align*}
     \hat a^\dag &= \sqrt{\frac{m \omega}{2 \hbar}} \left( \hat x - \frac{i}{m \omega} \hat p \right) \\
     \hat a &= \sqrt{\frac{m \omega}{2 \hbar}} \left( \hat x + \frac{i}{m \omega} \hat p \right)
-\end{align}
-Questa è una trasformazione canonica da $(\hat x, \hat p)$ a $(\hat a^\dag, \hat a)$ invertibile come segue:
-\begin{align}
+\end{align*}
+Questa trasformazione canonica da $(\hat x, \hat p)$ a $(\hat a^\dag, \hat a)$ è invertibile come segue:
+\begin{align*}
     \hat x &= \sqrt{\frac{\h}{2m\omega}}(\hat a^\dag + \hat a) \\
     \hat p &= i\sqrt{\frac{\h m\omega}{2}}(\hat a^\dag - \hat a)
-\end{align}
+\end{align*}
 Si può verificare che:
 \[
     \left[ \hat a, \hat a^\dag \right] = 1
@@ -28,7 +28,7 @@ Infine, posto $\N = \hat a^\dag \hat a: \N\state n = n\state n$, risulta:
 \]
 
 \subsection{Zero point energy}
-L'energia dell'oscillatore armonico quantistico non può essere nulla, altrimenti si vuolerrebbe il principio d'indeterminazione. Infatti l'energia minima è:
+L'energia dell'oscillatore armonico quantistico non può essere nulla, altrimenti si violerebbe il principio d'indeterminazione. Infatti l'energia minima è:
 \(
     E_0 = \frac{1}{2} \hbar \omega
 \)
@@ -117,41 +117,42 @@ che, all'atto pratico, è una successione di funzioni oscillanti con frequenza s
 
 Risulta inoltre che, $\bra n | \hat x | n \ket = 0$ e $\bra n | \hat p | n \ket = 0$.
 
-\subsection{Dinamica}
-Risulta, passando dalla rappresentazione di Schrödinger a quella di Heisenberg:
-\[
-    i\hslash \tderiv{} \hat a_H = \U^\dag[\hat a, \hat H]\U = \U^\dag[\hat a, \hslash \omega(\hat a^\dag \hat a + \half)]\U = \hslash \omega \U^\dag \hat a \U = \hslash \omega \hat a_H
-\]
+% Boh non serve a molto ed è incompleta
+% \subsection{Dinamica}
+% Risulta, passando dalla rappresentazione di Schrödinger a quella di Heisenberg:
+% \[
+%     i\hslash \tderiv{} \hat a_H = \U^\dag[\hat a, \hat H]\U = \U^\dag[\hat a, \hslash \omega(\hat a^\dag \hat a + \half)]\U = \hslash \omega \U^\dag \hat a \U = \hslash \omega \hat a_H
+% \]
 
-E quindi
-\[
-\begin{cases}
-        \hat a_H = \hat a e^{-i\omega t}\\
-        \hat a_H^\dag = \hat a e^{i\omega t}
-\end{cases}
-\]
-\[
-    \hat X = \sqrt{\frac{\hslash}{2m\omega}}(\hat a + \hat a ^\dag) \implies \hat X_H = \sqrt{\frac{\hslash}{2m\omega}}(\hat a e^{-i\omega t} + \hat a ^\dag  e^{i\omega t})
-\]
-Al ché
-\[
-\begin{cases}
-    \hat a = \frac{1}{\sqrt{2m\hslash\omega}}(m\omega \hat X + i \hat P)\\
-    \hat a^\dag = \frac{1}{\sqrt{2m\hslash\omega}}(m\omega \hat X - i \hat P)
-\end{cases}
-\ \implies \ 
-\begin{cases}
-    \hat X_H(t) = \hat X \cos (\omega t) + \frac{\hat P}{m\omega}\sin (\omega t)\\
-    \hat P_H(t) = 
-\end{cases}
-\]
+% E quindi
+% \[
+% \begin{cases}
+%         \hat a_H = \hat a e^{-i\omega t}\\
+%         \hat a_H^\dag = \hat a e^{i\omega t}
+% \end{cases}
+% \]
+% \[
+%     \hat X = \sqrt{\frac{\hslash}{2m\omega}}(\hat a + \hat a ^\dag) \implies \hat X_H = \sqrt{\frac{\hslash}{2m\omega}}(\hat a e^{-i\omega t} + \hat a ^\dag  e^{i\omega t})
+% \]
+% Al ché
+% \[
+% \begin{cases}
+%     \hat a = \frac{1}{\sqrt{2m\hslash\omega}}(m\omega \hat X + i \hat P)\\
+%     \hat a^\dag = \frac{1}{\sqrt{2m\hslash\omega}}(m\omega \hat X - i \hat P)
+% \end{cases}
+% \ \implies \ 
+% \begin{cases}
+%     \hat X_H(t) = \hat X \cos (\omega t) + \frac{\hat P}{m\omega}\sin (\omega t)\\
+%     \hat P_H(t) = 
+% \end{cases}
+% \]
 
 \subsubsection*{Un Esempio, e i polinomi di Hermite}
 \textit{Sia $|\psi(0)\ket = \frac{1}{\sqrt 2}(|0\ket + |1\ket)$. Allora}
 \[
     |\psi (t) \ket = \U(t) |\psi(0)\ket = \sqrthalf e^{-i\omega t (\N + \sqrthalf)} = \sqrthalf\left(e^{-i\omega t/2}\state 0 + e^{-3i\omega t/2}\state 1\right)
 \]
-allora
+allora:
 \[
     \bra \hat X \ket = \bra \psi(t) | \hat X | \psi (t) \ket = \]\[
     \sqrt{\frac{\hslash}{8m\omega}}\left(e^{i\omega t/2}\dstate 0 + e^{3i\omega t/2}\dstate 1\right)(\hat a + \hat a^\dag) \left(e^{-i\omega t/2}\state 0 + e^{-3i\omega t/2}\state 1\right) = \]\[
@@ -163,7 +164,7 @@ Passiamo a questo:
     \H\vphi = E\vphi \]\[
     -\frac{\hslash^2}{2m} \sderiv[x] \vphi + \half m\omega^2 x^2 \vphi = E\vphi
 \]
-Si può ricondurre a 
+Si può ricondurre a:
 \[
     u'' + (\varepsilon - \xi^2)u = 0
 \]
@@ -173,13 +174,13 @@ e ponendo $u(\xi) = H(\xi)e^{-\xi^2/2}$:
 \]
 risulta che, se $\varepsilon = 2n + 1$:
 \[
-    H_n(\xi) = (-1)^n e^{-\xi^2}\frac{d^n}{\xi^n}e^{-\xi^2}
+    H_n(\xi) = (-1)^n e^{\xi^2}\nderiv[\xi]{}{n} e^{-\xi^2}
 \]
-sono soluzione, e sono chiamati polinomi di Hermite. Si ha
+sono soluzione, e sono chiamati polinomi di Hermite. Si ha:
 \[
-    \sum_{n=0}^{\infty}\frac{H_n(\xi) u^n}{n!}=e^{-u^2+2u\xi}
+    \sum_{n=0}^{\infty}\frac{H_n(\xi) t^n}{n!}=e^{-t^2+2t\xi}
 \]
-ma che cacco
+che non so a cosa serva.
 
 I polinomi di Hermite si possono calcolare in modo ricorsivo:
 \[

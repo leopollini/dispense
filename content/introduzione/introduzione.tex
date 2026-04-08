@@ -41,7 +41,7 @@ Quindi si ricordano alcuni concetti fondamentali:\\
 	Siano f(\textbf{q}, \textbf{p}), g(\textbf{q}, \textbf{p}) funzioni $C^2$ delle \textbf{q} = ($q_0, ... q_n$) e delle \textbf{p} = ($p_0, ... p_n$) come definite in Meccanica Analitica. Allora la \text{Parentesi di Poisson} è definita come segue:
 
 	\[
-		\{f,g\} = \sum_0^n (\deriv[q_i]{g}\deriv[p_i]{f} - \deriv[q_i]{g}\deriv[p_i]{f})
+		\{f,g\} = \sum_{i=0}^n (\deriv[q_i]{g}\deriv[p_i]{f} - \deriv[q_i]{f}\deriv[p_i]{g})
 	\] 
 	
 	Le proprietà principali sonno le seguenti:
@@ -74,7 +74,7 @@ A partire dalle equazioni di maxwell si ottiene: \index{Onde elettromagnetiche}
 	\Curl (\VCurl E) &= \Grad (\VDiv E) - \Lap E = - \Lap \vect E\\
 	&= \Curl (- \invc \Vtderiv{B}) = - \invc \tderiv{}\VCurl B =  - \invcs \stderiv{} \vect E
 \end{align*}
-da cui
+da cui:
 \[
 	\Lap \vect E - \invcs \Vstderiv{E} = 0
 \]
@@ -108,7 +108,7 @@ Vediamo come ricavare il \textbf{Gauge di Lorentz}: \index{Gauge Theory! Gauge d
 	\VCurl B = \Curl (\vCurl A) &= \Grad (\vDiv A) - \Lap A \\
 	&=\invc \tderiv{} (- \invc \tderiv{} \vec A - \Grad V) 
 \end{align*}
-e quindi 
+e quindi:
 \[
 	\Lap \vec A - \invcs \stderiv{\vec A} = \Grad (\vDiv A + \invc \tderiv{V})
 \]
@@ -119,7 +119,7 @@ Il Gauge di Lorentz pone l'argomento del gradiente al secondo termine uguale a z
 \]
 
 che è anche l'equazione delle onde per il potenziale vettoriale. Con simili ragionamenti si arriva a mostrare che anche $V$ rispetta l'equazione delle onde (esercizio).
-Al chè di può dimostrare che il gauge di Lorentz è una classe di gauge, tali che permettono di passare da $(V, \vec A)$ a $(V', \vec A')$ tramite una funzione scalare $\varphi$ che rispetta l'equazione delle onde:
+Allora si può dimostrare che il gauge di Lorentz è una classe di gauge, tali che permettono di passare da $(V, \vec A)$ a $(V', \vec A')$ tramite una funzione scalare $\varphi$ che rispetta l'equazione delle onde:
 \[
 	\Lap \varphi - \invcs \stderiv{\varphi} = 0
 \]
@@ -140,7 +140,7 @@ Al chè di può dimostrare che il gauge di Lorentz è una classe di gauge, tali 
 È necessario introdurre ora un nuovo strumento essenziale per comprendere la dinamica delle onde reali: la Trasformata di Fourier.
 
 \begin{definizione}[Trasformata di Fourier] \index{Trasformata di Fourier}
-Data una funzione $f$ integrabile da $\R^n$ in $\R^n$, esiste la funzione $\tilde f$ tale che
+Data una funzione $f$ integrabile da $\R^n$ in $\R^n$, esiste una funzione $\tilde f$ tale che:
 \[
 	f(x) = \fourierconst \rnint \tilde f(k) e^{ik\cdot x} dk
 \]
@@ -151,7 +151,7 @@ in particolare si può dare un'espressione a $\tilde f$:
 e si dice che $\tilde f$ è nel dominio delle frequenze, mentre $f$ è nel dominio funzione.
 \end{definizione}
 
-Risulta tra l'altro che campo Magnetico e campo Elettrico sono integrabili fintanto che l'energia totale del campo sia finita, quindi si può applicare la trasformata di Fourier ai campi elettromagnetici (in particolare sono entrambi in $L^2$ in quanto $2W = \int (|\vect E|^2 + |\vect B|^2) dV < \infty$). La trasformata di Fourier è molto potente in quanto permette di generare distribuzioni di onde di cui è ben definita l'energia (teorema di Parseval)
+Risulta tra l'altro che campo Magnetico e campo Elettrico sono integrabili fintanto che l'energia totale del campo sia finita, quindi si può applicare la trasformata di Fourier ai campi elettromagnetici (in particolare sono entrambi in $L^2$ in quanto $2W = \int (|\vect E|^2 + |\vect B|^2) dV < \infty$). La trasformata di Fourier è molto potente in quanto permette di generare distribuzioni di onde di cui è ben definita l'energia (teorema di Parseval).
 
 Si applichi per esercizio la definizione al potenziale vettore. [Soluzione: quel che risulta è che la trasformata di Fourier del potenziale vettoriale soddisfa l'equazione delle onde nello spazio delle frequenze, e in particolare permette di definire la relazione di dispersione $\omega = c|\vect k|$.]
 
@@ -160,17 +160,17 @@ La varianza è una quantità che rappresenta la localizzazione di un'onda, ovver
 \[
 	\l\var A\r^2  = \avg{\l \A - \avg \A \r^2} = \avg{A^2} - \avg{A}^2
 \]
-dove $\avg A$ è la media sullo stato (o a volta la media temporale, in base al contesto). Nel primo caso si integra sul tempo e si divide per l'intervallo, nel secondo, dato uno stato (una funzione $\L^2$) generico $\psi(x)$, equivale all'integrale
+dove $\avg A$ è la media sullo stato oppure a volte la media temporale, in base al contesto. Nel secondo caso (che sarà d'ora in avanti sottinteso) si integra sul tempo e si divide per l'intervallo, nel secondo, dato uno stato (una funzione $\L^2$) generico $\psi(x)$, equivale all'integrale:
 \[
 	\avg A \ = \rnint \psi^*(x)A(x)\psi(x) dx
 \]
 In caso di ambiguità è opportuno indicare il fatto che la media è fatta sullo stato $\psi(x)$ con $\avg[\psi] A$.\\
-È necessario notare che non è detto che $A$ sia uno scalare: nel caso in cui lo fosse è chiaro che è possibile raccogliere grazie alla proprietà commutativa il prodotto $\psi^*(x)\psi(x) = |\psi(x)|^2$; altrimenti è necessario procedere nel modo definito dall'operatore (per esempio l'operatore $\hat p = -i\hslash\deriv[x]{}$ viene applicato solo alla $\psi(x)$ di destra, modificandone il comportamento). La notazione estesa è $\bra \psi | A | \psi \ket$.+
+È necessario notare che non è detto che $A$ sia uno scalare: nel caso in cui lo fosse è chiaro che è possibile raccogliere grazie alla proprietà commutativa il prodotto $\psi^*(x)\psi(x) = |\psi(x)|^2$; altrimenti è necessario procedere nel modo definito dall'operatore (per esempio l'operatore $\hat p = -i\hslash\deriv[x]{}$ viene applicato solo alla $\psi(x)$ di destra, modificandone il comportamento). La notazione estesa è $\bra \psi | A | \psi \ket$.
 
 Più avanti verrà data una definizione formale di stato.
 
 \subsubsection*{Trasformata della Gaussiana} \index{Trasformata di Forurer ! Gaussiana}
-Siccome la gaussiana è tanto comoda risulta utile costruire la sua trasformata di Fourier. Si consideri la gaussiana unidimensionale:
+Siccome la gaussiana è tanto comoda risulta un buon esercizio calcolare la sua trasformata di Fourier. Si consideri la gaussiana unidimensionale:
 \[
 	f(x) = A e^{-\frac{x^2}{2 \sigma^2}}
 \]
@@ -184,7 +184,7 @@ Si noti che la trasformata di Fourier di una gaussiana è ancora una gaussiana, 
 Si calcoli per esercizio la varianza dell'identità sulla gaussiana (usualmente indicata con $\sigma^2 = \var x^2$), e si dimostri la validità, chiamata $\tilde \sigma^2 = \var k^2$ la varianza dell'identità sulla trasformata di Fourier della gaussiana, del prodotto $\var \sigma \var \tilde \sigma = 1$.
 
 \subsubsection*{Delta di Dirac}	\index{Trasformata di Forurer ! Delta di Dirac}
-La funzione Delta di Dirac $\delta(x)$ è, in parole povere, una funzione che fa zero ovunque tranne in 0, dove fa infinito. Per avere una definizione valida di questa idea è necessario procedere come segue:
+La Delta di Dirac $\delta(x)$ è, in parole povere, una funzione che fa zero ovunque tranne in 0, dove fa infinito. Per avere una definizione valida di questa idea è necessario procedere come segue:
 \begin{definizione}[Delta di Dirac]
 	
 La delta di Dirac può essere definita come il limite di una successione di funzioni gaussiane normalizzate di varianza via via decrescente e tendente a 0:
@@ -200,9 +200,9 @@ allora la delta di Dirac è definita come:
 
 Questa successione ha le seguenti proprietà:
 \begin{enumerate}
-	\item $\forall x \neq 0$, $\lim_{n \to \infty} g_n(x) = 0$
-	\item $\forall f$ continua, $\lim_{n \to \infty} \int_{-\infty}^{\infty} g_n(x)f(x) dx = f(0)$
+	\item $\forall x \neq 0$, $\lim_{n \to \infty} g_n(x) = 0$ (convergenza puntuale)
 	\item $\forall n$, $\int_{-\infty}^{\infty} g_n(x) dx = 1$ (normalizzazione)
+	\item $\forall f$ continua, $\lim_{n \to \infty} \int_{-\infty}^{\infty} g_n(x)f(x) dx = f(0)$
 \end{enumerate}
 
 L'ultima proprietà è quella che caratterizza la delta di Dirac come distribuzione.

@@ -47,7 +47,7 @@ Risulta così definito un operatore di evoluzione nella rappresentazione d'inter
     \U_I(t) = \text{T} - \exp \{ -\frac{i}{\hslash} \int_0^t \V_I(t') dt' \}
 \]
 
-È importante notare che non si tratta di uno sviluppo di Taylor, in quanto i termini non sono semplicemente potenze successive di un operatore, ma contengono integrali temporali ordinati (infati la notazione $\text{T} - \exp$ sta per \textit{Time ordered product}). Tuttavia se $[\V_I(t'), \V_I(t'')] = 0$ per ogni $t', t''$, comparirebbe un termine fattoriale al denominatore, e allora l'operatore di Dyson si riduce a una semplice esponenziale. Quetso è anche il motivo per cui questo sviluppo funziona: più si aumentano i livelli di integrazione, meno influenti sono i termini che si trovano; in sostanza questo metodo converge circa come lo sviluppo dell'esponenziale.
+È importante notare che non si tratta di uno sviluppo di Taylor, in quanto i termini non sono semplicemente potenze successive di un operatore, ma contengono integrali temporali ordinati (infati la notazione $\text{T} - \exp$ sta per \textit{Time ordered product}). Tuttavia se $[\V_I(t'), \V_I(t'')] = 0$ per ogni $t', t''$, comparirebbe un termine fattoriale al denominatore, e allora l'operatore di Dyson si riduce all'espansione di Taylor dell'esponenziale. Quetso è anche il motivo per cui questo sviluppo funziona: più si aumentano i livelli di integrazione, meno influenti sono i termini che si trovano; in sostanza questo metodo converge circa come lo sviluppo dell'esponenziale.
 
 \subsubsection*{Evoluzione temporale degli operatori}
 Un operatore nella rappresentazione d'interazione evolve nel tempo secondo questa legge:
@@ -97,13 +97,13 @@ Le oscillazioni di Rabi descrivono la dinamica coerente di "popolazione" in un s
 \[
     H_{\rm eff} = -\frac{\hbar}{2}\big(\Delta\sigma_z + \Omega\sigma_x\big).
 \]
-Le probabilità di trovare il sistema nello stato eccitato partendo da \(\Ket{g}\) sono
+Le probabilità di trovare il sistema nello stato eccitato partendo da \(\Ket{g}\) sono:
 \[
     P_e(t)=\frac{\Omega^2}{\Omega_{\rm R}^2}\sin^2\!\Big(\frac{\Omega_{\rm R} t}{2}\Big),
     \qquad
     \Omega_{\rm R}\equiv\sqrt{\Delta^2+\Omega^2}
 \]
-dove \(\Omega_{\rm R}\) è la Rabi-frequency effettiva (inclusa la detuning). In particolare, in risonanza \((\Delta=0)\) si ottiene inversione completa di popolazione e
+dove \(\Omega_{\rm R}\) è la Rabi-frequency effettiva (inclusa la detuning). In particolare, in risonanza \((\Delta=0)\) si ottiene inversione completa di popolazione e:
 \[
     P_e(t)=\sin^2\!\Big(\frac{\Omega t}{2}\Big),
 \]
@@ -113,11 +113,11 @@ Si parte da un Hamiltoniana $H_0$ che ammette base formata da due stati:
 \[
     H_0 = E_0 \ketbra{0}{0} + E_1\ketbra{1}{1} 
 \]
-e un potenziale perturbativo
+e un potenziale perturbativo:
 \[
     \V(t) = \gamma e^{i\Omega t}\ketbra{0}{1} + \gamma^* e^{-i\Omega t}\ketbra{1}{0}
 \]
-che è rappresentabile come
+che è rappresentabile come:
 \[
 \V(t)=\begin{pmatrix}
 0 & \gamma e^{i\Omega t}\\
@@ -145,7 +145,7 @@ Partiamo ponendo $\Ket {\psi_0} = \Ket 1$. Il sistema di equazioni differenziali
     i\hslash \dot C_1 =  \gamma^* e^{-i(\Omega + \omega_{01}) t} C_0 \\
 \end{cases}
 \]
-al chè (si completico i calcoli per esercizio):
+al che (si completino i calcoli per esercizio):
 \[
     C_0(t) = i\left[e^{i(\Omega - \omega_{21})t} \left(A\sin(\Omega t) + B\sin (\Omega t)\right)\right]
 \]

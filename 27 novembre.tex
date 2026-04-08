@@ -1,6 +1,6 @@
 \section{Nuove basi}
 Dato uno spazio di Hilbert che descrive gli stati di un sistema, ogni operatore autoaggiunto genera una base ortonormale; per eccellenza l'Hamiltoniana è l'operatore ottimale per problemi dinamici. Si ha anche che in qualsiasi base ci si pone, lo spettro degli autovalori di un operatore qualsiasi si conserva, ma non si può dire lo stesso per gli autostati.\\
-Alcuni spazi di Hlibert (in particolare a dimensione discreta o meglio ancora finita) sono tali da permettere di scrivere gli operatori in forma di matrici. Siano allora due operatori autoaggiungi $\hat A$ e $\hat B$ e i $\Ket {a_n}$ e $\Ket {b_n}$ le rispettive basi di autofunzioni. Il passaggio di base da $\{\Ket {a_n}\}$ a $\{\Ket {b_n}\}$ è esprimibile nella prima base come:
+Alcuni spazi di Hilbert (in particolare a dimensione discreta o meglio ancora finita) sono tali da permettere di scrivere gli operatori in forma di matrici. Siano allora due operatori autoaggiunti $\hat A$ e $\hat B$ e i $\Ket {a_n}$ e $\Ket {b_n}$ le rispettive basi di autofunzioni. Il passaggio di base da $\{\Ket {a_n}\}$ a $\{\Ket {b_n}\}$ è esprimibile nella prima base come:
 \[
 	\U = \sum_k \ketbra{b_k}{a_k} \]\[
 	\U\Ket {a_n} = \sum_k \ketbra{b_k}{a_k} {a_n} \ket = \Ket {b_n}
@@ -12,7 +12,7 @@ Per un operatore generico $\hat X$ risulta:
 \[
 	\bra a_j | \hat X | a_k \ket \text{ nella base di } \hat A \]\[
 	\bra b_j | \hat X | b_k \ket = \bra a_j | \sum_l \ketbra{a_l}{a_l} \hat X | \sum_m \ketbra{a_m}{a_m} a_k \ket = \]\[
-	= \sum_{l,m} \braket{b_j}{a_l} \bra a_j | \hat X | a_k \ket \braket{a_m}{b_k}
+	= \sum_{l,m} \braket{b_j}{a_l} \bra a_l | \hat X | a_m \ket \braket{a_m}{b_k}
 \]
 Ovvero $\hat X' = \U^\dag \hat X \U$, dove $\hat X'$ è $\hat X$ nella nuova base.
 
@@ -22,7 +22,7 @@ Siano come prima due operatori $\A$ e $\B$ che generano le relative basi $\Ket {
 	\B\U\Ket{a_l} &= (\U\hat A\U^\dag)\U\Ket {a_l} = \U\hat A \Ket {a_l} = a_l \U \Ket {a_l} = a_l \Ket {b_l} \\
 	&= \B\Ket {b_l} = b_l \Ket {b_l}
 \end{align*}
-ovvero $\U\hat A\U^\dag$ e $\hat A$ hanno stesso spettro. Allora sai dice che $\A$ e $\B$ sono \textbf{unitariamente equivalenti}\index{Operatori Unitariamente Equivalenti}. Si ha che tendenzialmente due operatori unitariamente equivalenti, dal punto di vista della misurazione, sono indistinguibili, in quanto le misurazioni permettono di leggere solo gli autovalori, che sono gli stessi. Si veda il teorema spettrale per approfondimenti sull'argomento.
+ovvero $\U\hat A\U^\dag$ e $\hat A$ hanno stesso spettro. Allora si dice che $\A$ e $\B$ sono \textbf{unitariamente equivalenti}\index{Operatori Unitariamente Equivalenti}. Si ha che tendenzialmente due operatori unitariamente equivalenti, dal punto di vista della misurazione, sono indistinguibili, in quanto le misurazioni permettono di leggere solo gli autovalori, che sono gli stessi. Si veda il teorema spettrale per approfondimenti sull'argomento.
 
 \subsection{Spazi tensoriali}
 Siano $\Hilb_1$ e $\Hilb_2$ spazi di Hilbert. Il prodotto cartesiano tra i due lo chiamiamo $\Hilb$ e si denota con:
@@ -45,7 +45,7 @@ Di solito di usa la notazione abbreviata $\Ket {\psi, \vphi} = \Ket \psi \otimes
 \[
 	\braket{\psi, \vphi}{\psi', \vphi'} = \braket{\psi}{\psi'} \braket{\vphi}{\vphi'}
 \]
-Al chè si ha l'ortonormalità di $\{\Ket {u_i, v_j}\}$.
+al che si ha l'ortonormalità di $\{\Ket {u_i, v_j}\}$.
 
 Ora sia $\A_1$ un operatore che agisce su elementi di $\Hilb_1$. È possibile allora definire l'estensione $\tilde A$ di $\A_1$ come segue:
 \[

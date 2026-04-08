@@ -16,18 +16,20 @@ Si definisce la media statistica di $\hat A$ in modo diverso dal solito:
 \]
 Ad ora le $\omega_i$ sono i rapporti con cui si "miscelano" gli stati. Alcuni chiamano questa miscela "combinazione classica". Non si tratta di sovrapposizione in senso quantistico. Questo risultato è espandibile in termini di una nuova base (ortonormale) a piacere $\{ \Ket b \}$:
 \[
-    \overline A = \sum_{i=1}^{N} \omega_i \Bra {a_i} \sum_{b} \ketbra{b}{b} \hat A \sum_{b'} \ketbra{b'}{b'} \Ket {a_i} = \]\[
+    \overline A = \sum_{i=1}^{N} \omega_i \Bra {a_i} \hat A \sum_{b'} \ketbra{b'}{b'} {a_i} \ket = \]\[
     \sum_{b,b'} \Bra {b'} \left( \sum_{i=1}^{N} \omega_i \ketbra{a_i}{a_i} \right) \Ket {b} \Bra {b} \hat A \Ket {b'} = \sum_{b'}  \Bra {b'} \hat \rho \hat A \Ket {b'}
 \]
-Evidentemente la quantità finale è la traccia di $\hat \rho A$, ed è indipendente dalla scelta di base. Qeusto operatore $\hat \rho$ è detto \textbf{matrice densità}.\index{Matrice Densità} Tra le proprietà della matrice associata all'operatore si ha che è hermitiana, ha traccia uguale a uno ed è definita positiva. Evidentemente la traccia è anche la somma dei suoi autovalori (tutti reali).
+Evidentemente la quantità finale è $\Tr (\hat \rho A)$, ed è indipendente dalla scelta di base. Qeusto operatore $\hat \rho$ è detto \textbf{matrice densità}.\index{Matrice Densità} Tra le proprietà della matrice associata all'operatore si ha che è hermitiana, ha traccia uguale a uno ed è definita positiva. Evidentemente la traccia è anche la somma dei suoi autovalori (tutti reali).
 
 Questa matrice densità è evidentemente diagonale quando espressa nella base di $\A$.
 
 Se per esempio si avesse che $\omega_i = \delta_{0i}$ che il sistema è in un autostato di $\A$, quindi si ricade nei casi analizzati precedentemente.
 
 \subsubsection*{Spazio Puro}
-Un operatore $\hr$ si dice \textbf{Stato Puro}\index{Stati puri} se esiste uno stato $\Ket \psi$ generico tale che la matrice densità è scrivibile come $\hat \rho = \ketbra \psi \psi$. Si ha anche che $\hr^2 = \hr$, al chè si può mostrare che in questo caso gli autovalori possono essere solo 0 e 1.\\
+Un operatore $\hr$ si dice \textbf{Stato Puro}\index{Stati puri} se esiste uno stato $\Ket \psi$ generico tale che la matrice densità è scrivibile come $\hat \rho = \ketbra \psi \psi$. In questo caso si ha anche che $\hr^2 = \hr$, al che si può mostrare che in questo caso gli autovalori possono essere solo 0 e 1.\\
 Lo spazio puro è lo spazio degli stati puri.
+
+Vediamo ora alcuni esempi nello spazio delle particelle di spin 1/2.
 
 \subsubsection*{Esempio 1: $\Ket {\psi_0} = \Up$}
 Risulta:
@@ -69,22 +71,24 @@ Stavolta scriviamo il fascio non polarizzato come composizione di $\Ket {x_+}$ e
 \]
 che è uguale al risultato dell'Esempio 3, nonostante la costruzione è stata fatta in modo diverso! Questo suggerisce che non vi è corrispondenza biunivoca tra matrice densità e "stato" del sistema inteso come condizione classica in cui si trova il sistema.
 
+Si può notare che le matrici densità di questo tipo sono sempre uguali, indipendentemente dalla base (in quanto l'identità commuta con qualsiasi matrice di cambiamento di base).
+
 \subsection{State purity}\index{State puriry}
-Si può notare che negli esempi 3 e 4 si ha $\Tr(\hr^2) = 1/2 \leq 1$. Si può verificare che in generale è vero per ogni stato non puro, e l'equivalenza è vera solo per gli stati puri. Viene quindi naturale chiamare "State puriry" la quantità $\Tr(\hr^2)$, che ha massimo solo quanto lo sato è puro.
+Si può notare che negli esempi 3 e 4 si ha $\Tr(\hr^2) = 1/2 < 1$. Si può verificare che in generale è vero per ogni stato non puro. Viene quindi naturale chiamare "State puriry" la quantità $\Tr(\hr^2)$, che ha massimo solo quanto lo sato è puro.
 \tab
 
 Se ci si restringe ai sistemi con spin $1/2$ allora si può fare un'analisi sistematica della matrice densità. Risulta, nel caso più generico possibile:
 \[
     \hr = \begin{pmatrix}
-        a_0 + ib_0 & a_1 + ib_1 \\
+        a_1 + ib_1 & a_2 + ib_2 \\
         a_3 + ib_3 & a_4 + ib_4 \\
     \end{pmatrix}
 \]
-Ora, ricordando del fatto che $\hr$ è hermitiano, si passa da 8 grai a solo 4. Se poi si ricorda che deve avere traccia unitaria risulta che:
+Ora, ricordando il fatto che $\hr$ è hermitiano, si passa da 8 grai a solo 4. Se poi si ricorda che deve avere traccia unitaria risulta che:
 \[
     \hr = \begin{pmatrix}
-        a_0 & a_1 + ib_1 \\
-        a_1 - ib_1 & 1 - a_0 \\
+        a_1 & a_2 + ib_2 \\
+        a_2 - ib_2 & 1 - a_1 \\
     \end{pmatrix}
 \]
 dipende solo da tre parametri reali. È possibile ricondurre i valori di questi parametri ai valori medi di $\SG{x}, \SG{y}$ e $\SG{z}$.
@@ -109,12 +113,12 @@ In sostanza si ha che misurando $\SG{x}$ i due casi sono distinguibili, invece m
 Sia un sistema descritto dal prodotto tensoriale di due spazi di Hilbert $\Hilb_1$ e $\Hilb_2$. Uno stato generico in una base generica sarà del tipo $\Kp[0] = \sum_{n,m}C_{nm}\Ket {n,m}$ con $\Ket {n,m} = \Ket n \otimes \Ket m$. Per comodità si userà la lettera $n$ per indicare stati appartenenti al primo spazio e $m$ per stati nel secondo.\\
 Allora la matrice densità sarà del tipo:
 \[
-    \hr = \ketbrabra{\psi_0} = \sum_{n,m}\sum_{n',m'} C_{nm}C^*_{n'm'}\ketbra{n,m}{n',m'}
+    \hr = \ketbrabra{\psi_0} = \sum_{n,m}\sum_{n',m'} C^*_{nm}C_{n'm'}\ketbra{n,m}{n',m'}
 \]
-Sia ora $\A_1$ un operatore che agisce \textit{solo} sullo spazio $\Hilb_1$. È possibile promuoverlo a operatore in $\Hilb_1 \times \Hilb_2$ semplicemente definendo $\A = \A_1 \otimes \Id$, ovvero facendo agire $\A_0$ su $\Hilb_1$ e l'identità su $\Hilb_2$.\\
+Sia ora $\A_1$ un operatore che agisce \textit{solo} sullo spazio $\Hilb_1$. Come fatto prima lo possiamo promuovere a operatore in $\Hilb_1 \times \Hilb_2$ definendo $\A = \A_1 \otimes \Id$, ovvero facendo agire $\A_1$ su $\Hilb_1$ e l'identità su $\Hilb_2$.\\
 Se ora si calcola la media di $\A$:
 \[
-    \overline{\A} = \Tr(\hr\A) = \sum_n \sum_{m} C_{nm}C^*_{nm} \braketin{n,m}{\A}{n,m} = \sum_n \sum_{m} C_{nm}C^*_{nm} \braketin{n}{\A}{n}
+    \overline{\A} = \Tr(\hr\A) = \sum_{n,m} C_{nm}C^*_{nm} \braketin{n,m}{\A}{n,m} = \sum_{n,m} C_{nm}C^*_{nm} \braketin{n}{\A_1}{n}\braketin{m}{\Id}{m}
 \]
 Ora, per comprendere meglio questo risulato è opportuno introdurre un nuovo operatore, chiamato Matrice densità ridotta\index{Matrice densità ridotta}. È definita come segue:
 \[
@@ -123,7 +127,7 @@ Ora, per comprendere meglio questo risulato è opportuno introdurre un nuovo ope
 dove $\Tr_2$ indica l'operazione traccia fatta solo sullo spazio $\Hilb_2$.
 È facile verificare che rispetta tutte le ipotesi necessarie per essere una matrice densità, e per di più:
 \[
-    \Tr(\hr\A) = \Tr_1(\hr_1\A_1) =  \sum_{n,m} C_{nm}C^*_{nm} \ketbra{n}{n'}
+    \overline{\A} = \Tr(\hr\A) = \Tr_1(\hr_1\A_1) =  \sum_{n,m} C_{nm}C^*_{nm} \braketin{n}{\A_0}{n}
 \]
 È opportuno verificare con un esempio il fatto che la matrice densità ridotta potrebbe essere non pura:
 \subsubsection*{Esempio: elettrone e protone}

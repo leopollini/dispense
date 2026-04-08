@@ -16,13 +16,13 @@ Sulla base delle affermazioni fatte in precedenza si può dire che è possibile 
 Inoltre siccome lo spazio è unitario è sempre possibile generare una base, allora si indica con $|\psi_j\ket$ il vettore generico della base, con $j \in J$ insieme generico, non necessariamente numerabile.
 (si ricorda che gli stati sono funzioni $\L^p$) e anche un prodotto esterno:
 \[
-	\Ket \psi \times \Ket \xi = \ketbra \psi \xi
+	\Ket \psi \otimes \Ket \xi = \ketbra \psi \xi
 \]
 tale che per ogni stato $\Ket \chi$
 \[
 	\ketbra \psi \xi \Ket \chi = \braket \xi \chi \Ket \psi
 \]
-Se nella definizione di prodotto esterno di usano al posto di $\Ket \psi$ e $\Ket \xi$ gli elementi della base $\Ket {\psi_j}$ risulta che è possibile definire le proiezioni canoniche sulla base di un dato stato, ottenendo i "proiettori".\index{Notazione di Dirac ! Proiettori}
+Se nella definizione di prodotto esterno di usano al posto di $\Ket \psi$ e $\Ket \xi$ gli elementi della base $\Ket {\psi_j}$ risulta che è possibile definire le proiezioni canoniche sulla base di un dato stato, ottenendo i "proiettori"\index{Notazione di Dirac ! Proiettori}, e quindi una rappresentazione tramite vettori colonna:
 \[
 	\Ket \xi = 
 	\begin{pmatrix}
@@ -44,22 +44,25 @@ Un operatore lineare può essere scritto come:
 	\hat A = \sum_{i,j \in J} a_{ij} \ketbra{\psi_i}{\psi_j}
 \]
 dove gli $a_{ij}$ sono coefficienti caratteristici dell'operatore.\\
-Se la base utilizzata è la base degli autovettori di $A$ risulta comodamente:
+Se la base utilizzata è la base degli autovettori di $A$, allora la sua rappresentazione sarà, in senso matriciale, "diagonale", e quindi risulta comodamente:
 \[
 	\hat A = \sum_{j \in J} a_{j} \ketbra{\psi_j}{\psi_j}
 \]
 dove gli $a_{j}$ sono gli autovalori associati agli autostati $\Ket \psi_j$.
 \tab
-L'ultimo risultato interessante è il fatto che se lo spazio degli stati è a dimensione finita, allora questi assumono la forma di veri e propri vettori (vettori colonna per i ket e vettori riga per i bra), le cui componenti sono esprimibili, una volta definita una base, grazie ai proiettori; di conseguenza gli operatori lineari vengono rappresentati da matrici. Passare da un bra a un ket e viceversa coincide col calcolare il trasposto coniugato del vettore (indicato con $^\dag$).
+
+L'ultimo risultato interessante è il fatto che se lo spazio degli stati è a dimensione finita, allora questi assumono la forma di veri e propri vettori (vettori colonna per i ket e vettori riga per i bra), le cui componenti sono esprimibili, una volta definita una base, grazie ai proiettori; di conseguenza gli operatori lineari vengono rappresentati da matrici. Passare da un bra a un ket e viceversa coincide col calcolare il trasposto coniugato del vettore (indicato con $^\dag$, ovvero l'aggiunto). Stessa cosa per gli operatori.
 \tab
 
 È essenziale notare e tenere sempre conto del fatto che il vettore $\Ket \psi$ non è formalmente legato alla funzione d'onda $\psi(x,t)$: ciò che viene trascritto tra i bra e i ket sono dei "tag", dei nomi, finalizzati a identificare il vettore e a distinguerlo dagli altri, niente di più.
+
+Generalmente gli spazi dei bra e dei ket sono anche completi, quindi sono spazi di Hilbert.
 
 
 
 \subsection{Spin degli Elettroni} \index{Spin degli Elettroni}
 Nel 1922 gli scienziati Otto Stern e Walther Gerlach hanno ideato un esperimento finalizzato a trovare quale fosse il momento magnetico dell'elettrone. Hanno costruito un apparato che avrebbe deviato un flusso di elettroni in funzione del loro momento magnetico lungo l'asse $z$. Il risultato atteso era che ogni elettrone avrebbe avuto un momento magnetico divero, seguento una distribuzione casuale, possibilmente gaussiana.\\
-Invece il risultato ottenuto fu che il fascio di elettroni di divideva in due fasci soltanto con equa distribuzione, quindi che ogni elettrone aveva uno di due valori di momento magnetico.
+Invece il risultato ottenuto fu che il fascio di elettroni si divideva in due fasci ben distinti e con equa distribuzione; in sostanza ogni elettrone aveva uno di due valori di momento magnetico.
 
 \begin{figure}[h]
 	\centering
@@ -95,7 +98,7 @@ Una possibile base per questo spazio è:
 \[
 	|+\ket = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \ \ \ \ |-\ket = \begin{pmatrix} 0 \\ 1 \end{pmatrix}
 \]
-Al chè si ha la rappresentazione, per esempio, dell'operatore di Stern e Gerlach $\SG z$:
+al che si ha la rappresentazione, per esempio, dell'operatore di Stern e Gerlach $\SG z$:
 \[
 	\hat S_z = \frac{\hslash}{2} |+\ket \bra +| - \frac{\hslash}{2} |-\ket \bra -| = \frac{\hslash}{2} \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} = \frac{\hslash}{2} \sigma_z
 \]
@@ -103,10 +106,10 @@ Al chè si ha la rappresentazione, per esempio, dell'operatore di Stern e Gerlac
 \subsection{Misurazione degli Osservabili}
 Dato uno stato generico $|\vphi \ket$ e un operatore osservabile $\hat A$ con autostati $|\psi_j \ket$ (si nota che un ossservabile per essere tale deve essere un operatore hermitiano, cosicchè gli autovalori risultino reali e gli autostati ortogonali) e autovalori $a_j$, quel che accade durante una misurazione è che lo stato $|\vphi \ket$ collassa in uno degli autostati $|\psi_j \ket$ con probabilità $p_j = |\bra \psi_j | \vphi \ket|^2$. Nel caso di un apparato di misura discreto, il risultato della misura è il valore dell'autovettore associato all'autostato in cui $\vphi$ è collassato.
 
-Riassumendo, gli assiomi della misurazione, posto lo stato del sistema rappresentato da un Ket in uno spazio di Hilbert, e un operatore hermitiano:
+Riassumendo, gli assiomi della misurazione, posto lo stato del sistema rappresentato da un Ket in uno spazio di Hilbert, osservato tramite un operatore hermitiano, sono:
 \begin{enumerate}
 	\item La misurazione di un osservabile consiste nel "leggere" uno degli autovalori possibili dell'osservabile;
-	\item A seguito della misurazione, lo stato è permanentemente e irrevocabilmente modificato, e diventa l'autostato associato all'autovalore misurato;
+	\item A seguito della misurazione, lo stato è permanentemente e irrevocabilmente modificato, e diventa uno degli autostati associati all'autovalore misurato;
 	\item La probabilità di misurare un autovalore piuttosto che un altro è il modulo quadro della proiezione dello stato sull'autostao associato.
 \end{enumerate}
 
@@ -115,12 +118,12 @@ Si considerino lo stato $|\psi\ket$ e l'opereatore $\hat S_z$ descritto sopra. R
 \begin{equation*}
 	\hat S_z |\psi\ket = \frac{\hslash}{2} |+_z\ket \bra +_z| \psi\ket - \frac{\hslash}{2} |-_z\ket \bra -_z| \psi\ket
 \end{equation*}
-Quindi si può usare d'ora in poi la base $B_z = \{|+_z\ket, |-_z\ket\}$.\\
-Ora si prenda l'operatore $\hat S_x$. Questo ha una nuova base di autostati $B_x$, in cui si rappresenta come:
+
+Ora si prenda l'operatore $\hat S_x$. Questo ha una nuova base di autostati $\{\Ket {+_x}, \Ket {-_x}\}$, in cui si rappresenta come:
 \[
 	\hat S_x = \frac{\hslash}{2} |+_x\ket \bra +_x| - \frac{\hslash}{2} |-_x\ket \bra -_x|
 \]
-E bisogna valutare il significato di $|+_x\ket$ e $|-_x\ket$ nella base $B_z$.\\
+E bisogna valutare il significato di $|+_x\ket$ e $|-_x\ket$ nella base di $\S_z$.\\
 Dall'esperimento di Stern e Gerlach fatto applicando prima $\hat S_z$ e poi $\hat S_x$ si sa che se si misura $S_x$ su uno stato $|+_z\ket$ si ottiene con probabilità 1/2 sia $|+_x\ket$ che $|-_x\ket$. Quindi si può scrivere:
 \begin{align*}
 	|+_x\ket = \frac{1}{\sqrt 2} (|+_z\ket + e^{i\theta}|-_z\ket) \\
@@ -136,12 +139,11 @@ e quindi
 \begin{align*}
 	\hat S_x = \frac{\hslash}{2} \begin{pmatrix} 0 & e^{i(\theta - \tau)} \\ e^{-i(\theta - \tau)} & 0 \end{pmatrix}
 \end{align*}
-Risulta comodo in questo caso porre $\theta = \pi$ e $\tau = 0$ e quindi
+
+Per quanto riguarda invece $\hat S_y$ si può procedere in modo analogo ottenendo lo stesso risultato; ponendo poi la perpendicolarità con $\hat S_x$ rimane ancora un grado di libertà su $\theta$ (dato dall'isotropia dello spazio). Risulta che le seguenti formule sono in accordo con i risultati appena trovati:
 \[
 	\hat S_x = \frac{\hslash}{2} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \frac{\hslash}{2} \sigma_y
 \]
-
-Per quanto riguarda invece $\hat S_y$ si può procedere in modo analogo; ponendo la perpendicolarità con $\hat S_x$ si ottiene $\theta = \pi/2$ e $\tau = -\pi/2$, quindi
 \[
 	\hat S_y = \frac{\hslash}{2} \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix} = \frac{\hslash}{2} \sigma_x
 \]
@@ -151,32 +153,33 @@ E, per completezza si aggiunge $\hat S_z$:
 \]
 
 \subsubsection*{Osservabili compatibili}
-Dati due osservabili hermitiani che commutano ($[\hat A, \hat B] = 0$), esiste una base di autostati comune, in cui se uno è diagonale allora anche l'altro e diagonale.
-\begin{proof}
-	Mostrare che se $\Ket {a_{j}}$ è autostato di $\hat A$ allora lo è anche di $\hat B$.
-\end{proof}
+Dati due osservabili hermitiani che commutano ($[\hat A, \hat B] = 0$), esiste una base di autostati comune, in cui se uno è diagonale allora anche l'altro e diagonale (per esercizio. Traccia: mostrare che se $\Ket {a_{j}}$ è autostato di $\hat A$ allora lo è anche di $\hat B$).\\
+Risulta tra l'altro che la commutabilità è una relazione meno forte della similitudine (come per le matrici), in quanto non è necessaria la conservazione degli autovalori.
 
 \subsubsection*{Interferenza degli osservabili}
-Questa procedura dimostra il fatto fisico per cui l'introduzione di un osservabile può interferire con le misurazioni.
+Questa procedura dimostra il fatto fisico per cui l'introduzione di un osservabile può interferire con lo stato del sistema, dal punto di vista delle misurazioni.
 
-Sia allora un sistema con tre osservabili: $\hat A, \hat B, \hat C$. Siano $\Ket {a_{\scriptscriptstyle n}}$, $\Ket {b_{\scriptscriptstyle n}}$ e $\Ket {c_{\scriptscriptstyle n}}$ le rispettive basi diagonalizzanti. Allora nella prima configurazione si applicano $\hat A, \hat B$ e poi $\hat C$ a un sistema nello stato $\Ket {\psi_0} = \Ket {a_{\scriptscriptstyle 0}}$; risulta che la probabilità di misurare $\Ket{c_{\scriptscriptstyle 0}}$ è data da:
-\[
-	\P(\Ket {c_{\scriptscriptstyle 0}}) = \sum_{n}\abs{\braket{c_{\scriptscriptstyle 0}}{b_{\scriptscriptstyle n}}\braket{b_{\scriptscriptstyle n}}{a_{\scriptscriptstyle 0}}}^2
-\]
-in quanto nel passaggio da $\hat B$ potrebbe aver assunto qualsiasi stato intermedio, senza distinzione.
+\newcommand{\scs}{\scriptscriptstyle}
 
-Nella seconda configurazione invece di applicano solo $\hat A$ e $\hat C$, cosicchè la probailità stavolta è data da solo $\P(\Ket {c_{\scriptscriptstyle 0}}) = \abs{\braket{c_{\scriptscriptstyle 0}}{a_{\scriptscriptstyle 0}}}^2$. Ora è possibile inserire due completezze in questa maniera:
+Sia allora un sistema con tre osservabili: $\hat A, \hat B, \hat C$. Siano $\Ket {a_{\scs n}}$, $\Ket {b_{\scs n}}$ e $\Ket {c_{\scs n}}$ le rispettive basi diagonalizzanti. Allora nella prima configurazione si applicano $\hat A, \hat B$ e poi $\hat C$ a un sistema nello stato $\Ket {\psi_0} = \Ket {a_{\scs 0}}$; risulta che la probabilità di misurare $\Ket{c_{\scs 0}}$ è data da:
 \[
-	\abs{\braket{c_{\scriptscriptstyle 0}}{a_{\scriptscriptstyle 0}}}^2 = \braket{c_{\scriptscriptstyle 0}}{a_{\scriptscriptstyle 0}}\braket{a_{\scriptscriptstyle 0}}{c_{\scriptscriptstyle 0}} = \sum_{n,m}\braket{c_{\scriptscriptstyle 0}}{b_{\scriptscriptstyle n}}\braket{b_{\scriptscriptstyle n}}{a_{\scriptscriptstyle 0}}\braket{a_{\scriptscriptstyle 0}}{b_{\scriptscriptstyle m}}\braket{b_{\scriptscriptstyle m}}{c_{\scriptscriptstyle 0}}
+	\P(\Ket {c_{\scs 0}}) = \sum_{n}\abs{\braket{c_{\scs 0}}{b_{\scs n}}\braket{b_{\scs n}}{a_{\scs 0}}}^2
 \]
-E separando la doppia sommatoria nei casi $n=m$ e $n\neq m$ risulta:
+in quanto nel passaggio da $\hat B$ potrebbe aver assunto qualsiasi stato intermedio $\Ket {b_n}$, senza distinzione.
+
+Nella seconda configurazione invece si applicano solo $\hat A$ e $\hat C$, cosicchè la probailità stavolta è data da solo $\P(\Ket {c_{\scs 0}}) = \abs{\braket{c_{\scs 0}}{a_{\scs 0}}}^2$. Ora è possibile inserire due completezze in questa maniera:
 \[
-	\P(\Ket {c_{\scriptscriptstyle 0}}) = \sum_{n}\abs{\braket{c_{\scriptscriptstyle 0}}{b_{\scriptscriptstyle n}}\braket{b_{\scriptscriptstyle n}}{a_{\scriptscriptstyle 0}}}^2 + \sum_{n\neq m}\braket{c_{\scriptscriptstyle 0}}{b_{\scriptscriptstyle n}}\braket{b_{\scriptscriptstyle n}}{a_{\scriptscriptstyle 0}}\braket{a_{\scriptscriptstyle 0}}{b_{\scriptscriptstyle m}}\braket{b_{\scriptscriptstyle m}}{c_{\scriptscriptstyle 0}}
+	\P(\Ket {c_{\scs 0}}) = \braket{c_{\scs 0}}{a_{\scs 0}}\braket{a_{\scs 0}}{c_{\scs 0}} = \Bra{c_{\scs 0}}\l\sum_{n}\ketbra{b_{\scs n}}{b_{\scs n}}\r\Ket{a_{\scs 0}}\Bra{a_{\scs 0}}\l\sum_{m}\ketbra{b_{\scs m}}{b_{\scs m}}\r\Ket{c_{\scs 0}}
+\]
+L'aggiunta delle completezze\index{Completezza} è ininfluente, in quanto si tratta della somma di tutti i proiettori sulla base, che evidentemente coincide con l'identità.\\
+Separando la doppia sommatoria nei casi $n=m$ e $n\neq m$ risulta:
+\[
+	\P(\Ket {c_{\scs 0}}) = \sum_{n}\abs{\braket{c_{\scs 0}}{b_{\scs n}}\braket{b_{\scs n}}{a_{\scs 0}}}^2 + \sum_{n\neq m}\braket{c_{\scs 0}}{b_{\scs n}}\braket{b_{\scs n}}{a_{\scs 0}}\braket{a_{\scs 0}}{b_{\scs m}}\braket{b_{\scs m}}{c_{\scs 0}}
 \]
 È evidente che la prima sommatoria è identica a quella della prima configurazione! In sostanza la rimozione dell'operatore $\hat B$ ha introdotto una serie di termini d'interferenza, uno degli apparenti paradossi della meccanica quantistica.\\
-È opportuno notare il fatto che se $\hat B$ commuta con $\hat A$ (oppure con $\hat C$) la seconda sommatoria si annulla, in quanto $\Ket {a_{\scriptscriptstyle n}}$ sarebbe anche base diagonalizzante per $\hat B$, quindi per $m \neq n$ si avrebbe che almeno uno tra i due termini $\braket{b_{\scriptscriptstyle n}}{a_{\scriptscriptstyle 0}}$ e $\braket{a_{\scriptscriptstyle 0}}{b_{\scriptscriptstyle m}}$ deve essere 0, perché i $\Ket {b_{\scriptscriptstyle n}}$ non sarebbero altro che una permutazione degli $\Ket {a_{\scriptscriptstyle n}}$, ovvero, solo l'introduzione di un'osservabile non compatibile può modificare le misurazioni su un sistema!
+È opportuno notare il fatto che se $\hat B$ commuta con $\hat A$ (oppure con $\hat C$) la seconda sommatoria si annulla, in quanto $\Ket {a_{\scs n}}$ sarebbe anche base diagonalizzante per $\hat B$, quindi per $m \neq n$ si avrebbe che almeno uno tra i due termini $\braket{b_{\scs n}}{a_{\scs 0}}$ e $\braket{a_{\scs 0}}{b_{\scs m}}$ deve essere 0, perché i $\Ket {b_{\scs n}}$ non sarebbero altro che una permutazione degli $\Ket {a_{\scs n}}$, ovvero, solo l'introduzione di un'osservabile non compatibile può modificare le misurazioni su un sistema!
 
-\subsection{Principio d'indeterminazione di Heisenberg}\index{Principio d'indeterminazione di Heisenberg}
+\subsection{Principio d'indeterminazione}\index{Principio d'indeterminazione}
 Finalmente ecco la dimostrazione di uno dei teoremi fondamentali della Meccanica Quantistica, visto tramite una dimostrazione estremamente generale.\\
 Questo teorema dimostra che dati due osservabili a piacere si ha che il prodotto dei valori medi delle varianze (indeterminazione) ha per minimo una quantità proporzionale al valor medio del commutatore.
 \begin{teorema}
@@ -191,8 +194,8 @@ Questo teorema dimostra che dati due osservabili a piacere si ha che il prodotto
 	\[
 		I(\lambda) = \braket{\phi}{\phi} = \l\Bra \psi \A_0 - i \lambda \Bra \psi \B_0\r\l\A_0\Ket \psi + i \lambda \B_0\Ket \psi\r = \avg[\psi]{\A_0^2} + i\lambda\avg[\psi]{\comm{\A_0}{\B_0}} + \lambda^2\avg[\psi]{\B_0^2}
 	\]
-	($\A_0$ e $\B_0$ sono autoaggiunti). Siccoe $I(\lambda) = \vabs{\Ket \phi}^2 \geq 0$ si ha che l'intera espressione è $\geq 0$.\\
-	In particolare si può notare che $I(\lambda)$ è una parabola in $\lambda$, che avrà minimo in:
+	($\A_0$ e $\B_0$ sono autoaggiunti). Siccome $I(\lambda) = \vabs{\Ket \phi}^2 \geq 0$ si ha che l'intera espressione è $\geq 0$.\\
+	In particolare si può notare che $I(\lambda)$ è una parabola in $\lambda$ con curvatura positiva, che avrà minimo in:
 	\[
 		\lambda_0 = -i\frac{\avg[\psi]{\comm{\A_0}{\B_0}} }{2\avg[\psi]{\B_0^2}}
 	\]
@@ -205,5 +208,6 @@ Questo teorema dimostra che dati due osservabili a piacere si ha che il prodotto
 		\avg[\psi]{\A_0^2}\avg[\psi]{\B_0^2} \geq \frac{\l i\avg[\psi]{\comm{\A_0}{\B_0}}\r^2}{4}
 	\]
 
-	Notando che $\avg {\A_0^2} = \Delta A^2$, $\avg {\B_0^2} = \Delta B^2$ e $\comm{\A_0}{\B_0} = \comm{\A}{\B}$ si ha la tesi (???)
+	Notando che $\avg {\A_0^2} = \Delta A^2$, $\avg {\B_0^2} = \Delta B^2$ e $\comm{\A_0}{\B_0} = \comm{\A}{\B}$ e che $i\avg[\psi]{\comm{\A_0}{\B_0}}$ deve essere reale dalla prima equazione, si ha la tesi.
 \end{proof}
+Il \bfindex{Principio d'indeterminazione di Heisenberg} è il caso specifico di questo teorema quando si considerano $\Delta x$ e $\Delta p$.

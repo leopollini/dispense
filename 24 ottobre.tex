@@ -18,7 +18,7 @@ Ora, se consideriamo invece un'Hamiltoniana con potenziale $\H = \frac{\hat p^2}
 \[
 	i\h \tderiv{}\hat p_H = \U^\dag \comm{\hat p}{H} \U = \U^\dag \comm{\hat p}{\V(x)} \U = -i\h \U^\dag \deriv{\V } \U
 \]
-Per l'operatore $\hat x$ risulta la stessa dipendenza lineare da $\hat p$ che si aveva prima, quindi anche
+Per l'operatore $\hat x$ risulta la stessa dipendenza lineare da $\hat p$ che si aveva prima, quindi anche:
 \[
 	m\stderiv{\hat x_H} = \tderiv{\hat p_H} = - \U^\dag \deriv{\V}\U = - \l \deriv{\V} \r_H
 \]
@@ -26,25 +26,25 @@ Questa formula dovrebbe far immediatamente pensare alla meccanica classica: la f
 Questo risultato è noto come \textbf{Teorema di Ehrenfest} \index{Teorema di Ehrenfest ! version prof}.
 \tab
 
-Si consideri ora un osservabile generico $\hat A$. Si vuole calcolare la derivata temporale del valor medio di questo operatore in uno stato $|\psi(t)\ket$ che evolve secondo l'equazione di Schrödinger; per comodità si usa la notazione:
+Si consideri ora un osservabile generico $\A$. Si vuole calcolare la derivata temporale del valor medio di questo operatore in uno stato $|\psi(t)\ket$ che evolve secondo l'equazione di Schrödinger; per comodità si usa la notazione:
 \[
-	\bra A(t) \ket_\psi = \bra \psi(t) | \hat A | \psi(t) \ket
+	\bra A(t) \ket_\psi = \bra \psi(t) | \A | \psi(t) \ket
 \]
 Si calcola la derivata temporale:
 \begin{align*}
-	\deriv[t]{} \bra \A\ket_{\psi(t)} &= \deriv[t]{} \bra \psi(t) | \hat A | \psi(t) \ket \\
-	&= \deriv[t]{} (\bra  \psi(t) |) \hat A | \psi(t) \ket + \bra \psi(t) | \hat A \deriv[t]{} (|  \psi(t) \ket) + \cancel{\bra \psi(t) | \deriv[t]{\hat A} | \psi(t) \ket} \\
-	&= \left( \frac{i}{\hbar} \hat H \bra\psi(t)| \right) | \hat A | \psi(t) \ket + \bra \psi(t) | \hat A | \left( -\frac{i}{\hbar} \hat H |\psi(t)\ket \right) \\
-	&= \frac{i}{\hbar} \left( \bra \psi(t) | \hat H \hat A | \psi(t) \ket - \bra \psi(t) | \hat A \hat H | \psi(t) \ket \right) +  \\
-	&= -\frac{i}{\hbar} \bra \psi(t) | \left[ \hat H, \hat A \right] | \psi(t) \ket 
+	\deriv[t]{} \bra \A\ket_{\psi(t)} &= \deriv[t]{} \bra \psi(t) | \A | \psi(t) \ket \\
+	&= \deriv[t]{} (\bra  \psi(t) |) \A | \psi(t) \ket + \bra \psi(t) | \A \deriv[t]{} (|  \psi(t) \ket) + \cancel{\bra \psi(t) | \deriv[t]{\A} | \psi(t) \ket} \\
+	&= \left( \frac{i}{\hbar} \H \bra\psi(t)| \right) | \A | \psi(t) \ket + \bra \psi(t) | \A | \left( -\frac{i}{\hbar} \H |\psi(t)\ket \right) \\
+	&= \frac{i}{\hbar} \left( \bra \psi(t) | \H \A | \psi(t) \ket - \bra \psi(t) | \A \H | \psi(t) \ket \right) = \\
+	&= -\frac{i}{\hbar} \bra \psi(t) | \left[ \A, \H \right] | \psi(t) \ket 
 \end{align*}
 Quindi:
 \[
-	i \hbar \deriv[t]{} \bra \A \ket_{\psi(t)} = \bra \comm{\H}{\A} \ket_ {\psi(t)}
+	i \hbar \deriv[t]{} \bra \A \ket_{\psi(t)} = \bra \comm{\A}{\H} \ket_ {\psi(t)}
 \]
 Questo risultato è il \textbf{Teorema di Ehrenfest generalizzato}\index{Teorema di Ehrenfest ! version Wiki}. \\
 Per le affermazioni fatte nel capitolo precedente sugli operatori evoluti nel tempo risulta anche che:
 \[
-	i\h \tderiv{} \avg[\psi_0]{\A_H(t)} = \avg[\psi_0]{i\h \tderiv{}\A_H} = \avg[\psi_0]{\comm{\H}{\A_H}}
+	i\h \tderiv{} \avg[\psi_0]{\A_H(t)} = \avg[\psi_0]{i\h \tderiv{}\A_H} = \avg[\psi_0]{\comm{\A_H}{\H}}
 \]
 derivata immediatamente dall'equazione di Heisenberg. Evidentemente le due forme sono equivalenti.

@@ -59,23 +59,23 @@ Se poi si ha che $\V$ è un potenziale locale (ovvero che dipende solo dalla pos
     \Bra{\vec x}\V \Ket {\psi(t)} = \rnint \Bra{\vec x}\V \ketbrabra{\vec x'} \Ket {\psi(t)} d^nx'k = \V(\vec x) \psi(\vec x, t)
 \end{gather*}
 
-Ora, dimostrato che l'Hamiltoniana è proprio l'operatore che serve per ricostruire l'operatore di evoluzione temporale per tempi finiti, si può procedere come per le traslazioni spaziali, ripetendo a cascata $N$ volte l'operatore infinitesimo:
+Ora, dimostrato che l'Hamiltoniana è proprio l'operatore che serve, per ricostruire l'operatore di evoluzione temporale per tempi finiti si può procedere come per le traslazioni spaziali, ripetendo a cascata $N$ volte l'operatore infinitesimo:
 \begin{align*}
     \U(t, t_0) &= \lim_{N \to \infty} \left[ \U\left(t_0 + \frac{t - t_0}{N}, t_0\right) \right]^N \\
     &= \lim_{N \to \infty} \left[ \hat{Id} - \frac{i}{\h} \hat H \frac{t - t_0}{N} \right]^N \\
     &= e^{-\frac{i}{\h} \hat H (t - t_0)}
 \end{align*}
 
-Detto quetso non abbiamo mai ipotizzato che $\H$ potesse cambiare nel tempo: infatti, in questa forma, la definizione è valida solo se l'Hamiltoniana è indipendente dal tempo.
+A questo punto è necessario ipotizzare che $\H$ è costante nel tempo, altrimenti non si potrebbe fare l'ultimo passaggio.
 
 \subsubsection*{Stati nella Base delle Energie}
 Inoltre accade che se si sceglie come base per lo spazio di Hilbert gli autostati dell'hamiltoniano $\{\Ket{\vphi_j}, j \in J\}$, oltre a molte altre comodità che salteranno fuoir più avanti, l'operatore di evoluzione temporale risulta diagonale, in quanto è definito come somme di potenze di $\H$, che conservano tutte la stessa base:
 \[
-    \U(t, t_0) = \sum_j e^{-\frac{i}{\h} a_j (t - t_0)} |\vphi_j \ket \bra \vphi_j |
+    \U(t, t_0) = \sum_{j \in J} e^{-\frac{i}{\h} a_j (t - t_0)} |\vphi_j \ket \bra \vphi_j |
 \]
 e l'espressione dello stato $\psi$ in un tempo $t$ risulta:
 \[
-    |\psi, t\ket = \U(t, t_0) |\psi, t_0\ket = \sum_j e^{-\frac{i}{\h} a_j (t - t_0)} |\vphi_j \ket \bra \vphi_j | \psi, t_0\ket
+    |\psi, t\ket = \U(t, t_0) |\psi, t_0\ket = \sum_{j \in J} e^{-\frac{i}{\h} a_j (t - t_0)} |\vphi_j \ket \bra \vphi_j | \psi, t_0\ket
 \]
 ma siccome gli stati $|\vphi_j \ket$ sono autostati dell'hamiltoniano, si ha che:
 \begin{equation*}
@@ -83,9 +83,9 @@ ma siccome gli stati $|\vphi_j \ket$ sono autostati dell'hamiltoniano, si ha che
     \implies |\vphi_j, t\ket = e^{-\frac{i}{\h} a_j (t - t_0)} |\vphi_j, t_0\ket
 \end{equation*}
 Questo si può verificare facilmente espandendo la serie infinita e applicando le $\H$ che ne saltano fuori.\\
-Al chè:
+al che:
 \[
-    |\psi, t\ket = \sum_j c_j e^{-\frac{i}{\h} a_j (t - t_0)} |\vphi_j \ket
+    |\psi, t\ket = \sum_{j \in J} c_j e^{-\frac{i}{\h} a_j (t - t_0)} |\vphi_j \ket
 \]
 Quest'equazione riassume tutta la dinamica quantistica, che è molto comodo, infatti:
 \begin{align*}
@@ -155,15 +155,15 @@ Si consideri l'operatore posizione e l'operatore momento di una particella liber
 \[
     \comm{\hat x}{\hat p} = i \h
 \]
-Ora si cerca
+Ora si cerca:
 \[
     \comm{\hat x}{\hat p^2} = \hat x \hat p^2 - \hat p^2 \hat x = \hat p \comm{\hat x}{\hat p} + \comm{\hat x}{\hat p} \hat p = 2 i \h \hat p
 \]
-Ora
+Ora:
 \[
     \comm{\hat x}{\hat p^3} = \hat x \hat p^3 - \hat p^3 \hat x = \hat p^2 \comm{\hat x}{\hat p} + \hat p \comm{\hat x}{\hat p} \hat p + \comm{\hat x}{\hat p} \hat p^2 = 3 i \h \hat p^2
 \]
-E in generale
+E in generale:
 \[
     \comm{\hat x}{\hat p^n} = n i \h \hat p^{n-1}
 \]
@@ -171,7 +171,7 @@ E in generale
 \[
     \comm{\hat x}{f(\hat p)} = i \h \deriv[\hat p]{} f(\hat p)
 \]
-in quanto è valito per ogni termine di un'eventuale espansione di Taylor.
+in quanto è valido per ogni termine di un'eventuale espansione di Taylor.
 
 Una proprietà simile vale scambiando $\hat p$ con $\hat x$; allora in generale:
 \begin{align*}

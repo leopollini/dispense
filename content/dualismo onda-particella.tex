@@ -1,5 +1,5 @@
 \section{Luce in forma particellare}
-Come abbiamo appena visto, se si suppone che la luce è in forma esclusivamente ondulatoria si va in contro ad alcuni conflitti con i dati sperimentali. È quindi necessario ri-definire il concetto stesso di "onda luminosa": ora non sarà più una semplice onda ma un pacchetto d'onda formato da una distribuzione possibilmente continua di onde monocromatiche. È facile immaginare che la velocità del pacchetto d'onda sarà la velocità della luce: prima avevamo che per un'onda monocromatica $f(x,t) = a \cos (k \cdot x - \omega t)$ la velocità di propagazione era data da $v = |k|/\omega = c$ nel caso della luce. In particolare si aveva $\omega = ck$, che sarebbe la \textbf{legge di dispersione} menzionata nell'Introduzione. In generale si nota che vale $v = \deriv[k]{\omega(k)}$; questa quantità viene chiamata \textbf{velocità di gruppo}.\index{Velocità di Gruppo}
+Come abbiamo appena visto, se si suppone che la luce è in forma esclusivamente ondulatoria si va in contro ad alcuni conflitti con i dati sperimentali. È quindi necessario ri-definire il concetto stesso di "onda luminosa": ora non sarà più una semplice onda ma un pacchetto d'onda formato da una distribuzione possibilmente continua di onde monocromatiche, ognuna delle quali è identificabile con dei fotoni di data frequenza. È facile immaginare che la velocità del pacchetto d'onda sarà la velocità della luce: prima avevamo che per un'onda monocromatica $f(x,t) = a \cos (k \cdot x - \omega t)$ la velocità di propagazione era data da $v = \omega/|k| = c$ nel caso della luce. In particolare si aveva $\omega = ck$, che sarebbe la \textbf{legge di dispersione} menzionata nell'Introduzione. In generale si nota che vale $v = \deriv[k]{\omega(k)}$; questa quantità viene chiamata \textbf{velocità di gruppo}.\index{Velocità di Gruppo}
 
 \subsection{Distribuzione particellare}
 Data una distribuzione di particelle, le cui cartteristiche seguono quindi le caratteristiche della meccanica classica, si ha che una particella è definita da \textbf{massa} $m$, \textbf{quantità di moto} $\vec p$, \textbf{energia} $E$.
@@ -8,10 +8,10 @@ L'idea di De Broglie fu di associare a questa distribuzione una lunghezza d'onda
 	\omega = \frac{E}{\hslash}, \ \ \ \ 
 	\vec k = \frac{\vec p}{\hslash} = \frac{m\vec v}{\hslash}
 \]
-questa idea si è rivelata corretta nel caso dell'esperimento di Young effettuato con fasci di materia invece che di luce: quindi risulta che ogni distribuzione di materia, che una particella o un'ammasso in movimento, è un'onda, e rispetta la proprietà di diffrazione!\\
-Queste lunghezze d'onda sono molto inferiori alla lunghezza d'onda della luce visivile, quindi sono necessarie condizioni particolari per questo esperimento.
+questa idea si è rivelata corretta nel caso dell'esperimento di Young effettuato con fasci di materia invece che di luce: quindi risulta che ogni distribuzione di materia, che sia una particella o un'ammasso in movimento, è un'onda, e rispetta la proprietà di diffrazione!\\
+Queste lunghezze d'onda sono evidentemente molto inferiori alla lunghezza d'onda della luce visibile, quindi sono necessarie condizioni particolari per verificare questo esperimento.
 
-È tuttavia anche necessario che queste 'matter waves' siano onde stazionarie: risulta che è necessaria l'equivalenza $\R = \frac{n}{\abs \vec k}$ dove R è boh, da cui si deriva anche $n\h = R \abs \vec p = L$, ovvero la quantizzazione del momento angolare, che Borh nel suo modello aveva preso per buona senza dimostrazione.
+È tuttavia anche necessario che queste 'matter waves' siano onde stazionarie: risulta che i loro 'raggi' (\textit{Raggio di Bohr}) devo essere quantizzati, del tipo $R_n = \frac{n}{\abs {\vec k}}$, da cui si deriva anche $n\h = R \abs {\vec p} = L$, ovvero la quantizzazione del momento angolare, che Borh nel suo modello aveva preso per buona senza dimostrazione.
 
 \subsection{Legge di dispersione delle Matter Waves} \index{Matter Waves}
 Per la luce era \( \omega = c|\vec k| \)\\
@@ -25,7 +25,7 @@ Velocità di gruppo? Facile! Risulta:
 \[
 	\vec v_g = \Grad _{\vec k} \omega = \frac{2 \hslash \vec k}{2 m} = \frac{\vec p}{m} = \vec v
 \]
-che è proprio la velocità classica della particella. Al chè si può estendere l'onda al campo complesso, con l'equazione tipica dell'ottica:
+che è proprio la velocità classica della particella. Al che si può estendere l'onda al campo complesso, con l'equazione tipica dell'ottica:
 \begin{gather*}
 	\psi(\vec x, t) = e^{i(\vec k \scal \vec x - \omega t)} \\
 	\tderiv{\psi} = -i\omega \psi = -i\frac{\hslash|\vec k|^2}{2m}\psi \\
@@ -37,12 +37,12 @@ E quindi equagliando le due equazioni differenziali tramite $\psi$ risulta (\tex
 \end{equation}
 La soluzione a quest'equazione differenziale è chiamato \textbf{stato} del sistema; è la funzione che permette di derivare la probabilità di trovare la particella in una data posizione nello spazio ad un certo istante di tempo (infatti l'unità di misuta è $\inv {m^{3/2}}$).
 In sostanza stiamo affermando che le misurazioni effettuabili su una matter wave sono regolate da principi statistici! \\
-È la quantità $|\psi(\vec x, t)|^2 $ ad essere una vera e propria distribuzione di probabilità, quindi si pone
+È la quantità $|\psi(\vec x, t)|^2 $ ad essere una vera e propria distribuzione di probabilità, quindi si pone:
 \[
 	\int_{\R^3} |\psi(\vec x, t)|^2 dx = 1 = ||\psi||^2
 \]
 dove $||\scal||$ è la norma $L^2$.
-È quindi tempo di introdurre un potenziale $\U$ (moltiplicativo) che definisca le interazioni della particella col sistema, e di definire l'operatore (lineare) Hamiltoniano \index{operatore Hamiltoniano}
+È quindi tempo di introdurre un potenziale $\U$ (moltiplicativo) che definisca le interazioni della particella col sistema, e di dichiarare l'operatore (lineare) Hamiltoniano \index{operatore Hamiltoniano}
 \begin{gather*}
 	\H = - \frac{\hslash^2}{2m} \Lap + \U(\vec x)\\
 	\H\psi = - \frac{\hslash^2}{2m} \Lap \psi(\vec x, t) + \U(\vec x) \psi(\vx, t)\\
@@ -53,14 +53,14 @@ per cui, dato il prodotto scalare tipico di $L^2(\C)$
 \[
 	\fscal f g = \int_{\R^3} f^\star g
 \]
-si dimostri per esercizio che $\fscal\phi {\H\phi}$ = $\fscal {\H\phi} \phi \in \R$, ovvero è un operatore \textbf{hermitiano}.
+si dimostri per esercizio che $\Bra \phi \l\H\Ket\phi\r$ = $\l\Bra \phi \H \r \Ket\phi \in \R$, ovvero è un operatore \textbf{hermitiano}.
 
 Da queste definizioni risulta una forma più comoda dell'equazione di Schrödinger (incorporata col potenziale):
 \[
 	i\h\tderiv{\psi} = \H \psi
 \]
 
-Per finire, siccome $\sfabs \psi$ è una distribuzione di probabilità volumetrica, è opportuno definire una "corrente di probabilità", ovvero una funzione che esprime localmente la variazione nel tempo della densità di probabilità $\rho = \sfabs{\psi}$. Per esercizio si riccavi la formula
+Per finire, siccome $\sfabs \psi$ è una distribuzione di probabilità volumetrica, è opportuno definire una "corrente di probabilità", ovvero una funzione che esprime localmente la variazione nel tempo della densità di probabilità $\rho = \sfabs{\psi}$. Per esercizio si riccavi la formula:
 \[
 	\Div \J = -\tderiv{\rho} \]\[
 	\J = \frac{\hslash}{2im}[\psi^*(\Grad\psi) - \psi(\Grad\psi^*)]

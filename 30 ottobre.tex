@@ -1,9 +1,9 @@
 \section{Teoria generale del momento angolare}
-In meccanica quantistica il vettore momento angolare è definito in modo simil classico come:
+In meccanica quantistica il vettore momento angolare intrinseco (ovvero di moto) è definito in modo simil classico come:
 \[
 	\hat{\vec L} = \hvec r \times \hvec p
 \]
-dove $\hvec r$ è l'operatore posizione rispetto a un'origine fissata. Siccome $\hvec L$ storicamente indica il momento angolare intrinseco. Siccome le seguenti affermazioni sono valide anche per l'operatore $\hvec S$ di spin (momento magnetico) si userà semplicemente $\hvec J$ per indicare un momento generico.
+dove $\hvec r$ è l'operatore posizione rispetto a un'origine fissata. Si usa il simbolo $\hvec L$ in quanto storicamente indica il momento angolare intrinseco. Siccome le seguenti affermazioni sono valide anche per l'operatore $\hvec S$ di spin (momento magnetico) si userà semplicemente $\hvec J$ per indicare un momento generico.
 \tab
 
 Questo nuovo operatore rispetta le seguenti proprietà:
@@ -25,23 +25,23 @@ Queste informazioni sono sufficienti per formulare anche questi altri fatti:
 	\item $[\hat{J}_z, \hat{J}_{\pm}] = \pm\hbar \hat{J}_{\pm}$
 	\item $[\hat{J}_+, \hat{J}_-] = 2\hbar \hat{J}_z$
 	\item $[\hat{J}^2, \hat{J}_{\pm}] = 0$
-	\item $\hat J^2 = \hat J_z^2 + \half \l \hat J_+ \hat J_- - \hat J_-\hat J_+ \r$
+	\item $\hat J^2 = \hat J_z^2 + \half \l \hat J_+ \hat J_- + \hat J_-\hat J_+ \r$
 	\item $\hat J_-\hat J_+ = \hat J^2 - \hat J_z^2 - \h \hat J_z$
 \end{itemize}
-Gli operatori $\hat J_\pm$ definiti nel secondo punto sono i \textit{ladder operators}\index{Ladder operator}, che risultano molto comodi in certi tipi di problemi. Sono un po' come gli operatori di costruzione e distruzione definiti per l'oscillatore armonico.
+Gli operatori $\hat J_\pm$ definiti nel secondo punto sono i \textit{ladder operators}\index{Ladder operator}, che risultano molto comodi in certi tipi di problemi. Come gli operatori di costruzione e distruzione sono dei costrutti algebrici nati proprio per far passare da un autovalore all'altro.
 
-A questo punto si può iniziare a ragionare sullo spettro e su una possibile base per questi operatori; dal fatto che $[\hat{J}^2, \hat{J}_z] = 0$ si deve avere che esiste una base che diagonalizza sia $\hat{J}^2$ che $\hat{J}_z$, i cui autostati saranno chiamati
+A questo punto si può iniziare a ragionare sullo spettro e su una possibile base per questi operatori; dal fatto che $[\hat{J}^2, \hat{J}_z] = 0$ si deve avere che esiste una base che diagonalizza sia $\hat{J}^2$ che $\hat{J}_z$, i cui autostati saranno chiamati:
 \[
 	\Ket {jm}
 \]
-Al ché possiamo dire che:
+Al ché supporre, approfittando della libertà su $j$ ed $m$ in quanto tag:
 \begin{align*}
 	\hat J^2\Ket {jm} = \h^2j(j+1)\Ket {jm} \\
 	\hat J_z\Ket {jm} = \h m\Ket {jm}
 \end{align*}
-con $j,m \in \R$. È importante notare che il legame tra $j$ e $m$ dentro il ket e quelli fuori non è matematico (per ora): quelli dentro sono solo dei tag. Ora ricaviamo questi parametri:
+con $j,m \in \R$. È importante notare che il legame tra $j$ e $m$ dentro il ket e quelli fuori non è matematico (per ora): quelli dentro sono solo dei tag. Ora ricaviamo questo legame:
 \[
-	\lavg[jm]{\hat J^2_i}= \vabs{\hat J_i^2 \Ket {jm}}\cdot\vabs{\Ket {jm}} \geq 0 \ \  \implies \ \  j \geq 0
+	\lavg[jm]{\hat J^2}= \vabs{\hat J^2 \Ket {jm}}\cdot\vabs{\Ket {jm}} \geq 0 \ \  \implies \ \  j \geq 0
 \]\[
 	\lavg[jm]{\hat J_+ \hat J_-} = \lavg[jm]{\hat J^2 - \hat J_z^2  + \h \hat J_z} = \h^2\left[ j(j+1) - m^2 + m \right] = \h^2 \left[ (j+\half)^2 - (m-\half)^2 \right]
 \]
@@ -66,13 +66,13 @@ che mostra che $\hat J_-$ può "abbassare" l'autovalore di $\Ket {jm}$ rispetto 
 con $c_\pm$ valori da trovare. Risulta $c_\pm = \h \sqrt{j(j+1) - m(m\pm1)}$.
 
 Ora, sulla base dell'ultima affermazione, risulta che è quasi sempre possibile alzare e abbassare a piacere le $m$, ottenendo una costruzione per infiniti stati, con $\abs m > j$! Questo è assurdo, quindi è necessario che le $m$ passino sia da $j$ che da $-j$ (cosicchè rispettivamente $\hat J_+$ e $\hat J_-$ annullino lo stato), il ché è possibile solo se $j$ è intero o semintero, e m altrettanto. \\
-E siccome tutte queste sono operazioni lineari su spazi (fissato $j$) a dimensione finita, gli operatori $\hat J^2$ e $\hat J_z$ possono essere ricondotti a delle matrici.
+E siccome tutte queste sono operazioni lineari su spazi (fissato $j$) a dimensione finita, gli operatori $\hat J^2$ e $\hat J_z$ possono essere rappresentati con delle matrici.
 
 \subsubsection*{Esempio: j = 1/2}
 Siccome siamo nella base dei loro autovalori, le matrici associate a $\hat J^2$ e $\hat J_z$ saranno diagonali. Allora se:
 \[
-	\hat J^2 \Ket {\half, \pm\half} = \h^2\half(\half+1)\Ket {\half, \pm\half} = \frac{3}{4}\h^2\Ket {\half, \pm\half} \]\[
-	\hat J_z \Ket {\half, \pm\half} = \pm\half\h \Ket {\half, \pm\half}
+	\hat J^2 \Ket {\half\ \pm\half} = \h^2\half(\half+1)\Ket {\half\ \pm\half} = \frac{3}{4}\h^2\Ket {\half\ \pm\half} \]\[
+	\hat J_z \Ket {\half\ \pm\half} = \pm\half\h \Ket {\half\ \pm\half}
 \]
 deve risultare:
 \[
@@ -88,12 +88,12 @@ deve risultare:
 
 \subsubsection*{Esempio: j = 1}
 \[
-	\hat J^2 \Ket {1, m} = 2\h^2\Ket {1, m}, \ \ m = -1, 0, 1
+	\hat J^2 \Ket {1\ m} = 2\h^2\Ket {1\ m}, \ \ m = -1, 0, 1
 \]
 \begin{align*}
-	&\hat J_z \Ket {1, -1} = -\h \Ket {1, -1} \\
-	&\hat J_z \Ket {1, 0} = 0 \\
-	&\hat J_z \Ket {1, 1} = \h \Ket {1, 1}
+	&\hat J_z \Ket {1\ -1} = -\h \Ket {1\ -1} \\
+	&\hat J_z \Ket {1\ 0} = 0 \\
+	&\hat J_z \Ket {1\ 1} = \h \Ket {1\ 1}
 \end{align*}
 Allora:
 \[

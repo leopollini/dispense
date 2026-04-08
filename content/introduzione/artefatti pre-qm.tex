@@ -1,8 +1,8 @@
-LEGGERE BENE APPUNTI PROF Lezioni 4 e 5
+% LEGGERE BENE APPUNTI PROF Lezioni 4 e 5
 % Questo documento è stato quasi tutto ia generato lel
 
 \subsection{Radiazione di Corpo Nero} \index{Artefatti pre-qm ! Radiazione di Corpo Nero}
-La radiazione di corpo nero è l'emissione elettromagnetica di un oggetto ideale che assorbe perfettamente tutta la radiazione incidente. La distribuzione spettrale di questa radiazione dipende solo dalla temperatura del corpo.
+La radiazione di corpo nero è l'emissione elettromagnetica di un oggetto ideale che assorbe perfettamente tutta la radiazione che esso stesso emette (lo si può pensare come una sfera cava e isolata all'esterno). La distribuzione spettrale di questa radiazione, a regime stazionario, dipende solo dalla temperatura del corpo.
 
 Nel 1900, Lord Rayleigh e James Jeans proposero una formula per descrivere questa radiazione basata sulla fisica classica:
 
@@ -30,11 +30,11 @@ Questa formula, nota come legge di Rayleigh-Jeans, funzionava bene per basse fre
 \end{figure}
 
 
-Max Planck risolse questo "paradosso" introducendo una ipotesi rivoluzionaria: l'energia può essere emessa o assorbita solo in quantità discrete (quanti) proporzionali alla frequenza; è come se gli emettitori di energia elettromagnetica fossero finiti, anche se moltissimi:
+Max Planck risolse questo "paradosso" introducendo una ipotesi rivoluzionaria: l'energia può essere emessa o assorbita solo in quantità discrete (quanti) proporzionali alla frequenza; è come se gli emettitori di energia elettromagnetica fossero finiti, per quanto moltissimi:
 \[
 	E = h\nu
 \]
-dove $h$ è la costante di Planck. A partire da questo è possibile arrivare alla legge di Planck per la distribuzione densità di energia luminosa in per frequenza:
+dove $h$ è la costante di Planck; l'intensità dell'onda allora è data da quante di queste unità minime sono presenti nel fascio. A partire da questo è possibile arrivare alla legge di Planck per la distribuzione densità di energia luminosa per frequenza:
 
 \[
 	u(\nu,T) = \frac{8\pi h\nu^3}{c^3}\frac{1}{e^{h\nu/k_BT}-1}
@@ -59,7 +59,7 @@ dove $h$ è la costante di Planck. A partire da questo è possibile arrivare all
 Questa nuova visione è stata il primo passo verso la \MQ come oggi è nota.
 
 \subsection{Effetto Fotoelettrico} \index{Artefatti pre-qm ! Effetto fotoelettrico}
-L'effetto fotoelettrico è un fenomeno fisico che consiste nell'emissione di elettroni da parte di un materiale colpito da radiazione elettromagnetica. Questo fenomeno fu osservato per la prima volta da Heinrich Hertz nel 1887.
+L'effetto fotoelettrico è un fenomeno fisico che consiste nell'emissione di elettroni da parte di una superficie metallica colpita da radiazione elettromagnetica. Il fenomeno fu osservato per la prima volta da Heinrich Hertz nel 1887.
 
 La teoria classica dell'elettromagnetismo prevedeva che l'energia cinetica degli elettroni emessi dovesse aumentare con l'intensità della radiazione incidente. Tuttavia, gli esperimenti mostrarono che:
 
@@ -69,13 +69,11 @@ La teoria classica dell'elettromagnetismo prevedeva che l'energia cinetica degli
 	\item L'emissione degli elettroni è istantanea, senza il ritardo previsto dalla teoria classica
 \end{itemize}
 
-Nel 1905, Einstein propose una spiegazione rivoluzionaria basata sulla quantizzazione della luce. Secondo questa teoria, la luce è composta da particelle discrete chiamate fotoni, ciascuno con energia:
-
+Nel 1905, Einstein propose una spiegazione rivoluzionaria basata sulla quantizzazione della luce. Secondo questa teoria, la luce è composta da particelle discrete chiamate fotoni, ciascuno, di nuovo, con energia:
 \[
 	E = h\nu
 \]
-
-dove $h$ è la costante di Planck e $\nu$ è la frequenza della radiazione.
+dove $h$ è la costante di Planck e $\nu$ è la frequenza della radiazione (la previsione di Plank era solo un modello matematico, non si pensava ancora che fosse effettivamente così).
 
 Quando un fotone colpisce un elettrone nel materiale, tutta la sua energia viene trasferita. L'energia minima necessaria per estrarre un elettrone dal materiale è detta funzione lavoro $\Phi$. L'energia cinetica dell'elettrone emesso è quindi:
 
@@ -93,16 +91,16 @@ Dalle osservazioni degli spettri d'assorbimento (o d'emissione) risulta che la d
 \[
 	\inv \lambda = R \l\inv{n_t^2} + \inv{n^2}\r
 \]
-In sostanza si osservavano diverse (variando $n_t$) delle 'accumulazioni' di lunghezze d'onda (variando $n$).\\
+In sostanza si osservavano diverse fasce sottili (variando $n_l$) che si "accumulano" in alcuni punti (variando $n$).\\
 Questi risultati hanno ispirato il modello atomico \textbf{Planetario di Bohr}, che riporta le proprietà di stazionarietà degli orbitali, e quantizzazione delle energie associate e dei raggi d'orbita. In sostanza esiste un'energia 'minima' che un'interazione fisica può trasformare.
 
-È anche possibile calcolare i raggi di questi 'livelli' (per l'atomo d'idrogeno):
+È anche possibile calcolare i raggi di questi 'livelli'; ad esempio per l'atomo d'idrogeno il raggio più piccolo è:
 \[
 	R_H = \frac{2\pi^2 \mu e^2}{c \h^3}
 \]
 dove $\mu$ è la massa ridotta (molto piccola), e l'energia associata:
 \[
-E_n = -\frac{m}{2}\frac{e^4}{n^2 \h^2}
+E_0 = -\frac{m}{2}\frac{e^4}{\h^2}
 \]
 % Gli spettri d'emissione discreti osservati negli atomi rappresentano una delle evidenze più dirette della quantizzazione dell'energia nei sistemi microscopici. Storicamente, l'osservazione di righe spettrali ben definite, come quelle dell'idrogeno, ha posto seri problemi alla fisica classica, che prevedeva spettri continui per gli atomi. La spiegazione di questo fenomeno è stata possibile solo con l'avvento della meccanica quantistica.
 
@@ -149,6 +147,7 @@ E_n = -\frac{m}{2}\frac{e^4}{n^2 \h^2}
 Se si osserva lo spettro d'emissione di una miscela di idrogeno a base di deuterio e trizio, risulta che le linee spetrali seguono sì la legge appena definita, ma invece di vedere delle linee singole si osservavano linee accoppiate invece che isolate. Questo fatto è una diretta conseguenza dei calcoli appena fatti: risulta infatti che la massa ridotta dell trizio differisce di una parte su 4'000 da quella del deuterio, e quindi, per il principio di sovrapposizione, i due isotopi sono da considerarsi gas diversi, quindi con due diversi spettri d'emissione.
 
 \subsection{Principio di Corrispondenza}\index{Artefatti pre-qm ! Principio di corrispondenza}
+RIVEDERE
 Ora rimane solo la verifica che questi nuovi principi appena introdotti siano in accordo anche con le misurazioni classiche: è necessario che su larga scala le previsioni della meccanica quantistica risulti in accordo con le misurazioni classiche.\\
 Il problema si pone quando si hanno energie molto più grandi della scala delle energie di legame. Vediamo qual'è la differenza d'energia di due livelli adiacenti con $n$ molto grande, partendo dall'energia di un'onda elettromagnetica:
 \[
